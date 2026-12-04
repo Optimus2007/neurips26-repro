@@ -1,0 +1,107 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-WfYpkyyWX4mMivlZFeGkNq
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/modal_app.py
+├── ✓ Uploaded /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py
+└── ✓ Created Function run_one.
+Launching 60 CPU containers, 2000000 steps each
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+asterix_dqn_s0: rc=0 87.4 min
+asterix_dqn_s1: rc=0 71.3 min
+asterix_dqn_s2: rc=0 86.7 min
+asterix_dqn_s3: rc=0 86.9 min
+asterix_dqn_s4: rc=0 86.1 min
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+asterix_dqn2m_s0: rc=0 107.7 min
+asterix_dqn2m_s1: rc=0 104.0 min
+Stopping app - user stopped from CLI.
+EXCEPTION: RemoteError('')
+asterix_dqn2m_s3: rc=0 132.0 min
+asterix_dqn2m_s4: rc=0 90.3 min
+asterix_tadqn_s0: rc=0 177.5 min
+asterix_tadqn_s1: rc=0 190.7 min
+EXCEPTION: RemoteError('')
+asterix_tadqn_s3: rc=0 184.8 min
+asterix_tadqn_s4: rc=0 183.4 min
+breakout_dqn_s0: rc=0 107.2 min
+breakout_dqn_s1: rc=0 89.8 min
+breakout_dqn_s2: rc=0 126.7 min
+breakout_dqn_s3: rc=0 106.6 min
+breakout_dqn_s4: rc=0 130.2 min
+EXCEPTION: RemoteError('')
+breakout_dqn2m_s1: rc=0 130.7 min
+breakout_dqn2m_s2: rc=0 111.7 min
+breakout_dqn2m_s3: rc=0 122.4 min
+EXCEPTION: RemoteError('')
+breakout_tadqn_s0: rc=0 153.2 min
+breakout_tadqn_s1: rc=0 186.1 min
+breakout_tadqn_s2: rc=0 149.1 min
+breakout_tadqn_s3: rc=0 164.7 min
+EXCEPTION: RemoteError('')
+freeway_dqn_s0: rc=0 90.6 min
+freeway_dqn_s1: rc=0 107.5 min
+freeway_dqn_s2: rc=0 85.2 min
+freeway_dqn_s3: rc=0 98.6 min
+freeway_dqn_s4: rc=0 90.9 min
+freeway_dqn2m_s0: rc=0 119.8 min
+freeway_dqn2m_s1: rc=0 115.9 min
+EXCEPTION: RemoteError('')
+freeway_dqn2m_s3: rc=0 121.9 min
+EXCEPTION: RemoteError('')
+freeway_tadqn_s0: rc=0 115.9 min
+freeway_tadqn_s1: rc=0 141.3 min
+EXCEPTION: RemoteError('')
+freeway_tadqn_s3: rc=0 89.8 min
+freeway_tadqn_s4: rc=0 141.3 min
+space_invaders_dqn_s0: rc=0 104.5 min
+space_invaders_dqn_s1: rc=0 94.6 min
+space_invaders_dqn_s2: rc=0 96.8 min
+space_invaders_dqn_s3: rc=0 93.8 min
+space_invaders_dqn_s4: rc=0 63.4 min
+space_invaders_dqn2m_s0: rc=0 117.0 min
+space_invaders_dqn2m_s1: rc=0 114.6 min
+EXCEPTION: RemoteError('')
+EXCEPTION: RemoteError('')
+space_invaders_dqn2m_s4: rc=0 122.1 min
+EXCEPTION: RemoteError('')
+space_invaders_tadqn_s1: rc=0 147.3 min
+space_invaders_tadqn_s2: rc=0 117.8 min
+space_invaders_tadqn_s3: rc=0 120.1 min
+space_invaders_tadqn_s4: rc=0 148.8 min
+TOTAL container-minutes: 5826.4
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-WfYpkyyWX4mMivlZFeGkNq

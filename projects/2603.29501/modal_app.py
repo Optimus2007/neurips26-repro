@@ -21,7 +21,7 @@ image = (
 app = modal.App("neurips26-tadqn-2603.29501", image=image)
 
 
-@app.function(volumes={"/vol": VOL}, cpu=1.0, memory=2048, timeout=6 * 3600, retries=1)
+@app.function(volumes={"/vol": VOL}, cpu=1.0, memory=1024, timeout=4 * 3600, retries=0)
 def run_one(game: str, arm: str, seed: int, steps: int, exp: str):
     import os
     out = Path(f"/vol/{exp}/{game}_{arm}_s{seed}")
@@ -38,9 +38,12 @@ def run_one(game: str, arm: str, seed: int, steps: int, exp: str):
 
 @app.local_entrypoint()
 def main(games: str = "asterix,breakout,freeway,space_invaders", arms: str = "dqn,dqn2m,tadqn",
-         seeds: str = "0,1,2,3,4", steps: int = 2_000_000, exp: str = "main"):
+         seeds: str = "0,1,2,3,4", steps: int = 2_000_000, exp: str = "main", jobs: str = ""):
     import json
-    jobs = [(g, a, int(s), steps, exp) for g in games.split(",") for a in arms.split(",") for s in seeds.split(",")]
+    if jobs:  # explicit list, e.g. "asterix:dqn2m:2,breakout:tadqn:4" (used to rerun interrupted runs)
+        jobs = [(j.split(":")[0], j.split(":")[1], int(j.split(":")[2]), steps, exp) for j in jobs.split(",")]
+    else:
+        jobs = [(g, a, int(s), steps, exp) for g in games.split(",") for a in arms.split(",") for s in seeds.split(",")]
     print(f"Launching {len(jobs)} CPU containers, {steps} steps each", flush=True)
     tot = 0.0
     for res in run_one.starmap(jobs, return_exceptions=True):

@@ -1,0 +1,136 @@
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-UTW1tAmqyOXsrfw7hMrXiZ
+Building image im-PlgUu3zbgcm64OyF2i0aeD
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install minatar==1.0.15 numpy==2.4.6 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple, https://download.pytorch.org/whl/cpu
+Collecting minatar==1.0.15
+  Downloading MinAtar-1.0.15-py3-none-any.whl.metadata (685 bytes)
+Collecting numpy==2.4.6
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting torch==2.15.0
+  Downloading torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (35 kB)
+Collecting cycler>=0.10.0 (from minatar==1.0.15)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting kiwisolver>=1.0.1 (from minatar==1.0.15)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting matplotlib>=3.0.3 (from minatar==1.0.15)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting pandas>=0.24.2 (from minatar==1.0.15)
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting pyparsing>=2.3.1 (from minatar==1.0.15)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.8.0 (from minatar==1.0.15)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2018.9 (from minatar==1.0.15)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting scipy>=1.2.1 (from minatar==1.0.15)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting seaborn>=0.9.0 (from minatar==1.0.15)
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting six>=1.12.0 (from minatar==1.0.15)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting filelock (from torch==2.15.0)
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.13.0 (from torch==2.15.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: setuptools>=77.0.3 in ./usr/local/lib/python3.11/site-packages (from torch==2.15.0) (79.0.1)
+Collecting sympy>=1.13.3 (from torch==2.15.0)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.15.0)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.15.0)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch==2.15.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting contourpy>=1.0.1 (from matplotlib>=3.0.3->minatar==1.0.15)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting fonttools>=4.28.2 (from matplotlib>=3.0.3->minatar==1.0.15)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Requirement already satisfied: packaging>=20.0 in ./usr/local/lib/python3.11/site-packages (from matplotlib>=3.0.3->minatar==1.0.15) (26.3)
+Collecting pillow>=9 (from matplotlib>=3.0.3->minatar==1.0.15)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting tzdata (from python-dateutil>=2.8.0->minatar==1.0.15)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.15.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.15.0)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading MinAtar-1.0.15-py3-none-any.whl (16 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 142.9 MB/s  0:00:00
+Downloading torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl (209.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.5/209.5 MB 160.9 MB/s  0:00:01
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 887.5 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 857.9 MB/s  0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 914.8 MB/s  0:00:00
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 260.0 MB/s  0:00:00
+Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 878.6 MB/s  0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 169.8 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 1.3 GB/s  0:00:00
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 175.5 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 340.2 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, mpmath, tzdata, typing-extensions, sympy, six, pyparsing, pillow, numpy, networkx, MarkupSafe, kiwisolver, fsspec, fonttools, filelock, cycler, scipy, python-dateutil, jinja2, contourpy, torch, pandas, matplotlib, seaborn, minatar
+
+Successfully installed MarkupSafe-3.0.4 contourpy-1.3.3 cycler-0.12.1 filelock-4.3.2 fonttools-4.69.1 fsspec-2026.9.0 jinja2-3.1.6 kiwisolver-1.5.1 matplotlib-3.11.2 minatar-1.0.15 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.6 pandas-3.1.2 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 pytz-2026.6 scipy-1.17.1 seaborn-0.13.2 six-1.17.0 sympy-1.14.0 torch-2.15.0+cpu typing-extensions-4.16.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 3.85s
+
+Built image im-PlgUu3zbgcm64OyF2i0aeD in 38.77s
+
+
+Building image im-5mXfWF9KThNBpmUOKCK4gA
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONUNBUFFERED=1
+
+=> Step 2: ENV OMP_NUM_THREADS=1
+
+=> Step 3: ENV MKL_NUM_THREADS=1
+Saving image...
+Image saved, took 572.40ms
+
+Built image im-5mXfWF9KThNBpmUOKCK4gA in 1.49s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/modal_app.py
+├── ✓ Uploaded /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py
+└── ✓ Created Function run_one.
+Launching 3 CPU containers, 100000 steps each
+asterix_dqn_s0: rc=0 4.4 min
+asterix_dqn2m_s0: rc=0 5.5 min
+asterix_tadqn_s0: rc=0 6.3 min
+TOTAL container-minutes: 16.2
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-UTW1tAmqyOXsrfw7hMrXiZ

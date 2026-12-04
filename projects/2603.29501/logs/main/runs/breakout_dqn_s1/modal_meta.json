@@ -1,0 +1,8 @@
+{
+ "game": "breakout",
+ "arm": "dqn",
+ "seed": 1,
+ "returncode": 0,
+ "seconds": 5387.354048013687,
+ "modal_task_id": "ta-01M914VSPTZZ3DTBT95PVS81RR"
+}

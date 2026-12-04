@@ -1,0 +1,9 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-xUTFG3qFzOlp9KTeEa92HD
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/modal_app.py
+├── ✓ Uploaded /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py
+└── ✓ Created Function run_one.
+Launching 11 CPU containers, 2000000 steps each
