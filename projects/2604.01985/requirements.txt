@@ -1,0 +1,7 @@
+# Pinned (Python 3.10 locally, 3.11 on Modal). Author requirements.txt is unpinned: numpy>=1.26 torch>=2.3 tqdm>=4.66 scipy>=1.11
+matplotlib==3.10.9
+modal==1.6.4
+numpy==2.2.6
+scipy==1.15.3
+torch==2.14.1
+tqdm==4.70.1

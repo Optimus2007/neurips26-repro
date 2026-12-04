@@ -1,0 +1,41 @@
+{
+ "id": "2604.01985",
+ "arxiv": "https://arxiv.org/abs/2604.01985v2",
+ "title": "World Action Verifier: Self-Improving World Models via Forward-Inverse Asymmetry",
+ "authors": "Yuejiang Liu, Fan Feng, Lingjing Kong, Weifeng Lu, Jinzhou Tang, Kun Zhang, Kevin Murphy, Chelsea Finn, Yilun Du",
+ "area": "General",
+ "tags": [
+  "Procedural Generalization",
+  "World Models"
+ ],
+ "claim": "WAV-guided acquisition improves MiniGrid world-model prediction error relative to unguided and competing acquisition strategies at the same labeled interaction budget.",
+ "source": "Figure 4",
+ "caption": "Evaluation of world model learning with WAV on MiniGrid. (Left) Prediction accuracy of Sparse IDM and Vanilla IDM. (Mid) Comparison of different exploration methods. (Right) Robustness of action following across different methods. Results are averaged across 5 seeds.",
+ "image": "img/2604.01985.webp",
+ "image_w": 1103,
+ "image_h": 286,
+ "task": "Reproduce the acquisition-versus-prediction-error result with an auditable label budget and selection trace.",
+ "details": [
+  [
+   "Metric",
+   "Held-out next-state prediction loss. Captured code’s legacy Test_MSE field is grid categorical cross-entropy plus weighted carried-state squared error, not pure image MSE. Recover historical loss normalization before comparison."
+  ],
+  [
+   "The paper reports",
+   "Section 4.1.2 and Figure 4 middle report WAV and Oracle as best on prediction error, averaged over five seeds and emphasizing the second round. The current release instead defaults to five rounds averaged over rounds 1–5, six strategies and five seeds 52–56, reporting mean ± sample SD. These outputs do not automatically reproduce the plotted historical target."
+  ],
+  [
+   "Counts as reproduced if",
+   "Accept only a matched-budget, independently recomputed comparison under recovered paper settings and a predeclared numerical rule. Current five-round or recorded-action results may support a separately labeled release audit, but cannot silently substitute for Figure 4."
+  ],
+  [
+   "Author code",
+   "https://github.com/world-action-verifier/wav_minigrid (pinned at commit 3c8c16ba14a4afbbdfb44fb8f9908b12973e9fa3)"
+  ],
+  [
+   "Compute the authors report",
+   "Appendix E.1 reports one RTX 4090 and approximately 2–3 GPU-hours per full MiniGrid experimental run, encompassing world-model training, verifier training and active-learning iterations."
+  ]
+ ],
+ "code": true
+}

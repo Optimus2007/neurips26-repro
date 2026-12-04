@@ -1,0 +1,26 @@
+Pool Size: 28035
+Loading test set from: /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/third_party/wav_minigrid/data/MiniGrid-Empty-Interact-6x6-o3-v0_MultiTaskPolicy_policy_test_set_for_active_learning.npz
+Test Size: 434
+AL Pool Size: 28035
+
+=================== Strategy: WAV ===================
+Loading Stage 1 Model from: /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/third_party/wav_minigrid/checkpoints/pretrained_base_world_model.pth
+Loading Stage 1 Model from: /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/third_party/wav_minigrid/checkpoints/pretrained_video_model.pth
+  [Warning] Unexpected keys: 8
+Round 0 Eval: MSE=4.53510
+Collecting Data:   0%|          | 0/100 [00:00<?, ?it/s]Collecting Data: 100%|██████████| 100/100 [00:00<00:00, 23100.20it/s]
+Round 1: Collected 100 new real interactions.
+Round 1: Total collected data: 100 samples.
+Round 1: Training dataset size: 300
+Round 1: Fine-tuning inverse model for 50 epochs
+Start training Inverse Model for 50 epochs
+Training Inverse Model:   0%|          | 0/50 [00:00<?, ?it/s]Training Inverse Model:   4%|▍         | 2/50 [00:00<00:02, 17.92it/s]Training Inverse Model:  10%|█         | 5/50 [00:00<00:01, 22.69it/s]Training Inverse Model:  16%|█▌        | 8/50 [00:00<00:01, 24.81it/s]Training Inverse Model:  22%|██▏       | 11/50 [00:00<00:01, 25.24it/s]Training Inverse Model:  28%|██▊       | 14/50 [00:00<00:01, 26.10it/s]Training Inverse Model:  34%|███▍      | 17/50 [00:00<00:01, 26.14it/s]Training Inverse Model:  40%|████      | 20/50 [00:00<00:01, 25.63it/s]Training Inverse Model:  46%|████▌     | 23/50 [00:00<00:01, 26.28it/s]Training Inverse Model:  52%|█████▏    | 26/50 [00:01<00:00, 26.17it/s]Training Inverse Model:  58%|█████▊    | 29/50 [00:01<00:00, 26.82it/s]Training Inverse Model:  64%|██████▍   | 32/50 [00:01<00:00, 26.59it/s]Training Inverse Model:  70%|███████   | 35/50 [00:01<00:00, 26.44it/s]Training Inverse Model:  76%|███████▌  | 38/50 [00:01<00:00, 26.81it/s]Training Inverse Model:  82%|████████▏ | 41/50 [00:01<00:00, 26.78it/s]Training Inverse Model:  88%|████████▊ | 44/50 [00:01<00:00, 27.17it/s]Training Inverse Model:  94%|█████████▍| 47/50 [00:01<00:00, 26.75it/s]Training Inverse Model: 100%|██████████| 50/50 [00:01<00:00, 26.39it/s]Training Inverse Model: 100%|██████████| 50/50 [00:01<00:00, 26.08it/s]
+Inverse Model training finished. Best loss: 0.313490
+Frozen 9 modules for fine-tuning.
+Round 1 Eval: MSE=1.58515
+
+============= All Strategies Summary =============
+
+>>> Strategy: WAV
+  Round  0 | Labeled     0 | MSE 4.53510
+  Round  1 | Labeled   100 | MSE 1.58515

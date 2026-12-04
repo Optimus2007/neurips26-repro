@@ -24,3 +24,6 @@ templates/
 tools/
 projects/*/third_party/
 projects/*/checkpoints/
+projects/*/stablewm_home/
+projects/*/.venv/
+projects/.gitkeep
