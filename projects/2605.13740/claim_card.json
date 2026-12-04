@@ -1,0 +1,42 @@
+{
+ "id": "2605.13740",
+ "arxiv": "https://arxiv.org/abs/2605.13740v2",
+ "title": "Learning POMDP World Models from Observations with Language-Model Priors",
+ "authors": "Valentin Six, Frederik Panse, Mathis Fajeau, Lancelot Da Costa, Mridul Sharma, Alfonso Amayuelas, Tim Xiao, David Hyland, Philipp Hennig, Bernhard Schölkopf",
+ "area": "General",
+ "tags": [
+  "Agents",
+  "Procedural Generalization",
+  "World Models"
+ ],
+ "claim": "Reproduce the reward and success tradeoffs of observation-only Pinductor against privileged-state POMDP Coder on the five partially observable MiniGrid tasks under matched interaction budgets.",
+ "source": "Table 3",
+ "caption": "Full results. Mean episode reward with win rate in parentheses, all methods and environ- ments. MineSweeper (MS) returns are normalised to [0, 1]. Both DreamerV3 variants and PPO-GRU interact for 1,000 online episodes; the LLM-based methods and the tabular baseline for 3.",
+ "image": "img/2605.13740.webp",
+ "image_w": 1004,
+ "image_h": 720,
+ "task": "Reproduce the reward and success tradeoffs of observation-only Pinductor against privileged-state POMDP Coder on the five partially observable MiniGrid tasks under matched interaction budgets.",
+ "details": [
+  [
+   "Metric",
+   "Full four-arm × five-task reward/win matrix with per-seed three-episode outputs and source reward>0.05 win rule. Reward uncertainty is across ten run seeds, not thirty independent training runs; source MiniGrid uses a 95% percentile bootstrap over ten seed-level means, first averaging each seed’s three dependent episodes, with 2.5/97.5 percentiles; preserve paired episode resetting and recover exact resample count. Mean reward and win probability are separate; matching a rounded mean does not certify model exactness."
+  ],
+  [
+   "The paper reports",
+   "Table 3 Pinductor / POMDP Coder reward (win%): Empty .922(100)/.922(100); Corners .582(83)/.601(80); Lava .594(83)/.599(90); Unlock .357(53)/.401(70); Four rooms .433(80)/.280(60). True-model same-planner rewards are .922/.684/.564/.748/.379 and tabular .904/.084/.046/.045/.071 in that order. Pinductor is not uniformly better; some learned outcomes exceed the finite same-planner true-model reference, which is not a universal optimal upper bound. Source optimal bound is a distinct true-state/perfect-planning reference."
+  ],
+  [
+   "Counts as reproduced if",
+   "After source/data/backend parity and resource calibration, independently compare all task means/wins and uncertainty with the declared matched-budget setting. Do not require universal superiority, exact-model recovery or true-model same-planner as a strict upper bound. No scientific run or numerical threshold has been validated here."
+  ],
+  [
+   "Author code",
+   "https://github.com/atomresearch/pinductor (pinned at commit 1d4e6ac2824714a2fbbd6d6526b5939fa7b7a1a5)"
+  ],
+  [
+   "Compute the authors report",
+   "Tables 11–13: AMD Ryzen 7 7800X3D, 8 cores / 16 threads, 30 GiB RAM, Ubuntu 24.04, no GPU; remote OpenRouter calls included in wall time. Pinductor per-run medians [IQR] minutes: Corners 22.0 [14.0, 28.8], Lava 33.5 [22.1, 44.2], Unlock 90.7 [72.3, 98.1], Four rooms 51.2 [41.8, 58.5]. MiniGrid mean reference: 14 calls, 165k input / 89k output tokens, $0.22 and 0.7 h per run, historical prices only."
+  ]
+ ],
+ "code": true
+}
