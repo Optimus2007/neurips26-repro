@@ -1,0 +1,46 @@
+00:46:32 | INFO  | world.py    | 🌍🌍🌍 World swm/TwoRoom-v1 initialized 🌍🌍🌍
+00:46:32 | INFO  | world.py    | 🕹️ 🕹️ 🕹️ Action space 🕹️ 🕹️ 🕹️
+00:46:32 | INFO  | world.py    | Box(-1.0, 1.0, (50, 2), float32)
+00:46:32 | INFO  | world.py    | 👁️ 👁️ 👁️ Observation space 👁️ 👁️ 👁️
+00:46:32 | INFO  | world.py    | Box(0.0, 224.0, (50, 10), float32)
+00:46:32 | INFO  | world.py    | ⚗️ ⚗️ ⚗️ Variation space ⚗️ ⚗️ ⚗️
+agent:
+    color: Box(0, 255, (3,), uint8)
+    position: Box(14.0, 209.0, (2,), float32)
+    radius: Box(7.0, 14.0, (1,), float32)
+    speed: Box(1.75, 10.5, (1,), float32)
+background:
+    color: Box(0, 255, (3,), uint8)
+door:
+    color: Box(0, 255, (3,), uint8)
+    number: Discrete(3, start=1)
+    position: MultiDiscrete([224 224 224])
+    size: MultiDiscrete([21 21 21], start=[1 1 1])
+rendering:
+    render_target: Discrete(2)
+target:
+    color: Box(0, 255, (3,), uint8)
+    position: Box(14.0, 209.0, (2,), float32)
+    radius: Box(7.0, 14.0, (1,), float32)
+task:
+    min_steps: Discrete(100, start=15)
+wall:
+    axis: Discrete(2)
+    border_color: Box(0, 255, (3,), uint8)
+    color: Box(0, 255, (3,), uint8)
+    thickness: Discrete(35, start=7)
+00:46:34 | INFO  | __init__.py | JAX version 0.6.2 available.
+00:46:35 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+00:46:35 | INFO  | __init__.py | Cached 'action' from '/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/stablewm_home/tworoom.h5'
+00:46:35 | INFO  | __init__.py | Cached 'proprio' from '/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/stablewm_home/tworoom.h5'
+/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:130: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:130: UserWarning: [33mWARN: The obs returned by the `step()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+CEM solve time: 304.5087 seconds
+CEM solve time: 304.8969 seconds
+[off lam=0.0] group_00.json: success 94.0% (swm 94.0) in 618s on mps

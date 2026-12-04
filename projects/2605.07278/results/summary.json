@@ -1,0 +1,68 @@
+{
+ "lambda_selection": {
+  "validation_success_pct": {
+   "0.0": 91.0,
+   "0.35": 97.0,
+   "0.85": 97.0
+  },
+  "selected_lambda": 0.35,
+  "rule": "max validation success; ties -> smaller lambda"
+ },
+ "paper": {
+  "off": 93.2,
+  "on": 98.0,
+  "gain": 4.8,
+  "on_groups": [
+   96.0,
+   98.0,
+   98.0,
+   98.0,
+   100.0
+  ],
+  "lambda": 0.35
+ },
+ "arms": {
+  "off": {
+   "mean": 95.6,
+   "sd_groups": 1.6733200530681511,
+   "groups": [
+    94.0,
+    96.0,
+    96.0,
+    98.0,
+    94.0
+   ],
+   "pooled": 95.6
+  },
+  "on_lam0.35": {
+   "mean": 97.6,
+   "sd_groups": 1.6733200530681511,
+   "groups": [
+    96.0,
+    96.0,
+    98.0,
+    98.0,
+    100.0
+   ],
+   "pooled": 97.6
+  }
+ },
+ "comparisons": {
+  "on_lam0.35_vs_off": {
+   "gain_pts": 2.0,
+   "ci95": [
+    0.0,
+    4.0
+   ],
+   "on_only": 6,
+   "off_only": 1,
+   "mcnemar_p": 0.125,
+   "groups_on_ge_off": 5
+  }
+ },
+ "verdict": {
+  "verdict": "inconclusive",
+  "rule_reason": "neither the verified nor the falsified condition holds",
+  "primary_lambda": 0.35
+ }
+}

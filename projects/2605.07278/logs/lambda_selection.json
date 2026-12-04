@@ -1,0 +1,9 @@
+{
+ "validation_success_pct": {
+  "0.0": 91.0,
+  "0.35": 97.0,
+  "0.85": 97.0
+ },
+ "selected_lambda": 0.35,
+ "rule": "max validation success; ties -> smaller lambda"
+}
