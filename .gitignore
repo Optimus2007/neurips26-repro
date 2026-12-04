@@ -1,0 +1,17 @@
+# macOS / external-drive metadata
+.DS_Store
+._*
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# secrets
+.env
+*.env
+.claude/settings.local.json
+# large artifacts (push to the Hub instead)
+*.pt
+*.ckpt
+*.safetensors
+wandb/
