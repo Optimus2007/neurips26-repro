@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py", line 229, in <module>
+    main()
+  File "/Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py", line 135, in main
+    env = Environment(args.game, sticky_action_prob=args.sticky, random_seed=args.seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Environment.__init__() got an unexpected keyword argument 'random_seed'
+real 1.64
+user 1.36
+sys 0.24

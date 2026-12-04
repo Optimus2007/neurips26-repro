@@ -1,0 +1,6 @@
+[asterix tadqn s0] step 10000 eval 1.60 (10s)
+[asterix tadqn s0] step 20000 eval 0.60 (30s)
+[asterix tadqn s0] step 30000 eval 1.00 (51s)
+real 53.42
+user 42.24
+sys 10.50

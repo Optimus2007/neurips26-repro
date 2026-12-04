@@ -1,0 +1,8 @@
+/Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py:219: RuntimeWarning: Mean of empty slice
+  w_upd.writerow([step, *np.nanmean(np.array(upd_acc), axis=0).tolist()])
+[asterix dqn s0] step 10000 eval 0.00 (6s)
+[asterix dqn s0] step 20000 eval 0.40 (17s)
+[asterix dqn s0] step 30000 eval 0.40 (28s)
+real 32.36
+user 25.67
+sys 6.19

@@ -1,0 +1,4 @@
+step,loss,mean_align_all,mean_align_kept,frac_full_align_all
+10000,0.004606489350702032,nan,nan,nan
+20000,0.00556465413879796,nan,nan,nan
+30000,0.006430961531857793,nan,nan,nan

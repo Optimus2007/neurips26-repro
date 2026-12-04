@@ -1,0 +1,8 @@
+# Python 3.11
+matplotlib==3.11.2
+minatar==1.0.15
+modal==1.7.0
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+torch==2.15.0

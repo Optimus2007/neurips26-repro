@@ -1,0 +1,43 @@
+{
+ "id": "2603.29501",
+ "arxiv": "https://arxiv.org/abs/2603.29501v3",
+ "title": "Target-Aligned Reinforcement Learning",
+ "authors": "Leonard S. Pleiss, James Harrison, Maximilian Schiffer",
+ "area": "General",
+ "tags": [
+  "Atari Games",
+  "Classic Reinforcement Learning",
+  "Continuous Control"
+ ],
+ "claim": "On four MinAtar games with DQN (2M steps, 5 seeds, batch 32), target-aligned oversampling (sample 64, keep the 32 most aligned) raises mean nAUC from 0.292 (DQN) and 0.340 (DQN with batch 64) to 0.420, and TA-DQN beats both baselines in every game (e.g. Asterix 0.272 vs. 0.090 and 0.096).",
+ "source": "Table 6 (top block), page 16",
+ "caption": "Table 6: Normalized area under the learning curve for all ablations in Figure 5. Evaluation returns are min-max normalized per game across all runs in this table to enable comparability within each column.",
+ "image": "img/2603.29501.png",
+ "image_w": 1180,
+ "image_h": 825,
+ "task": "Implement matched DQN, 64-batch DQN and TA-DQN on four MinAtar games for 2M steps and five seeds. Preserve target update cadence, alignment computation and normalized AUC reference. Report per-seed learning curves, per-game nAUC and aggregate.",
+ "details": [
+  [
+   "Metric",
+   "Normalized area under the learning curve (nAUC, in [0, 1], higher is better), computed from median-over-5-seeds evaluation returns min-max normalized per game across all runs in Table 6; no ± or seed spread is reported"
+  ],
+  [
+   "Compared against",
+   "TA-DQN (b = m) vs. vanilla DQN (batch 32) and DQN (2m) (batch 64, matched forward passes), identical hyperparameters otherwise"
+  ],
+  [
+   "The claim is falsified if",
+   "Using the stated hyperparameters and 5 seeds, TA-DQN's mean nAUC across the four games is not above both DQN and DQN (2m) by a margin clearly larger than the seed-to-seed spread, or TA-DQN fails to beat DQN (2m) in at least two of the four games."
+  ],
+  [
+   "Author code",
+   "No official code was found, so implement the method from the paper."
+  ],
+  [
+   "Compute the authors report",
+   "Paper says all non-Atari numerical experiments used a2024 MacBook Air M3; this includes the selected MinAtar scope unless clarified. RTX4090 workstation applies to separate Atari runs. Runtime/memory un reported."
+  ]
+ ],
+ "code": false,
+ "review": "revise"
+}
