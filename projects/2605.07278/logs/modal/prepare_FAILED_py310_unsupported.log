@@ -1,0 +1,7 @@
+2026-12-04T17:58:38Z
+<unknown>:0: DeprecationError: 2026-11-04: Python 3.10 is EOL and Modal will not support it in version 1.7.0. Please upgrade your local Python to 3.11 or later.
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-ksd3QacfXlstTOD5esabdQ
+Stopping app - uncaught exception raised locally: InvalidError("Unsupported Python version: '3.10'. When using the '2026.10' Image builder, Modal supports the following series: ['3.11', '3.12', '3.13', '3.14', '3.14t', '3.15', '3.15t'].").
+Error: Unsupported Python version: '3.10'. When using the '2026.10' Image builder, Modal supports the following series: ['3.11', '3.12', '3.13', '3.14', '3.14t', '3.15', '3.15t'].
+2026-12-04T17:58:43Z

@@ -1,0 +1,126 @@
+23:27:29 | INFO  | world.py    | 🌍🌍🌍 World swm/TwoRoom-v1 initialized 🌍🌍🌍
+23:27:29 | INFO  | world.py    | 🕹️ 🕹️ 🕹️ Action space 🕹️ 🕹️ 🕹️
+23:27:29 | INFO  | world.py    | Box(-1.0, 1.0, (50, 2), float32)
+23:27:29 | INFO  | world.py    | 👁️ 👁️ 👁️ Observation space 👁️ 👁️ 👁️
+23:27:29 | INFO  | world.py    | Box(0.0, 224.0, (50, 10), float32)
+23:27:29 | INFO  | world.py    | ⚗️ ⚗️ ⚗️ Variation space ⚗️ ⚗️ ⚗️
+agent:
+    color: Box(0, 255, (3,), uint8)
+    position: Box(14.0, 209.0, (2,), float32)
+    radius: Box(7.0, 14.0, (1,), float32)
+    speed: Box(1.75, 10.5, (1,), float32)
+background:
+    color: Box(0, 255, (3,), uint8)
+door:
+    color: Box(0, 255, (3,), uint8)
+    number: Discrete(3, start=1)
+    position: MultiDiscrete([224 224 224])
+    size: MultiDiscrete([21 21 21], start=[1 1 1])
+rendering:
+    render_target: Discrete(2)
+target:
+    color: Box(0, 255, (3,), uint8)
+    position: Box(14.0, 209.0, (2,), float32)
+    radius: Box(7.0, 14.0, (1,), float32)
+task:
+    min_steps: Discrete(100, start=15)
+wall:
+    axis: Discrete(2)
+    border_color: Box(0, 255, (3,), uint8)
+    color: Box(0, 255, (3,), uint8)
+    thickness: Discrete(35, start=7)
+23:27:31 | INFO  | __init__.py | JAX version 0.6.2 available.
+23:27:32 | INFO  | atomic_chec~| [atomic_save] installed crash-safe checkpoint plugin (write to sibling .tmp + fsync + atomic rename)
+23:27:32 | INFO  | __init__.py | Cached 'action' from '/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/stablewm_home/tworoom.h5'
+23:27:32 | INFO  | __init__.py | Cached 'proprio' from '/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/stablewm_home/tworoom.h5'
+/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/utils/passive_env_checker.py:130: UserWarning: [33mWARN: The obs returned by the `reset()` method was expecting a numpy array, actual type: <class 'torch.Tensor'>[0m
+  logger.warn(
+/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
+  gym.logger.warn("Casting input x to numpy array.")
+23:27:37 | ERROR | richuru.py  | Exception:
+Traceback (most recent call last):
+
+> File "/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/rcaux_eval.py", line 151, in <module>
+    main()
+    └ <function main at 0x11d3b40d0>
+
+  File "/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/rcaux_eval.py", line 113, in main
+    metrics = world.evaluate_from_dataset(
+              │     └ <function World.evaluate_from_dataset at 0x11d1bf640>
+              └ <stable_worldmodel.world.World object at 0x11d3a33a0>
+
+  File "/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/stable_worldmodel/world.py", line 960, in evaluate_from_dataset
+    self.step()
+    │    └ <function World.step at 0x11d1beef0>
+    └ <stable_worldmodel.world.World object at 0x11d3a33a0>
+  File "/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/stable_worldmodel/world.py", line 184, in step
+    actions = self.policy.get_action(self.infos)
+              │    │      │          │    └ {'env_name': array([list(['TwoRoom']), list(['TwoRoom']), list(['TwoRoom']),
+              │    │      │          │             list(['TwoRoom']), list(['TwoRoom']), lis...
+              │    │      │          └ <stable_worldmodel.world.World object at 0x11d3a33a0>
+              │    │      └ <function WorldModelPolicy.get_action at 0x11d157d90>
+              │    └ <stable_worldmodel.policy.WorldModelPolicy object at 0x144a33e50>
+              └ <stable_worldmodel.world.World object at 0x11d3a33a0>
+  File "/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/stable_worldmodel/policy.py", line 401, in get_action
+    outputs = self.solver(info_dict, init_action=self._next_init)
+              │    │      │                      │    └ None
+              │    │      │                      └ <stable_worldmodel.policy.WorldModelPolicy object at 0x144a33e50>
+              │    │      └ {'env_name': array([list(['TwoRoom']), list(['TwoRoom']), list(['TwoRoom']),
+              │    │               list(['TwoRoom']), list(['TwoRoom']), lis...
+              │    └ <stable_worldmodel.solver.cem.CEMSolver object at 0x144a31150>
+              └ <stable_worldmodel.policy.WorldModelPolicy object at 0x144a33e50>
+  File "/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/stable_worldmodel/solver/cem.py", line 77, in __call__
+    return self.solve(*args, **kwargs)
+           │    │      │       └ {'init_action': None}
+           │    │      └ ({'env_name': array([list(['TwoRoom']), list(['TwoRoom']), list(['TwoRoom']),
+           │    │               list(['TwoRoom']), list(['TwoRoom']), li...
+           │    └ <function CEMSolver.solve at 0x11d1552d0>
+           └ <stable_worldmodel.solver.cem.CEMSolver object at 0x144a31150>
+  File "/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'init_action': None}
+           │     └ (<stable_worldmodel.solver.cem.CEMSolver object at 0x144a31150>, {'env_name': array([list(['TwoRoom']), list(['TwoRoom']), li...
+           └ <function CEMSolver.solve at 0x11d155240>
+  File "/Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/stable_worldmodel/solver/cem.py", line 160, in solve
+    costs = self.model.get_cost(current_info, candidates)
+            │    │     │        │             └ tensor([[[[ 0.0000,  0.0000,  0.0000,  ...,  0.0000,  0.0000,  0.0000],
+            │    │     │        │                         [ 0.0000,  0.0000,  0.0000,  ...,  0.0000, ...
+            │    │     │        └ {'env_name': array([[list(['TwoRoom']), list(['TwoRoom']), list(['TwoRoom']),
+            │    │     │                  list(['TwoRoom']), list(['TwoRoom']), l...
+            │    │     └ <function JEPA.get_cost at 0x144948a60>
+            │    └ JEPA(
+            │        (encoder): ViTModel(
+            │          (embeddings): ViTEmbeddings(
+            │            (patch_embeddings): ViTPatchEmbeddings(
+            │              (projecti...
+            └ <stable_worldmodel.solver.cem.CEMSolver object at 0x144a31150>
+
+  File "/Volumes/AdityaSSD/neurips26-repro/projects/2605.07278/third_party/RC-aux/jepa.py", line 295, in get_cost
+    info_dict[k] = info_dict[k].to(device)
+    │         │    │         │     └ device(type='mps', index=0)
+    │         │    │         └ 'distance_to_target'
+    │         │    └ {'env_name': array([[list(['TwoRoom']), list(['TwoRoom']), list(['TwoRoom']),
+    │         │              list(['TwoRoom']), list(['TwoRoom']), l...
+    │         └ 'distance_to_target'
+    └ {'env_name': array([[list(['TwoRoom']), list(['TwoRoom']), list(['TwoRoom']),
+              list(['TwoRoom']), list(['TwoRoom']), l...
+
+TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS framework doesn't support float64. Please use float32 instead.
+       14.59 real         8.12 user         2.33 sys
+          1340342272  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              294295  page reclaims
+                8129  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               12163  voluntary context switches
+              109542  involuntary context switches
+        108946292755  instructions retired
+         34678456496  cycles elapsed
+          1159055832  peak memory footprint

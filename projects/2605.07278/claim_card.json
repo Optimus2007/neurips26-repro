@@ -1,0 +1,41 @@
+{
+ "id": "2605.07278",
+ "arxiv": "https://arxiv.org/abs/2605.07278v2",
+ "title": "Predictive but Not Plannable: RC-aux for Latent World Models",
+ "authors": "Wenyuan Li, Guang Li, Keisuke Maeda, Takahiro Ogawa, Miki Haseyama",
+ "area": "General",
+ "tags": [
+  "Robotics",
+  "World Models"
+ ],
+ "claim": "With a fixed RC-aux-trained model, adding validation-selected reachability gating to the latent planner improves success over the same model with gating disabled.",
+ "source": "Table 7",
+ "caption": "Planner and evaluation hyperparameters for the five-task pixel-control evaluation. Each local LeWM-family method is evaluated with five fixed groups of 50 episodes.",
+ "image": "img/2605.07278.webp",
+ "image_w": 1074,
+ "image_h": 218,
+ "task": "Reproduce TwoRoom planner off/on improvement using one immutable released RC-aux checkpoint and a trusted fixed-episode evaluator.",
+ "details": [
+  [
+   "Metric",
+   "Independent original environment success over identical five fixed groups of 50 episodes; paired episode wins/losses and group-level rates with complete coverage. No inference from lower learned planner cost to real success. Planner Eq25 C_basemax(m,1-lambdamax_intermediate R) DISCOUNTS cost for high reachability rather than adding a separate infeasibility penalty; lambda 0 recovers baseline when all other weights/settings fixed."
+  ],
+  [
+   "The paper reports",
+   "Table 2 same-checkpoint planner off/on TwoRoom 93.2/98.0%, +4.8 percentage points; Reacher 81.2/87.2%, +6.0. Paper selects lambda from {0,.35,.85} on disjoint validation episodes then freezes, with Table 7 TwoRoom/Reacher .35. Main RC-aux TwoRoom 98.0±1.4% is mean ± SD across five 50-episode groups, not training-seed uncertainty; paired off/on raw outcomes and off variance not authenticated."
+  ],
+  [
+   "Counts as reproduced if",
+   "Same-checkpoint fixed-episode independent environment evaluation and validated off/on cost semantics with disjoint lambda selection, calibrated paired gain and complete solve-plus-grade budget. Original source parity requires resolving published-versus-release horizon/index and lambda contradictions."
+  ],
+  [
+   "Author code",
+   "https://github.com/Guang000/RC-aux (pinned at commit cbdf3786b149df8145d6c7314f32f460d43c9695); https://huggingface.co/biubiu116/RC-aux (pinned at commit 1cb0e604f348191afb1393d63769d752d6b0881d)"
+  ],
+  [
+   "Compute the authors report",
+   "Section 4 reports a single NVIDIA RTX 6000 Ada GPU; checklist instead writes RTX A6000 Ada, requiring exact hardware clarification. Backbone/scoring parameter counts 18.034 M LeWM/18.710 M RC-aux (+3.74%). Timing Table 5 isolates H=5/1024 candidate cost calls with 5 warmups/20 measured calls, excluding environment/rendering/logging; not end-to-end episode or training time."
+  ]
+ ],
+ "code": true
+}
