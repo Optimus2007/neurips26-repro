@@ -2,7 +2,7 @@
 
 Final return = mean of the last 10 evaluations (each 5 episodes, ε=0.001), DQN arm, 2M steps.
 
-| game | per seed (s0..s4) | median | random policy | MinAtar reference DQN (Young & Tian 2019, Fig. 2, approx.) |
+| game | per seed (s0..s4) | median | random policy | MinAtar reference DQN (Young & Tian 2019; rough ranges, TO VERIFY against their figure before publishing) |
 |---|---|---|---|---|
 | Asterix | 24.5, 22.1, 23.8, 24.4, 38.1 | 24.4 | 0.3 | ~ 20–30 |
 | Breakout | 12.4, 16.4, 15.4, 16.0, 16.2 | 16.0 | 0.5 | ~ 10–15 |
