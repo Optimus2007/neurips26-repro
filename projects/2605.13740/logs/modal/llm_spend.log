@@ -1,0 +1,3 @@
+openrouter usage before dry run: $0.00001 (one 15-token test call)
+2026-12-04T18:30:05Z
+2026-12-04T18:37:39Z dry run seed 0 (4 atoms): all refused with HTTP 402 (OpenRouter balance $0, free tier). LLM spend: $0. Blocked until credits are added.

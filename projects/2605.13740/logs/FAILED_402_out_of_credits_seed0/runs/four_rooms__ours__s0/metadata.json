@@ -1,0 +1,25 @@
+{
+  "exp_id": "E1",
+  "env": "four_rooms",
+  "condition": "ours",
+  "seed": 0,
+  "hp_hash": "16a778ee87e2cbb8",
+  "llm_model": "qwen/qwen3.6-plus",
+  "hostname": "modal",
+  "git_sha": "unknown",
+  "cmd": [
+    "/usr/local/bin/python",
+    "/root/pinductor/main.py",
+    "--config-path",
+    "/root/pinductor/scripts/paper/configs/ours",
+    "--config-name",
+    "four_rooms",
+    "+extras.approach=ours",
+    "+extras.environment=four_rooms",
+    "+extras.experiment=paper",
+    "seed=0",
+    "num_episodes=3",
+    "hydra.run.dir=/root/pinductor/outputs/paper_runs/runs/E1__four_rooms__ours__s0__16a778ee87e2cbb8"
+  ],
+  "started_at": "2026-12-04T18:31:57Z"
+}

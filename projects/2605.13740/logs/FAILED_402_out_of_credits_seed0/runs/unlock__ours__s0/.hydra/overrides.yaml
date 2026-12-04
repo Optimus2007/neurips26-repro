@@ -1,0 +1,5 @@
+- +extras.approach=ours
+- +extras.environment=unlock
+- +extras.experiment=paper
+- seed=0
+- num_episodes=3

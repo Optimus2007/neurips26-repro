@@ -1,0 +1,5 @@
+- +extras.approach=curtis_their
+- +extras.environment=four_rooms
+- +extras.experiment=paper
+- seed=0
+- num_episodes=3

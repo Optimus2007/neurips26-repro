@@ -1,0 +1,5 @@
+[plan] E1: 3 ep over 1 groups
+[1/1] launching four_rooms/curtis_their/s0
+[four_rooms/curtis_their/s0] rc=1 ep=0/3 wall=310.4s tokens=0+0
+  cum: {'rate_limited': 3} | elapsed 311s
+[done] {'rate_limited': 3}

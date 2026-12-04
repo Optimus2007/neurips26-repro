@@ -1,0 +1,7 @@
+{
+  "+extras.approach": "curtis_their",
+  "+extras.environment": "unlock",
+  "+extras.experiment": "paper",
+  "num_episodes": 3,
+  "seed": 0
+}

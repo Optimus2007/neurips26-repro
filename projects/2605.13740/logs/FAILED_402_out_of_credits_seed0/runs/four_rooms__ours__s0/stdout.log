@@ -1,0 +1,35 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.11.18)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+[[36m2026-12-04 18:32:09,160[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - Loading offline dataset: /root/pinductor/uncertain_worms/environments/minigrid/trajectory_data/MyMiniGrid-FourRooms-v0_paper_N10.pkl[0m
+[[36m2026-12-04 18:32:09,166[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - Offline updating models[0m
+[[36m2026-12-04 18:32:09,167[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [STRATIFIED SPLIT] train=6 (succ=4, fail=2), test=4 (succ=3, fail=1)[0m
+[[36m2026-12-04 18:32:09,167[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - Updating models using REx jointly for: initial_func, observation_func, transition_func, and reward_func[0m
+[[36m2026-12-04 18:32:09,167[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Evaluating score using particle filtering with distance_soft[0m
+[[36m2026-12-04 18:32:09,328[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 0 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,329[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 1 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,329[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 2 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,329[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 3 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,329[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 4 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,329[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 5 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,330[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [LIKELIHOOD] clamped=-100.0000 raw=-100.0000 n_collapsed=6/6 min_raw=-inf max_raw=-inf[0m
+[[36m2026-12-04 18:32:09,330[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Evaluating score using particle filtering with distance_soft[0m
+[[36m2026-12-04 18:32:09,407[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 0 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,408[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 1 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,408[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 2 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,408[0m][[34mparticle_filtering.get_score_metrics[0m][[32mINFO[0m] - [ScoreEvaluator] Episode 3 metrics: pf_score=-inf, best_dist=inf, mean_ESS=0.0000, min_ESS=0.0000[0m
+[[36m2026-12-04 18:32:09,408[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [LIKELIHOOD] clamped=-100.0000 raw=-100.0000 n_collapsed=4/4 min_raw=-inf max_raw=-inf[0m
+[[36m2026-12-04 18:32:09,409[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [MONOTONE] Initial bound: -100.0000[0m
+[[36m2026-12-04 18:32:09,409[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - --------------------[0m
+[[36m2026-12-04 18:32:09,409[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - REx Step 0: Attempting to generate new code[0m
+[[36m2026-12-04 18:32:09,409[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [MULTI_INIT] Step 0/1 — sampling from root (iter=-1).[0m
+[[36m2026-12-04 18:32:09,409[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - Sampling new code:
+RexNode(iter=-1, depth=0,
+        train_coverage=-100.0000, test_coverage=-100.0000,
+        alpha=1.0000, beta=1.0000, to_update=True)[0m
+[[36m2026-12-04 18:32:09,409[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - Attempt 0 to generate valid code from sampled node[0m
+[[36m2026-12-04 18:32:09,410[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - Jointly updating models: initial_func, observation_func, transition_func, and reward_func[0m
+[[36m2026-12-04 18:32:09,410[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [Joint] no execution errors[0m
+[[36m2026-12-04 18:32:09,410[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [Joint] First model update[0m
+[[36m2026-12-04 18:32:09,422[0m][[34muncertain_worms.policies.partially_obs_planning_agent[0m][[32mINFO[0m] - [Joint] Prompting for feedback[0m
+[[36m2026-12-04 18:32:09,422[0m][[34muncertain_worms.policies.base_policy[0m][[32mINFO[0m] - Code Gen Attempt 0 ...[0m
+[[36m2026-12-04 18:32:09,640[0m][[34muncertain_worms.utils[0m][[31mERROR[0m] - [OPENROUTER_OUT_OF_CREDITS] status=402 after no_swap primary_remaining=$-0.0 backup_remaining=? — aborting (top up at https://openrouter.ai/settings/credits)[0m

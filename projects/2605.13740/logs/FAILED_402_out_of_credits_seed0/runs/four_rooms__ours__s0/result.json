@@ -1,0 +1,11 @@
+{
+  "returncode": 1,
+  "wall_seconds": 12.971475839614868,
+  "rewards": [],
+  "avg_reward": null,
+  "steps_per_episode": [],
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "llm_calls": 0,
+  "likelihood_final": -100.0
+}

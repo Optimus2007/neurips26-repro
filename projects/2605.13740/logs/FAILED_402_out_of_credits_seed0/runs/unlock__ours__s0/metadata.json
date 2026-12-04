@@ -1,0 +1,25 @@
+{
+  "exp_id": "E1",
+  "env": "unlock",
+  "condition": "ours",
+  "seed": 0,
+  "hp_hash": "e4bb2e2385ec11c8",
+  "llm_model": "qwen/qwen3.6-plus",
+  "hostname": "modal",
+  "git_sha": "unknown",
+  "cmd": [
+    "/usr/local/bin/python",
+    "/root/pinductor/main.py",
+    "--config-path",
+    "/root/pinductor/scripts/paper/configs/ours",
+    "--config-name",
+    "unlock",
+    "+extras.approach=ours",
+    "+extras.environment=unlock",
+    "+extras.experiment=paper",
+    "seed=0",
+    "num_episodes=3",
+    "hydra.run.dir=/root/pinductor/outputs/paper_runs/runs/E1__unlock__ours__s0__e4bb2e2385ec11c8"
+  ],
+  "started_at": "2026-12-04T18:31:57Z"
+}

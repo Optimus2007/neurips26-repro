@@ -1,0 +1,74 @@
+/usr/local/lib/python3.11/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.width to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.width` for environment variables or `env.get_wrapper_attr('width')` that will search the reminding wrappers.[0m
+  logger.warn(
+/usr/local/lib/python3.11/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.height to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.height` for environment variables or `env.get_wrapper_attr('height')` that will search the reminding wrappers.[0m
+  logger.warn(
+Error executing job with overrides: ['+extras.approach=ours', '+extras.environment=four_rooms', '+extras.experiment=paper', 'seed=0', 'num_episodes=3']
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 92, in _call_target
+    return _target_(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/policies/partially_obs_planning_agent.py", line 1689, in __init__
+    self.offline_update_models() # this is where we do the intial training of the model
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/policies/partially_obs_planning_agent.py", line 2875, in offline_update_models
+    node, num_rex_nodes = self.joint_update_models_rex(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/policies/partially_obs_planning_agent.py", line 3883, in joint_update_models_rex
+    to_update, new_messages, model_code = self._joint_update_model(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/policies/partially_obs_planning_agent.py", line 4416, in _joint_update_model
+    code_str = self.gpt_joint_update_model(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/policies/partially_obs_planning_agent.py", line 1774, in gpt_joint_update_model
+    code_str, local_scope = requery_joint(
+                            ^^^^^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/policies/base_policy.py", line 347, in requery_joint
+    code, _ = query_llm(
+              ^^^^^^^^^^
+  File "/root/pinductor/uncertain_worms/utils.py", line 483, in query_llm
+    raise OpenRouterOutOfCreditsError(
+uncertain_worms.utils.OpenRouterOutOfCreditsError: OpenRouter both keys returned 402. primary_remaining=$-0.0 backup_remaining=$None
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/pinductor/main.py", line 581, in <module>
+    main()
+  File "/usr/local/lib/python3.11/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            ^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/usr/local/lib/python3.11/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/main.py", line 577, in main
+    run_app(cfg)
+  File "/root/pinductor/main.py", line 197, in run_app
+    agent: Policy = hydra.utils.instantiate(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 226, in instantiate
+    return instantiate_node(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 347, in instantiate_node
+    return _call_target(_target_, partial, args, kwargs, full_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 97, in _call_target
+    raise InstantiationException(msg) from e
+hydra.errors.InstantiationException: Error in call to target 'uncertain_worms.policies.partially_obs_planning_agent.LLMPartiallyObsPlanningAgent':
+OpenRouterOutOfCreditsError('OpenRouter both keys returned 402. primary_remaining=$-0.0 backup_remaining=$None')
+full_key: agent

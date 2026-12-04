@@ -1,0 +1,7 @@
+{
+  "+extras.approach": "ours",
+  "+extras.environment": "four_rooms",
+  "+extras.experiment": "paper",
+  "num_episodes": 3,
+  "seed": 0
+}

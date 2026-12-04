@@ -1,0 +1,1642 @@
+#define system
+You are modeling a partially observable environment from action-observation trajectories.
+
+ENVIRONMENT
+-----------
+Grid world with boundary walls and a locked door separating the map into two sections. A key is placed in the accessible section, and the goal is located behind the locked door. Agent starts in the initial section with random position and direction. The room layout is fixed, while agent start position, key position, and goal position VARY between episodes.
+
+GOAL
+----
+
+
+Your task is to model the distribution of initial states, observations, transitions, and rewards in Python.
+You need to implement code that captures the dynamics observed in the data below.
+
+IMPORTANT CONSTRAINTS
+---------------------
+- You have NO access to the true state -- it is hidden.
+- You only observe the agent's partial field of view after each action.
+- Your models must explain how observations change when actions are taken.
+- Observations are partial views of a persistent world. Successive observations are snapshots of the same underlying state evolving under your transition model, not independent frames. Keep in mind that the agent itself occupies space in its view, which can momentarily mask part of what is otherwise stable.
+
+You have no access to the true states as they stay hidden. 
+Below are samples of Actions and Observations from the environment for different episodes. Each Input (action) is followed by the Output (observation) received after taking that action. You should model the different models that explain the observed dynamics. 
+Note: The samples do NOT show the underlying State because it is hidden.
+
+Observation format: Each observation is a grid that represents the agent's field of view (point of view). The agent is always at the same fixed position within this grid. The rest of the grid cells represent the environment as perceived by the agent at that particular step. The grid thus encodes what the agent sees in front of it at each step.
+
+Use the samples and the environment specifications below to make an informed guess about the different models.
+
+You do not observe true initial states directly. Infer the initial-state distribution from the environment description and from the first observation of each episode. `initial_func` should sample a plausible hidden state consistent with those clues.
+
+OBSERVED DATA
+-------------
+
+
+--- Episode 1 ---
+
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 2  2  2]], dir=0, carrying=None)
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 7  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  7  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  7]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  7 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  7 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 6  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 6  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 6  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: toggle
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  4 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  2]
+ [ 1  1 12]
+ [ 1  1  2]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [10  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1 10 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 1, Terminated: True
+
+
+
+
+--- Episode 2 ---
+
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  2 12]
+ [ 2  2  1]], dir=1, carrying=None)
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  7  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  7  1]
+ [ 1  1 12]
+ [ 2  6  2]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  7]
+ [ 1  1 12]
+ [ 2  2  6]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  6]
+ [ 2  1 12]
+ [ 2  1  7]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  7 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: toggle
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  7 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=2, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 2  2  6]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: toggle
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  4 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  2]
+ [ 1  1 12]
+ [ 1  1  2]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [10  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1 10 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 1, Terminated: True
+
+
+
+
+--- Episode 3 ---
+
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=1, carrying=None)
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 7  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  7  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  7]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  7 12]
+ [ 2  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: drop
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  7 12]
+ [ 2  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 6  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: toggle
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  4 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  2]
+ [ 1  1 12]
+ [ 1  1  2]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [10  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1 10 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 1, Terminated: True
+
+
+
+
+--- Episode 4 ---
+
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=3, carrying=None)
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  2  2]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 7  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  7  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  7  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  7]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 2  2  2]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 1  1  7]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  7 12]
+ [ 2  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 2  2  2]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 6  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: toggle
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  4 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  2]
+ [ 1  1 12]
+ [ 1  1  2]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [10  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1 10 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 1, Terminated: True
+
+
+
+
+--- Episode 5 ---
+
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  7]], dir=0, carrying=None)
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  7 12]
+ [ 2  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  1  7]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  2 12]
+ [ 1  2  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 6  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 2  2  2]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  2]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  2]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  2 12]
+ [ 1  2  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 6  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  6  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  6]
+ [ 2  1 12]
+ [ 2  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  2 12]
+ [ 2  2  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 7  1 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  7 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  7]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: drop
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 1  7  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  7]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  1]
+ [ 2  2 12]
+ [ 2  2  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  7  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  7  1]
+ [ 2  1 12]
+ [ 2  2  2]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  7]
+ [ 2  2 12]
+ [ 2  2  2]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  2 12]
+ [ 2  2  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  7]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  2 12]
+ [ 2  2  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 7  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  7  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  7  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  7]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  7]], dir=0, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  7 12]
+ [ 2  1  1]], dir=1, carrying=None)
+Reward: 0, Terminated: False
+
+
+Action: pickup
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=1, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 2  1 12]
+ [ 2  1  1]], dir=2, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: right
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [ 1  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  1  1]
+ [ 6  1 12]
+ [ 2  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  6 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: toggle
+
+MinigridObservation(image=
+[[ 1  2  1]
+ [ 1  4 12]
+ [ 1  2  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  2]
+ [ 1  1 12]
+ [ 1  1  2]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 1  1  1]
+ [10  1 12]
+ [ 1  1  1]], dir=0, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: left
+
+MinigridObservation(image=
+[[ 2  2  4]
+ [ 1  1 12]
+ [ 1  1  1]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  1 12]
+ [ 2  1  1]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+Action: forward
+
+MinigridObservation(image=
+[[ 2  2  2]
+ [ 2  2 12]
+ [ 2  2  1]], dir=3, carrying=7)
+Reward: 0, Terminated: False
+
+
+
+
+CODE TEMPLATE
+-------------
+Implement the initial_func, observation_func, transition_func, and reward_func functions following the template below.
+
+```
+# type: ignore
+# ─────────────────────────────────────────────────────────────────────
+# LLM context template — NOT an importable module.
+#
+# This file is read as plain text and injected into the LLM prompt so
+# the model understands the Minigrid state/observation API.  It is
+# never imported by Python code.  The authoritative implementations
+# live in minigrid_env.py.
+# ─────────────────────────────────────────────────────────────────────
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import IntEnum
+from typing import Any, List, Optional, Tuple
+
+import numpy as np
+from numpy.typing import NDArray
+
+AGENT_DIR_TO_STR = {0: ">", 1: "V", 2: "<", 3: "^"}
+DIR_TO_VEC = [
+    # Pointing right (positive X)
+    np.array((1, 0)),
+    # Down (positive Y)
+    np.array((0, 1)),
+    # Pointing left (negative X)
+    np.array((-1, 0)),
+    # Up (negative Y)
+    np.array((0, -1)),
+]
+
+SEE_THROUGH_WALLS = True
+
+
+class ObjectTypes(IntEnum):
+    unseen = 0
+    empty = 1
+    wall = 2
+    open_door = 4
+    closed_door = 5
+    locked_door = 6
+    key = 7
+    ball = 8
+    box = 9
+    goal = 10
+    lava = 11
+    agent = 12
+
+
+class Direction(IntEnum):
+    facing_right = 0
+    facing_down = 1
+    facing_left = 2
+    facing_up = 3
+
+
+class Actions(IntEnum):
+    left = 0  # Turn left
+    right = 1  # Turn right
+    forward = 2  # Move forward
+    pickup = 3  # Pick up an object
+    drop = 4  # Drop an object
+    toggle = 5  # Toggle/activate an object
+    done = 6  # Done completing the task
+
+
+@dataclass
+class MinigridObservation(Observation):
+    """POMDP-clean observation — three perceptual fields the agent reads
+    each step.
+
+    Args:
+        `image`: 3x3 field of view in front of the agent.
+        `agent_dir`: compass — facing direction
+                     (0=right, 1=down, 2=left, 3=up). Proprioception.
+        `carrying`: object the agent holds (`None` if empty).
+                    Proprioception.
+
+    ``reward`` and ``terminated`` are NOT fields of the observation:
+    they are *outcomes of the transition* computed by ``reward_func``,
+    not perceptual signals that ``obs_func`` should be asked to
+    reproduce. The agent still sees them per step (they appear in the
+    OBSERVED DATA block alongside each obs), but ``obs_func`` should
+    fill only ``image`` (and may set ``agent_dir`` / ``carrying`` if
+    the underlying state carries them).
+
+    Absolute position and the full grid are NOT part of the observation
+    — the agent never sees them. Any code that reads or writes
+    ``obs.agent_pos`` will crash.
+    """
+
+    image: NDArray[np.int8]
+    agent_dir: int = 0
+    carrying: Optional[int] = None
+
+
+@dataclass
+class MinigridState(State):
+    """An agent exists in an indoor multi-room environment represented by a
+    grid."""
+
+    grid: NDArray[np.int8]  # Indexed as grid[x, y] where x=column, y=row
+    agent_pos: Tuple[int, int]  # (x, y) position in the grid
+    agent_dir: int  # 0=right, 1=down, 2=left, 3=up
+    carrying: Optional[int]  # ObjectType being carried, or None
+
+    @property
+    def front_pos(self) -> Tuple[int, int]:
+        """Get the (x, y) position of the cell directly in front of the agent."""
+        return (
+            np.array(self.agent_pos) + np.array(DIR_TO_VEC[self.agent_dir])
+        ).tolist()
+
+    @property
+    def width(self) -> int:
+        return self.grid.shape[0]  # grid[x, y]: shape[0] = width (x-axis)
+
+    @property
+    def height(self) -> int:
+        return self.grid.shape[1]  # grid[x, y]: shape[1] = height (y-axis)
+
+    def get_type_indices(self, obj_type: int) -> List[Tuple[int, int]]:
+        """Return list of (x, y) positions where grid contains obj_type."""
+        idxs = np.where(self.grid == obj_type)
+        return list(zip(idxs[0], idxs[1]))  # List of (x, y) tuples
+
+
+    def get_field_of_view(self, view_size: int) -> NDArray[np.int8]:
+        """Returns the field of view in front of the agent.
+
+        DO NOT modify this function.
+        """
+
+        # Get the extents of the square set of tiles visible to the agent
+        # Facing right
+        if self.agent_dir == 0:
+            topX = self.agent_pos[0]
+            topY = self.agent_pos[1] - view_size // 2
+        # Facing down
+        elif self.agent_dir == 1:
+            topX = self.agent_pos[0] - view_size // 2
+            topY = self.agent_pos[1]
+        # Facing left
+        elif self.agent_dir == 2:
+            topX = self.agent_pos[0] - view_size + 1
+            topY = self.agent_pos[1] - view_size // 2
+        # Facing up
+        elif self.agent_dir == 3:
+            topX = self.agent_pos[0] - view_size // 2
+            topY = self.agent_pos[1] - view_size + 1
+        else:
+            assert False, "invalid agent direction"
+
+        fov = np.full((view_size, view_size), ObjectTypes.wall, dtype=self.grid.dtype)
+
+        # Compute the overlapping region in the grid.
+        gx0 = max(topX, 0)
+        gy0 = max(topY, 0)
+        gx1 = min(topX + view_size, self.grid.shape[0])
+        gy1 = min(topY + view_size, self.grid.shape[1])
+
+        # Determine where the overlapping region goes in the padded array.
+        px0 = max(0, -topX)
+        py0 = max(0, -topY)
+
+        # Copy the overlapping slice.
+        fov[px0 : px0 + (gx1 - gx0), py0 : py0 + (gy1 - gy0)] = self.grid[
+            gx0:gx1, gy0:gy1
+        ]
+
+        for _ in range(self.agent_dir + 1):
+            # Rotate left
+            fov = np.rot90(fov.T, k=1).T
+
+        agent_pos = (fov.shape[0] // 2, fov.shape[1] - 1)
+        fov[agent_pos] = ObjectTypes.agent
+
+        return fov
+
+def initial_func(empty_state:MinigridState):
+    """
+    Input:
+        empty_state (MinigridState): An empty state with only the walls filled into the grid
+    Returns:
+        state (MinigridState): the initial state of the environment
+    """
+    raise NotImplementedError
+
+def observation_func(state, action, empty_obs):
+    """
+    Args:
+        state (MinigridState): the state of the environment
+        action (int): the previous action that was taken
+        empty_obs (MinigridObservation): an empty observation that needs to be filled and returned
+    Returns:
+        obs (MinigridObservation): observation of the agent
+    """
+    raise NotImplementedError
+
+def transition_func(state, action):
+    """
+    Args:
+        state (MinigridState): the state of the environment 
+        action (int): action to be taken in state `state`
+    Returns:
+        new_state (MinigridState): the new state of the environment
+    """
+    raise NotImplementedError
+
+def reward_func(state, action, next_state):
+    """
+    Args:
+        state (MinigridState): the state of the environment
+        action (int): the action to be executed
+        next_state (MinigridState): the next state of the environment
+    Returns:
+        reward (float): the reward of that state
+        done (bool): whether the episode is done
+    """
+    raise NotImplementedError
+```
+
+INSTRUCTIONS
+------------
+1. First, explain in plain English what you believe the dynamics are:
+   - Which hidden variables are randomized at the start of each episode?
+   - What does each observation field mean?
+   - How does the hidden state change when each action is taken?
+   - What actions succeed or fail, and why?
+2. Then, implement the initial_func, observation_func, transition_func, and reward_func functions.
+
+Rules:
+- You must implement the initial_func, observation_func, transition_func, and reward_func functions.
+- Create helper functions only INSIDE the scope of the initial_func, observation_func, transition_func, and reward_func functions.
+- Do not create new classes or import new modules.
+- Do not overfit to specific sample indices — use general rules.
+- Put the initial_func, observation_func, transition_func, and reward_func functions in a python code block.
+
+Generalization principles
+-------------------------
+Your goal is to build a **world model**: a compact, general description of
+how the environment behaves. The samples below are a few trajectories from
+the environment distribution; the model you write must work on trajectories
+you have never seen.
+
+1. **Rules over memorization.** Express conditions on the semantic content
+   of states, not on the literal arrays present in the samples. A rule that
+   hard-codes a specific sample fragment will break on the next draw.
+2. **Cover the space, not the sample.** Enumerate every plausible case the
+   environment can produce and decide what should happen in each, even
+   when the sample does not exercise it. Missing a rare case is usually
+   worse than being slightly inexact on a common one.
+3. **Parsimony.** Prefer the shortest rule consistent with the data. Long
+   nested branches enumerating specific sample values almost always overfit.
+4. **No episode or step references.** "Episode N ended at step T" is not a
+   rule you can use at deployment. Conditions must depend only on the
+   arguments your function receives.
+5. **One coherent hypothesis.** When several samples disagree, choose the
+   single most general rule consistent with all of them — do not stack
+   special cases for each one.
+

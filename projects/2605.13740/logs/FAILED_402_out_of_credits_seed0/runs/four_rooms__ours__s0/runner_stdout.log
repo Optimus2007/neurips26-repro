@@ -1,0 +1,5 @@
+[plan] E1: 3 ep over 1 groups
+[1/1] launching four_rooms/ours/s0
+[four_rooms/ours/s0] rc=1 ep=0/3 wall=13.0s tokens=0+0
+  cum: {'failed': 3} | elapsed 13s
+[done] {'failed': 3}

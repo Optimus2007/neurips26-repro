@@ -1,0 +1,76 @@
+/usr/local/lib/python3.11/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.width to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.width` for environment variables or `env.get_wrapper_attr('width')` that will search the reminding wrappers.[0m
+  logger.warn(
+/usr/local/lib/python3.11/site-packages/gymnasium/core.py:311: UserWarning: [33mWARN: env.height to get variables from other wrappers is deprecated and will be removed in v1.0, to get this variable you can do `env.unwrapped.height` for environment variables or `env.get_wrapper_attr('height')` that will search the reminding wrappers.[0m
+  logger.warn(
+Error executing job with overrides: ['+extras.approach=curtis_their', '+extras.environment=four_rooms', '+extras.experiment=paper', 'seed=0', 'num_episodes=3']
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 92, in _call_target
+    return _target_(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/curtis_baseline/uncertain_worms/policies/partially_obs_planning_agent.py", line 675, in __init__
+    self.offline_update_models()
+  File "/root/pinductor/curtis_baseline/uncertain_worms/policies/partially_obs_planning_agent.py", line 1006, in offline_update_models
+    node, num_rex_nodes = self.update_models_rex(
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/curtis_baseline/uncertain_worms/policies/partially_obs_planning_agent.py", line 1103, in update_models_rex
+    to_update, new_messages, model_code = self._update_model(
+                                          ^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/curtis_baseline/uncertain_worms/policies/partially_obs_planning_agent.py", line 1246, in _update_model
+    code_str = self.gpt_update_model(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/curtis_baseline/uncertain_worms/policies/partially_obs_planning_agent.py", line 745, in gpt_update_model
+    code_str, local_scope = requery(
+                            ^^^^^^^^
+  File "/root/pinductor/curtis_baseline/uncertain_worms/policies/base_policy.py", line 164, in requery
+    code, _ = query_llm(messages)
+              ^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/curtis_baseline/uncertain_worms/utils.py", line 251, in query_llm
+    raise e
+  File "/root/pinductor/curtis_baseline/uncertain_worms/utils.py", line 245, in query_llm
+    str(response_json["choices"][0]["message"]["content"]),
+        ~~~~~~~~~~~~~^^^^^^^^^^^
+KeyError: 'choices'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/pinductor/curtis_baseline/main.py", line 307, in <module>
+    main()
+  File "/usr/local/lib/python3.11/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            ^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/usr/local/lib/python3.11/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/pinductor/curtis_baseline/main.py", line 303, in main
+    run_app(cfg)
+  File "/root/pinductor/curtis_baseline/main.py", line 96, in run_app
+    agent: Policy = hydra.utils.instantiate(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 226, in instantiate
+    return instantiate_node(
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 347, in instantiate_node
+    return _call_target(_target_, partial, args, kwargs, full_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/hydra/_internal/instantiate/_instantiate2.py", line 97, in _call_target
+    raise InstantiationException(msg) from e
+hydra.errors.InstantiationException: Error in call to target 'uncertain_worms.policies.partially_obs_planning_agent.LLMPartiallyObsPlanningAgent':
+KeyError('choices')
+full_key: agent
