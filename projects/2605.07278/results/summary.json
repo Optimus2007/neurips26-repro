@@ -45,6 +45,18 @@
     100.0
    ],
    "pooled": 97.6
+  },
+  "on_lam0.85": {
+   "mean": 97.6,
+   "sd_groups": 1.6733200530681511,
+   "groups": [
+    96.0,
+    96.0,
+    98.0,
+    98.0,
+    100.0
+   ],
+   "pooled": 97.6
   }
  },
  "comparisons": {
@@ -57,6 +69,17 @@
    "on_only": 6,
    "off_only": 1,
    "mcnemar_p": 0.125,
+   "groups_on_ge_off": 5
+  },
+  "on_lam0.85_vs_off": {
+   "gain_pts": 2.0,
+   "ci95": [
+    -0.4,
+    4.3999999999999995
+   ],
+   "on_only": 7,
+   "off_only": 2,
+   "mcnemar_p": 0.1796875,
    "groups_on_ge_off": 5
   }
  },

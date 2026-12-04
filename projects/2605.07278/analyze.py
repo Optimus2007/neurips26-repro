@@ -108,9 +108,9 @@ def main():
         ax.scatter(np.full(5, x[i] + 0.18) + np.linspace(-0.08, 0.08, 5), grp, s=10, color="k", zorder=3)
     ax.set_xticks(x, labels)
     ax.set_ylabel("TwoRoom success rate (%)")
-    ax.set_ylim(70, 102)
+    ax.set_ylim(70, 107)
     ax.set_title("RC-aux, same released checkpoint: planner gating off vs on")
-    ax.legend(loc="lower right", fontsize=8)
+    ax.legend(loc="upper center", ncol=2, fontsize=8, frameon=False)
     fig.tight_layout()
     fig.savefig(RES / "fig_table2_tworoom.png", dpi=160)
 

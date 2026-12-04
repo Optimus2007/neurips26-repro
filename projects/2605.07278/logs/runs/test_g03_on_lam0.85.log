@@ -41,3 +41,6 @@ wall:
   logger.warn(
 /Users/adityakeshri/.venvs/neurips26-2605.07278/lib/python3.10/site-packages/gymnasium/spaces/box.py:424: UserWarning: [33mWARN: Casting input x to numpy array.[0m
   gym.logger.warn("Casting input x to numpy array.")
+CEM solve time: 308.8985 seconds
+CEM solve time: 311.9772 seconds
+[on lam=0.85] group_03.json: success 98.0% (swm 98.0) in 629s on mps
