@@ -1,0 +1,40 @@
+Pool Size: 28035
+Loading test set from: /root/proj/third_party/wav_minigrid/data/MiniGrid-Empty-Interact-6x6-o3-v0_MultiTaskPolicy_policy_test_set_for_active_learning.npz
+Test Size: 434
+AL Pool Size: 28035
+
+=================== Strategy: Random ===================
+Loading Stage 1 Model from: /root/proj/third_party/wav_minigrid/checkpoints/pretrained_base_world_model.pth
+Round 0 Eval: MSE=4.53510
+Round 1: Selected 100. Labeled Total: 100
+Round 1: Training dataset size: 300
+Frozen 9 modules for fine-tuning.
+Round 1 Eval: MSE=1.91269
+Round 2: Selected 100. Labeled Total: 200
+Round 2: Training dataset size: 400
+Frozen 9 modules for fine-tuning.
+Round 2 Eval: MSE=1.11664
+Round 3: Selected 100. Labeled Total: 300
+Round 3: Training dataset size: 500
+Frozen 9 modules for fine-tuning.
+Round 3 Eval: MSE=1.00364
+Round 4: Selected 100. Labeled Total: 400
+Round 4: Training dataset size: 600
+Frozen 9 modules for fine-tuning.
+Round 4 Eval: MSE=0.84506
+Round 5: Selected 100. Labeled Total: 500
+Round 5: Training dataset size: 700
+Frozen 9 modules for fine-tuning.
+Round 5 Eval: MSE=0.70280
+
+============= All Strategies Summary =============
+
+>>> Strategy: Random
+  Round  0 | Labeled     0 | MSE 4.53510
+  Round  1 | Labeled   100 | MSE 1.91269
+  Round  2 | Labeled   200 | MSE 1.11664
+  Round  3 | Labeled   300 | MSE 1.00364
+  Round  4 | Labeled   400 | MSE 0.84506
+  Round  5 | Labeled   500 | MSE 0.70280
+
+--- STDERR ---

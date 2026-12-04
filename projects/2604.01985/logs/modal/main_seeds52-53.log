@@ -1,0 +1,29 @@
+<unknown>:0: DeprecationError: 2026-11-04: Python 3.10 is EOL and Modal will not support it in version 1.7.0. Please upgrade your local Python to 3.11 or later.
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-BvxToU4DTzofq9yBcXg7yh
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/modal_app.py
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/wav_worker.py
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/third_party/wav_minig
+│   rid
+└── ✓ Created Function run_one.
+Launching 12 CPU containers: ['Random', 'Hard-Oracle', 'Uncertainty', 'Progress', 'RLIR', 'WAV'] x seeds [52, 53], 5 rounds
+Random_seed52: rc=0 5.4 min task=ta-01M913TM9KMW32D8W1TY9ER6AR
+Hard-Oracle_seed52: rc=0 5.5 min task=ta-01M913TM8FBFBDS2D8V6EJ6DFR
+Uncertainty_seed52: rc=0 7.6 min task=ta-01M913TMXPRGQEMNM6B2R2EWGR
+Progress_seed52: rc=0 6.1 min task=ta-01M913TMKQD8KJEKPSBSPS65YR
+RLIR_seed52: rc=0 6.6 min task=ta-01M913TN33V7VAS3MC3DFJTXAR
+WAV_seed52: rc=0 6.9 min task=ta-01M913TN9AAZJ6QSTMT1A9SW6R
+Random_seed53: rc=0 4.5 min task=ta-01M913TNQ75F08QFZ4YWESDBAR
+Hard-Oracle_seed53: rc=0 5.8 min task=ta-01M913TNKBAZREF14R7ZT3CBFR
+Uncertainty_seed53: rc=0 7.2 min task=ta-01M913TNEJKBFKSNFKBXWW584R
+Progress_seed53: rc=0 6.6 min task=ta-01M913TNVQM5ETG51H3H5A06AR
+RLIR_seed53: rc=0 6.6 min task=ta-01M913TP4GWY0HEV0ZWZ6TABWR
+WAV_seed53: rc=0 7.2 min task=ta-01M913TPEW0Y0YS5CKVZE4714R
+TOTAL container-minutes: 76.1
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-BvxToU4DTzofq9yBcXg7yh
