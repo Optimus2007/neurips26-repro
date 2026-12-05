@@ -26,9 +26,9 @@ Reproduction Space (code, logs, analysis, verdict): REPRO_LINK.
 ## What is in it
 | file | rows | content |
 |---|---|---|
-| `runs.csv` | N_RUNS | one row per run: experiment, training-loop convention, game, arm, seed, steps, train frequency, loss, gradient clipping, lr, m, whether it was rerun after an interruption |
-| `eval_curves.csv` | N_EVAL | 100 evaluations per run (every 20k steps), each the mean of 5 episodes at ε = 0.001; the 5 returns are included |
-| `train_episodes.csv` | N_EP | every training episode's return and the step at which it ended |
+| `runs.csv` | 80 | one row per run: experiment, training-loop convention, game, arm, seed, steps, train frequency, loss, gradient clipping, lr, m, whether it was rerun after an interruption |
+| `eval_curves.csv` | 8000 | 100 evaluations per run (every 20k steps), each the mean of 5 episodes at ε = 0.001; the 5 returns are included |
+| `train_episodes.csv` | 679759 | every training episode's return and the step at which it ended |
 
 Arms: `dqn` (batch 32), `dqn2m` (batch 64), `tadqn` (sample 64, keep the 32 with the highest target alignment), `randsub` (sample 64, keep a random 32: a control we added; it is not in the paper).
 Games: Asterix, Breakout, Freeway, Space Invaders (MinAtar 1.0.15, sticky actions 0.1). 2M environment steps per run, 5 seeds.

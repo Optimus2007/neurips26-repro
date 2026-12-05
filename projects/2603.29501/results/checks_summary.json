@@ -22,6 +22,13 @@
     11.724,
     11.904000000000002,
     6.065999999999999
+   ],
+   "randsub": [
+    24.392000000000003,
+    25.601999999999993,
+    25.934,
+    27.832000000000004,
+    25.227999999999998
    ]
   },
   "tadqn_vs": {
@@ -36,6 +43,12 @@
     "n": 5,
     "mean_diff": -14.6932,
     "ratio_of_means": 0.3709887324908388
+   },
+   "randsub": {
+    "wins": 0,
+    "n": 5,
+    "mean_diff": -17.1316,
+    "ratio_of_means": 0.3359227214934723
    }
   }
  },
@@ -79,5 +92,5 @@
   }
  },
  "crosscheck_reading": "reproduces the other team's direction: verdict depends on loop conventions",
- "randsub_reading": "pending (runs not complete)"
+ "randsub_reading": "alignment ranking itself hurts vs random discarding"
 }

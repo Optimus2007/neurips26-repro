@@ -67,7 +67,9 @@ code. We re-ran **our** code on Asterix with those conventions and changed nothi
 TA-DQN learns to a similar level in both loops. The baselines move a lot: they learn quickly with every-step squared-loss updates and
 slowly with the SB3 settings. The paper's large Asterix gain appears in the regime where its baselines learn slowly (its DQN Asterix nAUC is 0.090).
 
-RANDSUB_SECTION
+**Random-subset control** (pre-declared in `PLAN.md`, literal loop, Asterix): sample 64 exactly as TA-DQN does, but keep a *random* 32.
+It learns as well as DQN (raw AUC 25.8, vs DQN 24.4), while TA-DQN's alignment-ranked 32 reach 8.7. TA-DQN loses in 5/5 paired seeds.
+In the literal loop the problem is the **alignment ranking itself**, not discarding half of the 64 samples.
 
 ## Run it
 
@@ -84,8 +86,8 @@ python run_all.py --modal --checks   # + cross-check and random-subset control o
   All three arms share every line except the minibatch rule.
 - Hardware: Modal 1-core CPU containers, 1 GB RAM (Python 3.11, torch 2.15 CPU). No GPU.
 - Modal apps: main ap-WfYpkyyWX4mMivlZFeGkNq (49/60 finished; I stopped the app early) and ap-xUTFG3qFzOlp9KTeEa92HD (the 11 interrupted runs, rerun from scratch);
-  cross-check ap-3aRxZGpaPW0jlJErLBsIIf; random-subset control RANDSUB_APP.
-- Cost: $9.52 for the main experiment (incl. the dry run and the rerun), $0.60 for the cross-check and the cancelled random-subset launch, RANDSUB_COST for the random-subset rerun.
+  cross-check ap-3aRxZGpaPW0jlJErLBsIIf; random-subset control: deployed app `neurips26-tadqn-2603.29501` (spawned calls listed in `logs/modal/diag_randsub_rerun_spawn.log`; the first launch, ap-7NkmmWxKAzgDLC5B8ELI93, was cancelled at ~35% when the local client lost its connection, and its partial curves are kept).
+- Cost: $9.52 for the main experiment (incl. the dry run and the rerun), $0.60 for the cross-check and the cancelled random-subset launch, $0.65 for the random-subset rerun (total for this paper: about $10.76).
 - DQN sanity check (done before looking at TA-DQN): the baseline reaches MinAtar-reference returns in all four games (`logs/DQN_SANITY.md`).
 
 ## Deviations from the paper (full list: `DEVIATIONS.md`)

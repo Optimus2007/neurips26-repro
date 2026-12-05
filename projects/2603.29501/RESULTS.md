@@ -59,6 +59,11 @@ The curves (`results/fig_loop_crosscheck.png`) show what changes. TA-DQN reaches
 drastically: they learn fast with every-step squared-loss updates and slowly with the SB3 settings. The paper's large Asterix gain
 appears only in the regime where its baselines learn slowly. The other team describes the same pattern for the RMSprop constants.
 
+## Random-subset control (PLAN.md addendum 1, pre-declared)
+Literal loop, Asterix, 5 seeds: sampling 64 and keeping a **random** 32 gives raw AUC 25.8 (per seed 24.4, 25.6, 25.9, 27.8, 25.2).
+That is as good as DQN (24.4) and DQN (2m) (23.4). TA-DQN (alignment top-32) gets 8.7 and loses in 5/5 seeds. Pre-declared reading: in this
+loop, the alignment ranking itself hurts compared with random discarding. Discarding half of the 64 samples does not.
+
 ## Problem type and limits (draft, for review)
 - Problem type: **an under-specified evaluation**, not a code bug (no code was released) and not a mechanism that never works.
   Whether TA-DQN beats DQN and DQN (2m) is decided by training-loop details the paper does not give. Under the literal reading of

@@ -123,7 +123,9 @@ code. We re-ran <strong>our</strong> code on Asterix with those conventions and 
 <p><img alt="loop cross-check" src="results/fig_loop_crosscheck.png" /></p>
 <p>TA-DQN learns to a similar level in both loops. The baselines move a lot: they learn quickly with every-step squared-loss updates and
 slowly with the SB3 settings. The paper's large Asterix gain appears in the regime where its baselines learn slowly (its DQN Asterix nAUC is 0.090).</p>
-<p>RANDSUB_SECTION</p>
+<p><strong>Random-subset control</strong> (pre-declared in <code>PLAN.md</code>, literal loop, Asterix): sample 64 exactly as TA-DQN does, but keep a <em>random</em> 32.
+It learns as well as DQN (raw AUC 25.8, vs DQN 24.4), while TA-DQN's alignment-ranked 32 reach 8.7. TA-DQN loses in 5/5 paired seeds.
+In the literal loop the problem is the <strong>alignment ranking itself</strong>, not discarding half of the 64 samples.</p>
 <h2>Run it</h2>
 <pre><code class="language-bash">pip install -r requirements.txt &amp;&amp; modal setup        # Python 3.11
 python run_all.py --analyze-only     # every table, figure and verdict from the committed logs, in seconds (no Modal)
@@ -137,8 +139,8 @@ python run_all.py --modal --checks   # + cross-check and random-subset control o
   All three arms share every line except the minibatch rule.</li>
 <li>Hardware: Modal 1-core CPU containers, 1 GB RAM (Python 3.11, torch 2.15 CPU). No GPU.</li>
 <li>Modal apps: main ap-WfYpkyyWX4mMivlZFeGkNq (49/60 finished; I stopped the app early) and ap-xUTFG3qFzOlp9KTeEa92HD (the 11 interrupted runs, rerun from scratch);
-  cross-check ap-3aRxZGpaPW0jlJErLBsIIf; random-subset control RANDSUB_APP.</li>
-<li>Cost: $9.52 for the main experiment (incl. the dry run and the rerun), $0.60 for the cross-check and the cancelled random-subset launch, RANDSUB_COST for the random-subset rerun.</li>
+  cross-check ap-3aRxZGpaPW0jlJErLBsIIf; random-subset control: deployed app <code>neurips26-tadqn-2603.29501</code> (spawned calls listed in <code>logs/modal/diag_randsub_rerun_spawn.log</code>; the first launch, ap-7NkmmWxKAzgDLC5B8ELI93, was cancelled at ~35% when the local client lost its connection, and its partial curves are kept).</li>
+<li>Cost: $9.52 for the main experiment (incl. the dry run and the rerun), $0.60 for the cross-check and the cancelled random-subset launch, $0.65 for the random-subset rerun (total for this paper: about $10.76).</li>
 <li>DQN sanity check (done before looking at TA-DQN): the baseline reaches MinAtar-reference returns in all four games (<code>logs/DQN_SANITY.md</code>).</li>
 </ul>
 <h2>Deviations from the paper (full list: <code>DEVIATIONS.md</code>)</h2>
