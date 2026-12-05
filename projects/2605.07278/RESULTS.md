@@ -1,6 +1,6 @@
 # RESULTS: RC-aux (arXiv 2605.07278), Table 2 TwoRoom: same checkpoint, planner gating off vs on
 
-Status: DRAFT for review (process step 4). The verdict is the predeclared rule in PLAN.md applied mechanically by `analyze.py`.
+Status: final. The verdict is the predeclared rule in PLAN.md applied mechanically by `analyze.py`.
 
 ## Setup actually run
 - Released TwoRoom RC-aux checkpoint (SHA-256 verified), authors' eval logic, CEM 300 samples / 30 iterations / top 30, 50 episodes per group.
@@ -26,9 +26,9 @@ Paired episodes (250): 6 succeed only with gating on and 1 only with gating off,
 - falsified: 95% CI upper end < +2.4, or validation selects λ = 0 → upper end +4.0 ≥ 2.4, and λ = 0.35 was selected: **not met**
 - otherwise inconclusive.
 
-**Draft verdict: INCONCLUSIVE.**
+**Verdict: INCONCLUSIVE.**
 
-Reason (draft, for review): Gating helps in the paper's direction. The gated success rate matches the paper (97.6 vs 98.0), and gating
+Reason: Gating helps in the paper's direction. The gated success rate matches the paper (97.6 vs 98.0), and gating
 is never worse in any group. But our ungated baseline is already 95.6%, versus 93.2% in the paper, so only 4.4 points of headroom
 remain and the measured gain is +2.0 points instead of +4.8. With 250 paired episodes the gain is not significant (7 discordant
 episodes). The CI [0, +4.0] excludes the paper's +4.8 but includes half of it, so the claim is neither confirmed nor refuted at

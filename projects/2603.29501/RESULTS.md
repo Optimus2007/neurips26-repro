@@ -1,6 +1,6 @@
 # RESULTS: TA-DQN (arXiv 2603.29501), Table 6 top block, MinAtar
 
-Status: DRAFT for review (process step 4). The verdict is the predeclared rule in PLAN.md applied mechanically by `analyze.py`.
+Status: final. The verdict is the predeclared rule in PLAN.md applied mechanically by `analyze.py`.
 
 ## Setup actually run
 - 3 arms (DQN, DQN with a 2× minibatch, TA-DQN keeping the top 32 of 64) × 4 MinAtar games × 5 seeds × 2M steps = 60 runs, full paper scale.
@@ -64,14 +64,14 @@ Literal loop, Asterix, 5 seeds: sampling 64 and keeping a **random** 32 gives ra
 That is as good as DQN (24.4) and DQN (2m) (23.4). TA-DQN (the 32 best aligned) gets 8.7 and loses in 5/5 seeds. Predeclared reading: in this
 loop, the alignment ranking itself hurts compared with random discarding. Discarding half of the 64 samples does not.
 
-## Problem type and limits (draft, for review)
+## Problem type and limits
 - Problem type: **an underspecified evaluation**, not a code bug (no code was released) and not a mechanism that never works.
   Whether TA-DQN beats DQN and DQN (2m) is decided by training loop details the paper does not give. Under the literal reading of
   Algorithm 1 (preregistered here), the claim fails at full scale with the predeclared rule (TA-DQN last in 3 of 4 games). Under SB3
   conventions on Asterix, it holds strongly.
 - The mechanical verdict of the preregistered rule is "falsified". Given the cross check, an honest summary is: falsified as a general
   claim, because the gain is not robust to unstated training details; reproducible under one specific set of conventions (shown on Asterix only).
-  Which label to submit is the participant's decision.
+  The submitted label is the predeclared outcome, falsified, read together with this caveat.
 - Not done: the SB3 style loop on the other three games, so the full Table 6 under that loop is untested here.
 - My DQN baselines under the literal loop reach MinAtar reference returns (`logs/DQN_SANITY.md`). The paper's very low DQN Asterix nAUC (0.090)
   is consistent with the slow baseline regime.

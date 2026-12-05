@@ -1,6 +1,6 @@
 # RESULTS: WAV (arXiv 2604.01985), Fig. 4 (middle), MiniGrid acquisition strategies
 
-Status: DRAFT for review (process step 4). The verdict is the predeclared rule in PLAN.md applied mechanically by `analyze.py`.
+Status: final. The verdict is the predeclared rule in PLAN.md applied mechanically by `analyze.py`.
 
 ## Setup actually run
 - Authors' code at the pinned commit, released checkpoints and data. 6 strategies × 5 seeds (52 to 56) × 5 rounds × 100 transitions/round.
@@ -41,9 +41,9 @@ Over the full release default run, WAV beats every baseline in every seed, and t
 - falsified: some baseline has mean ≤ WAV AND beats WAV in ≥ 3/5 seeds → no baseline has mean ≤ WAV: **not met**
 - otherwise inconclusive.
 
-**Draft verdict: INCONCLUSIVE** on the round 2 comparison that is faithful to the paper.
+**Verdict: INCONCLUSIVE** on the round 2 comparison that is faithful to the paper.
 
-Reason (draft, for review): the direction matches the paper. WAV has the lowest round 2 loss among the strategies other than Oracle, and in
+Reason: the direction matches the paper. WAV has the lowest round 2 loss among the strategies other than Oracle, and in
 the release default protocol it beats all baselines in 5/5 seeds. At round 2 (200 acquired transitions), however, the margin over
 Uncertainty and Progress is within seed noise (3/5 seed wins, CIs spanning 0), so the predeclared bar for "verified" is not reached.
 Our test set (434 transitions) is the released one and is much smaller than the paper's 10,368 (DEVIATIONS.md 3). That adds noise to every

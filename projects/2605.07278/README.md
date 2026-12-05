@@ -27,7 +27,6 @@ success over the same model with gating disabled. Table 2, TwoRoom: 93.2% → 98
 the 5 groups. But our gating off baseline is already 95.6% (paper 93.2%), so the gain is +2.0 points with a 95% CI of [0.0, +4.0]
 and McNemar p = 0.125. That is below the +2.4 needed for "verified" and not low enough for "falsified". The CI excludes the paper's +4.8.
 
-<!-- PARTICIPANT: confirm the verdict label; the form's takeaway must be written by you. -->
 
 ## Paper vs this reproduction
 

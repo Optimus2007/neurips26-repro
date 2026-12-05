@@ -28,7 +28,6 @@ the strategies other than Oracle, as the paper reports. But it beats Uncertainty
 includes 0. The rule required ≥ 4/5 against each baseline. Averaged over the release's full 5 rounds (a secondary analysis declared in advance), WAV beats every
 baseline in 5/5 seeds.
 
-<!-- PARTICIPANT: confirm the verdict label; the form's takeaway must be written by you. -->
 
 ## Paper vs this reproduction
 

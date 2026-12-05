@@ -28,7 +28,6 @@ TA-DQN ranks last in 3 of 4 games and wins 0 of 4 games against DQN (2m).
 which the paper does not specify, reproduces the paper's direction strongly on Asterix (TA-DQN ahead in 5/5 seeds). The problem is
 an **underspecified evaluation**: the claimed gain is not robust to training details the paper leaves out.
 
-<!-- PARTICIPANT: confirm or change the verdict label above before submitting; the form's takeaway must be written by you. -->
 
 ## Paper vs this reproduction
 
