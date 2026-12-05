@@ -1,0 +1,186 @@
+{
+ "n_eval_points": 100,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "random_baseline": {
+  "asterix": {
+   "mean": 0.3,
+   "sd": 0.5595813731096784,
+   "n": 100
+  },
+  "breakout": {
+   "mean": 0.5,
+   "sd": 0.7035264706814485,
+   "n": 100
+  },
+  "freeway": {
+   "mean": 0.12,
+   "sd": 0.40898988651643603,
+   "n": 100
+  },
+  "space_invaders": {
+   "mean": 2.75,
+   "sd": 1.8876258403431845,
+   "n": 100
+  }
+ },
+ "games": {
+  "asterix": {
+   "R_min": 0.3,
+   "R_max_median_curves": 46.0,
+   "final_median_return": {
+    "dqn": 24.38,
+    "dqn2m": 33.36,
+    "tadqn": 18.14
+   },
+   "nauc_median": {
+    "dqn": 0.5224070021881837,
+    "dqn2m": 0.5050765864332604,
+    "tadqn": 0.16446389496717725
+   },
+   "nauc_mean_variant": {
+    "dqn": 0.5651476793248945,
+    "dqn2m": 0.540534458509142,
+    "tadqn": 0.19610876699484295
+   }
+  },
+  "breakout": {
+   "R_min": 0.5,
+   "R_max_median_curves": 27.4,
+   "final_median_return": {
+    "dqn": 16.04,
+    "dqn2m": 18.36,
+    "tadqn": 15.220000000000002
+   },
+   "nauc_median": {
+    "dqn": 0.49219330855018606,
+    "dqn2m": 0.5520446096654276,
+    "tadqn": 0.5100371747211896
+   },
+   "nauc_mean_variant": {
+    "dqn": 0.5259159397303729,
+    "dqn2m": 0.6207771609833466,
+    "tadqn": 0.5448374306106265
+   }
+  },
+  "freeway": {
+   "R_min": 0.12,
+   "R_max_median_curves": 60.0,
+   "final_median_return": {
+    "dqn": 58.58,
+    "dqn2m": 56.2,
+    "tadqn": 50.459999999999994
+   },
+   "nauc_median": {
+    "dqn": 0.7924448897795593,
+    "dqn2m": 0.8017100868403473,
+    "tadqn": 0.7566666666666668
+   },
+   "nauc_mean_variant": {
+    "dqn": 0.7091919940696814,
+    "dqn2m": 0.7202742772424018,
+    "tadqn": 0.8339140103780578
+   }
+  },
+  "space_invaders": {
+   "R_min": 2.75,
+   "R_max_median_curves": 112.4,
+   "final_median_return": {
+    "dqn": 55.839999999999996,
+    "dqn2m": 76.64,
+    "tadqn": 55.92
+   },
+   "nauc_median": {
+    "dqn": 0.38538987688098486,
+    "dqn2m": 0.5596352029183767,
+    "tadqn": 0.3438577291381669
+   },
+   "nauc_mean_variant": {
+    "dqn": 0.4309169968112861,
+    "dqn2m": 0.5995593777176538,
+    "tadqn": 0.4022340322736496
+   }
+  }
+ },
+ "nauc_4game_mean": {
+  "dqn": 0.5481087693497285,
+  "dqn2m": 0.6046166214643529,
+  "tadqn": 0.4437563663733002
+ },
+ "nauc_4game_mean_meanvariant": {
+  "dqn": 0.5577931524840587,
+  "dqn2m": 0.620286318613136,
+  "tadqn": 0.49427356006429424
+ },
+ "paired_seed_tests_tadqn_minus": {
+  "dqn": {
+   "diffs": [
+    -0.09497718421176515,
+    -0.17985515621545928,
+    -0.04906945308587407,
+    0.11072974233805627,
+    -0.08914482372655835
+   ],
+   "mean": -0.06046337498032012,
+   "sd": 0.10689379171596815,
+   "se": 0.04780435692992173,
+   "ci95": [
+    -0.19318954778552952,
+    0.07226279782488929
+   ],
+   "paired_t_p": 0.27460967854946966
+  },
+  "dqn2m": {
+   "diffs": [
+    -0.19707670319293025,
+    -0.20391535648619913,
+    -0.14199310058968528,
+    0.09109803989872295,
+    -0.14426991148379337
+   ],
+   "mean": -0.11923140637077703,
+   "sd": 0.12105242570320981,
+   "se": 0.05413629054272398,
+   "ci95": [
+    -0.2695378452616886,
+    0.03107503252013455
+   ],
+   "paired_t_p": 0.09240201126839782
+  }
+ },
+ "games_tadqn_beats": {
+  "dqn": 1,
+  "dqn2m": 0
+ },
+ "dqn_sanity": {
+  "asterix": {
+   "final_median": 24.38,
+   "random": 0.3,
+   "above_random": true
+  },
+  "breakout": {
+   "final_median": 16.04,
+   "random": 0.5,
+   "above_random": true
+  },
+  "freeway": {
+   "final_median": 58.58,
+   "random": 0.12,
+   "above_random": true
+  },
+  "space_invaders": {
+   "final_median": 55.839999999999996,
+   "random": 2.75,
+   "above_random": true
+  }
+ },
+ "verdict": {
+  "verdict": "falsified",
+  "rule_reason": "gain within seed spread (mean(D) <= SD(D)/sqrt(5)) for a baseline"
+ }
+}
