@@ -141,7 +141,8 @@ python run_all.py --modal                            # 6 strategies x 5 seeds x 
 python run_all.py                                    # the same, sequentially on one local CPU core (~3 h)
 python analyze.py                                    # tables, figure and verdict from the committed logs (seconds)
 </code></pre>
-<p><code>run_all.py</code> clones the authors' code at the pinned commit; the checkpoints and data are inside that repository.</p>
+<p><code>run_all.py</code> clones the authors' code at the pinned commit; the checkpoints and data are inside that repository.
+<strong>Not copied into this Space:</strong> the authors' code, checkpoints and MiniGrid data. They are public in the repository linked above, and <code>run_all.py</code> fetches them at that exact commit. Our code, logs and results are all here.</p>
 <h2>What ran, where, and what it cost</h2>
 <ul>
 <li>The authors' worker, unchanged, called through <code>wav_worker.py</code>. The wrapper only records every acquired pool index in <code>selection_trace.jsonl</code>.</li>

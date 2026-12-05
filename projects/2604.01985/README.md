@@ -79,6 +79,7 @@ python run_all.py                                    # the same, sequentially on
 python analyze.py                                    # tables, figure and verdict from the committed logs (seconds)
 ```
 `run_all.py` clones the authors' code at the pinned commit; the checkpoints and data are inside that repository.
+**Not copied into this Space:** the authors' code, checkpoints and MiniGrid data. They are public in the repository linked above, and `run_all.py` fetches them at that exact commit. Our code, logs and results are all here.
 
 ## What ran, where, and what it cost
 - The authors' worker, unchanged, called through `wav_worker.py`. The wrapper only records every acquired pool index in `selection_trace.jsonl`.
