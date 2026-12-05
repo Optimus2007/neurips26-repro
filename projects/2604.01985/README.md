@@ -104,6 +104,7 @@ python analyze.py                                    # tables, figure and verdic
 | `analyze.py` | both analyses, figure, pre-registered verdict rule |
 | `NOTES.md`, `PLAN.md`, `DEVIATIONS.md`, `RESULTS.md` | settings, pre-registered rule, deviations, write-up |
 | `logs/` | every run: results CSV, config, selection trace, worker log; Modal launcher logs including the dry run; the 2-seed checkpoint report |
+| `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
 | `results/` | tables, `summary.json`, figure |
 
 **Explainer:** EXPLAINER_LINK · **Agent trace:** TRACE_LINK (Claude Code; secrets and personal paths scrubbed).

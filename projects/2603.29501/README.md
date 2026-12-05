@@ -108,6 +108,7 @@ python run_all.py --modal --checks   # + cross-check and random-subset control o
 | `random_baseline.py` | R_min per game |
 | `NOTES.md`, `PLAN.md`, `DEVIATIONS.md`, `RESULTS.md` | settings, pre-registered rules (with dated addenda), deviations, full write-up |
 | `logs/` | every run (eval, training episodes, update statistics, stdout), failed and interrupted runs, Modal launcher logs, spend-guard logs |
+| `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
 | `results/` | tables, `summary.json`, figures |
 
 **Agent trace:** TRACE_LINK (Claude Code; secrets and personal paths scrubbed).

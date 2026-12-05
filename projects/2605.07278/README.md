@@ -81,6 +81,7 @@ python analyze.py                    # tables, figure and verdict from the commi
 | `groups/` | the exact test and validation episode indices |
 | `NOTES.md`, `PLAN.md`, `DEVIATIONS.md`, `RESULTS.md` | settings and mismatches, pre-registered rule, deviations, write-up |
 | `logs/` | every run (per-episode JSON + log), λ selection, smoke runs including the two failed attempts, failed Modal attempts |
+| `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
 | `results/` | tables, `summary.json`, figure |
 
 **Agent trace:** TRACE_LINK (Claude Code; secrets and personal paths scrubbed).
