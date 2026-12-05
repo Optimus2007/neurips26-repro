@@ -7,3 +7,4 @@ https://modal.com/apps/adityakeshrissm123/main/ap-7NkmmWxKAzgDLC5B8ELI93
 ├── ✓ Uploaded /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py
 └── ✓ Created Function run_one.
 Launching 5 CPU containers, 2000000 steps each
+Error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1016)

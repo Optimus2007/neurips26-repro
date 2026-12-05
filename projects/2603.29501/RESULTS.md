@@ -6,7 +6,7 @@ Status: DRAFT for review (process step 4). The verdict is the pre-declared rule 
 - 3 arms (DQN, DQN with a 2× minibatch, TA-DQN top-32 of 64) × 4 MinAtar games × 5 seeds × 2M steps = 60 runs, full paper scale.
 - Own single-file implementation (`ta_dqn.py`). The paper releases no code. Unstated settings were filled from the MinAtar reference DQN (NOTES.md, DEVIATIONS.md).
 - Modal 1-core CPU containers. Main sweep ap-WfYpkyyWX4mMivlZFeGkNq (49/60 finished). 11 runs interrupted when I stopped the app were rerun
-  from scratch in ap-xUTFG3qFzOlp9KTeEa92HD (partials kept in `logs/main/INTERRUPTED_app_stopped/`). Modal cost for TA-DQN: $9.52 (cap $10).
+  from scratch in ap-xUTFG3qFzOlp9KTeEa92HD (partials kept in `logs/main/INTERRUPTED_app_stopped/`). Modal cost for TA-DQN: $9.52 for the main experiment; the extra checks are logged separately in COST.md (user approved up to $11.5).
 - DQN sanity check, done before looking at TA-DQN: the baseline learns in all 4 games at reference level (`logs/DQN_SANITY.md`).
 
 ## Paper vs mine (nAUC, median curve over 5 seeds)
@@ -34,7 +34,7 @@ Robustness (mean curve instead of median, labeled extra): DQN 0.558, DQN(2m) 0.6
 - verified: TA mean nAUC > both AND TA beats both in every game AND both paired 95% CIs > 0 → **not met** (TA is below both)
 - falsified: mean(D) ≤ SD(D)/√5 for either baseline, OR TA beats DQN(2m) in < 2/4 games → **both conditions hold** (D is negative for both baselines; 0/4 games vs DQN(2m))
 
-**Draft verdict: FALSIFIED** (at full paper scale, with an independent implementation).
+**Mechanical verdict of the pre-registered rule: FALSIFIED** (full paper scale, independent implementation). See the cross-check below before reading this as "the method does not work".
 
 ## What the curves show (`results/fig_learning_curves.png`)
 - Asterix: TA-DQN learns far more slowly (median final return 18 vs 24 for DQN and 33 for DQN(2m)). This is the largest gap, and in the paper it is the game with the largest TA-DQN advantage.
@@ -42,14 +42,34 @@ Robustness (mean curve instead of median, labeled extra): DQN 0.558, DQN(2m) 0.6
 - Breakout: the three arms are statistically indistinguishable. Space Invaders: DQN(2m) clearly ahead, TA-DQN ≈ DQN.
 - The alignment statistics behave as specified: mean alignment ≈ 0.55–0.6 over all 64 samples, ≈ 0.85 over the 32 kept, ≈ 27% fully aligned (`update_stats.csv`).
 
+## Cross-check: the training-loop convention decides the ranking (PLAN.md addendum 2, pre-declared)
+Another participant's independent reproduction (Space `Neurips-2026-MLIntern-Repro/ta-dqn-minatar-repro`, JAX) reports the opposite
+direction with the same RMSprop constants we used. I did not reuse their code. I re-ran **our** code on Asterix (5 seeds, 2M steps, Modal)
+with the Stable-Baselines3 loop conventions they describe (an update every 4 steps, Huber loss, gradient-norm clipping at 10). Everything else,
+including every hyperparameter the paper states, was unchanged. Raw AUC = mean evaluation return over the 100 evaluations (`analyze_checks.py`):
+
+| loop | DQN | DQN (2m) | TA-DQN | TA-DQN beats DQN (2m) |
+|---|---|---|---|---|
+| literal Algorithm 1 (main runs): every step, squared loss, no clipping | 24.4 | 23.4 | 8.7 | 0/5 seeds (ratio 0.37) |
+| SB3-style: every 4 steps, Huber, clip 10 | 3.4 | 4.2 | 15.7 | **5/5 seeds (ratio 3.69)**; paper Asterix nAUC ratio 0.272/0.096 = 2.83 (raw-AUC and nAUC ratios are close here because R_min = 0.3) |
+
+Pre-declared reading: our implementation reproduces the other team's direction, so the main result **depends on loop conventions**.
+The paper's Algorithm 1 shows a squared loss and does not state the update frequency, the clipping, or the RMSprop internals.
+The curves (`results/fig_loop_crosscheck.png`) show what changes. TA-DQN reaches a similar level in both loops. The **baselines** change
+drastically: they learn fast with every-step squared-loss updates and slowly with the SB3 settings. The paper's large Asterix gain
+appears only in the regime where its baselines learn slowly. The other team describes the same pattern for the RMSprop constants.
+
 ## Problem type and limits (draft, for review)
-- Type: the claimed effect does not transfer to an independent implementation built from the paper's description. Here, discarding half of each
-  doubled minibatch by temporal alignment does worse than simply training on the doubled minibatch, and on average worse than plain DQN.
-- Cannot exclude: an implementation detail the paper does not state (listed in NOTES.md: how δ̄ is computed, optimizer internals, exact
-  network, eval ε) that matters for the effect. Without author code, "falsified" here means "not reproducible from the paper's text at paper
-  scale", not proof that the authors' implementation would fail.
-- My DQN baselines are at MinAtar-reference level, while the paper's DQN Asterix nAUC (0.090) is very low relative to its TA-DQN (0.272).
-  The gap between papers is therefore partly a question of baseline strength, which I cannot check without the paper's R_max values or curves.
+- Problem type: **an under-specified evaluation**, not a code bug (no code was released) and not a mechanism that never works.
+  Whether TA-DQN beats DQN and DQN (2m) is decided by training-loop details the paper does not give. Under the literal reading of
+  Algorithm 1 (pre-registered here), the claim fails at full scale with the pre-declared rule (TA-DQN last in 3 of 4 games). Under SB3
+  conventions on Asterix, it holds strongly.
+- The mechanical verdict of the pre-registered rule is "falsified". Given the cross-check, an honest summary is: falsified as a general
+  claim, because the gain is not robust to unstated training details; reproducible under one specific set of conventions (shown on Asterix only).
+  Which label to submit is the participant's decision.
+- Not done: the SB3-style loop on the other three games, so the full Table 6 under that loop is untested here.
+- My DQN baselines under the literal loop reach MinAtar-reference returns (`logs/DQN_SANITY.md`). The paper's very low DQN Asterix nAUC (0.090)
+  is consistent with the slow-baseline regime.
 
 ## Files
 `results/table.md`, `results/summary.json`, `results/fig_learning_curves.png`, `results/fig_nauc_bars.png`, `logs/main/runs/` (60 runs:

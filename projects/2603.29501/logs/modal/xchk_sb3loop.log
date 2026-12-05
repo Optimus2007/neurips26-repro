@@ -7,3 +7,19 @@ https://modal.com/apps/adityakeshrissm123/main/ap-3aRxZGpaPW0jlJErLBsIIf
 ├── ✓ Uploaded /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py
 └── ✓ Created Function run_one.
 Launching 15 CPU containers, 2000000 steps each
+Container terminated due to preemption. Your Function will be restarted with the same input. For more details, see https://modal.com/docs/guide/preemption
+asterix_dqn_s0: rc=0 19.2 min
+asterix_dqn_s1: rc=0 21.8 min
+asterix_dqn_s2: rc=0 17.2 min
+asterix_dqn_s3: rc=0 21.4 min
+asterix_dqn_s4: rc=0 26.6 min
+asterix_dqn2m_s0: rc=0 23.2 min
+asterix_dqn2m_s1: rc=0 31.5 min
+asterix_dqn2m_s2: rc=0 22.3 min
+asterix_dqn2m_s3: rc=0 22.2 min
+asterix_dqn2m_s4: rc=0 31.7 min
+asterix_tadqn_s0: rc=0 37.7 min
+asterix_tadqn_s1: rc=0 37.2 min
+asterix_tadqn_s2: rc=0 37.5 min
+asterix_tadqn_s3: rc=0 28.0 min
+Error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1016)
