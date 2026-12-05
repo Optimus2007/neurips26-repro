@@ -1,0 +1,2 @@
+[asterix randsub s3] step 20000 eval 0.40 (50s)
+[asterix randsub s3] step 40000 eval 0.80 (116s)
