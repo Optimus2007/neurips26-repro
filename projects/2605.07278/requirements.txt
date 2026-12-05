@@ -187,3 +187,4 @@ zipp==4.1.2
 zstandard==0.25.0
 modal==1.6.4
 trackio==0.46.0
+markdown==3.10

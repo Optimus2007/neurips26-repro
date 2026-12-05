@@ -6,3 +6,4 @@ scipy==1.15.3
 torch==2.14.1
 tqdm==4.70.1
 trackio==0.46.0
+markdown==3.10
