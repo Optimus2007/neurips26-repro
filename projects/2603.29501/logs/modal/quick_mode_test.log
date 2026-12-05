@@ -1,0 +1,17 @@
++ modal run /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/modal_app.py --games asterix --arms dqn,dqn2m,tadqn --seeds 0 --steps 100000 --exp quick
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-iMNhgZ5KTqLgbF9BgHOniW
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/modal_app.py
+├── ✓ Uploaded /Volumes/AdityaSSD/neurips26-repro/projects/2603.29501/ta_dqn.py
+└── ✓ Created Function run_one.
+Launching 3 CPU containers, 100000 steps each
+asterix_dqn_s0: rc=0 3.5 min
+asterix_dqn2m_s0: rc=0 4.0 min
+asterix_tadqn_s0: rc=0 6.4 min
+TOTAL container-minutes: 13.8
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-iMNhgZ5KTqLgbF9BgHOniW
+quick run done: curves in logs/quick/runs/
