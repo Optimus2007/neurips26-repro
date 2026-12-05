@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target-Aligned RL (arXiv 2603.29501): Table 6 on MinAtar, re-run at full scale on Modal</title><style>
+:root{color-scheme:light;--bg:#fff;--fg:#191919;--muted:#666;--line:#e3e3e3;--code:#f4f4f2;--accent:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--fg:#efefef;--muted:#9c9c9c;--line:#333;--code:#232323;--accent:#338ced}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:24px;line-height:1.3}h2{font-size:19px;margin-top:28px;border-bottom:1px solid var(--line);padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:13px}pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow:auto}pre code{padding:0}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}a{color:var(--accent)}
+</style></head>
+<body><main>
+<h1>Target-Aligned RL (arXiv 2603.29501): Table 6 on MinAtar, re-run at full scale on Modal</h1>
+<p><strong>Paper:</strong> <em>Target-Aligned Reinforcement Learning</em> · <a href="https://arxiv.org/abs/2603.29501">arXiv 2603.29501</a> · no official code released</p>
+<p><strong>Claim (Table 6, top block; hackathon claim card):</strong> on four MinAtar games (DQN, 2M steps, 5 seeds, batch 32), target-aligned
+oversampling (sample 64, keep the 32 most aligned) raises mean nAUC from 0.292 (DQN) and 0.340 (DQN with batch 64) to 0.420,
+and TA-DQN beats both baselines in every game.</p>
+<p><strong>Verdict: falsified</strong> under the pre-registered rule (identical to the claim card's falsification criterion), at full paper scale:
+TA-DQN ranks last in 3 of 4 games and wins 0 of 4 games against DQN (2m).
+<strong>Read the cross-check before concluding that the method does not work.</strong> The same code with a different training-loop convention,
+which the paper does not specify, reproduces the paper's direction strongly on Asterix (TA-DQN ahead in 5/5 seeds). The problem is
+an <strong>under-specified evaluation</strong>: the claimed gain is not robust to training details the paper leaves out.</p>
+<h2>Paper vs this reproduction</h2>
+<p>nAUC from seed-median curves, as in the paper (App. E, Eq. 9). R_min = measured random policy; R_max = best median return over
+<strong>our three arms</strong> (the paper uses all 19 rows of Table 6), so compare orderings and gaps, not absolute values.</p>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th>Asterix</th>
+<th>Breakout</th>
+<th>Freeway</th>
+<th>Space Inv.</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DQN: paper</td>
+<td>0.090</td>
+<td>0.368</td>
+<td>0.482</td>
+<td>0.227</td>
+<td>0.292</td>
+</tr>
+<tr>
+<td>DQN: ours</td>
+<td>0.522</td>
+<td>0.492</td>
+<td>0.792</td>
+<td>0.385</td>
+<td>0.548</td>
+</tr>
+<tr>
+<td>DQN (2m): paper</td>
+<td>0.096</td>
+<td>0.443</td>
+<td>0.530</td>
+<td>0.290</td>
+<td>0.340</td>
+</tr>
+<tr>
+<td>DQN (2m): ours</td>
+<td>0.505</td>
+<td>0.552</td>
+<td>0.802</td>
+<td>0.560</td>
+<td><strong>0.605</strong></td>
+</tr>
+<tr>
+<td>TA-DQN: paper</td>
+<td>0.272</td>
+<td>0.474</td>
+<td>0.631</td>
+<td>0.304</td>
+<td><strong>0.420</strong></td>
+</tr>
+<tr>
+<td>TA-DQN: ours</td>
+<td>0.164</td>
+<td>0.510</td>
+<td>0.757</td>
+<td>0.344</td>
+<td>0.444</td>
+</tr>
+</tbody>
+</table>
+<p>Paired by seed (4-game mean nAUC, TA-DQN − X, n = 5): vs DQN −0.060, 95% CI [−0.193, +0.072]; vs DQN (2m) −0.119, 95% CI [−0.270, +0.031].
+Same ordering with mean instead of median curves (DQN 0.558, DQN (2m) 0.620, TA-DQN 0.494).</p>
+<p><img alt="learning curves" src="results/fig_learning_curves.png" /></p>
+<h2>Cross-check: the training loop decides the ranking</h2>
+<p>Another participant's independent JAX reproduction (<a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/ta-dqn-minatar-repro">ta-dqn-minatar-repro</a>)
+reports the opposite direction with the same RMSprop constants. Their loop follows Stable-Baselines3 conventions. We did not use their
+code. We re-ran <strong>our</strong> code on Asterix with those conventions and changed nothing else. The reading of the result was declared in <code>PLAN.md</code> before running.</p>
+<table>
+<thead>
+<tr>
+<th>Asterix, raw AUC (mean eval return), 5 seeds</th>
+<th>DQN</th>
+<th>DQN (2m)</th>
+<th>TA-DQN</th>
+<th>TA-DQN beats DQN (2m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>literal Algorithm 1 (our main runs): update every step, squared loss, no clipping</td>
+<td>24.4</td>
+<td>23.4</td>
+<td>8.7</td>
+<td>0/5 seeds</td>
+</tr>
+<tr>
+<td>SB3-style: update every 4 steps, Huber loss, grad-norm clip 10</td>
+<td>3.4</td>
+<td>4.2</td>
+<td>15.7</td>
+<td><strong>5/5 seeds</strong> (ratio 3.7; paper 2.8)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="loop cross-check" src="results/fig_loop_crosscheck.png" /></p>
+<p>TA-DQN learns to a similar level in both loops. The baselines move a lot: they learn quickly with every-step squared-loss updates and
+slowly with the SB3 settings. The paper's large Asterix gain appears in the regime where its baselines learn slowly (its DQN Asterix nAUC is 0.090).</p>
+<p>RANDSUB_SECTION</p>
+<h2>Run it</h2>
+<pre><code class="language-bash">pip install -r requirements.txt &amp;&amp; modal setup        # Python 3.11
+python run_all.py --analyze-only     # every table, figure and verdict from the committed logs, in seconds (no Modal)
+python run_all.py --quick            # smoke test on Modal: Asterix, 3 arms, 1 seed, 100k steps (~10 min, ~$0.01)
+python run_all.py --modal            # main experiment: 60 runs, 2M steps each (~3 h wall, ~$8-9 on Modal CPU)
+python run_all.py --modal --checks   # + cross-check and random-subset control on Asterix (~$1.5)
+</code></pre>
+<h2>What ran, where, and what it cost</h2>
+<ul>
+<li>Implementation: <code>ta_dqn.py</code>, one file, written from the paper (Sec. 2 Eqs. 4–5, Sec. 3.3 Eqs. 6–7, Algorithm 1, App. C Table 2, App. E Eq. 9).
+  All three arms share every line except the minibatch rule.</li>
+<li>Hardware: Modal 1-core CPU containers, 1 GB RAM (Python 3.11, torch 2.15 CPU). No GPU.</li>
+<li>Modal apps: main ap-WfYpkyyWX4mMivlZFeGkNq (49/60 finished; I stopped the app early) and ap-xUTFG3qFzOlp9KTeEa92HD (the 11 interrupted runs, rerun from scratch);
+  cross-check ap-3aRxZGpaPW0jlJErLBsIIf; random-subset control RANDSUB_APP.</li>
+<li>Cost: $9.52 for the main experiment (incl. the dry run and the rerun), $0.60 for the cross-check and the cancelled random-subset launch, RANDSUB_COST for the random-subset rerun.</li>
+<li>DQN sanity check (done before looking at TA-DQN): the baseline reaches MinAtar-reference returns in all four games (<code>logs/DQN_SANITY.md</code>).</li>
+</ul>
+<h2>Deviations from the paper (full list: <code>DEVIATIONS.md</code>)</h2>
+<ul>
+<li>Network: MinAtar's reference network (conv 16 3×3, FC 128). The paper cites the Nature-DQN network, which cannot take 10×10 inputs.</li>
+<li>Unstated settings filled in: RMSprop alpha 0.95 / centered / eps 0.01, update every step, eval ε 0.001, sticky actions 0.1.
+  The cross-check shows that this class of choice decides the verdict.</li>
+<li>nAUC normalised over our 3 arms, not the paper's 19 rows.</li>
+<li>11 of 60 main runs were rerun from scratch after I stopped the Modal app; the partial curves are kept in <code>logs/main/INTERRUPTED_app_stopped/</code>.</li>
+<li>Modal preempted CPU containers 22 times during the main sweep. A preempted run restarts from step 0 with the same seed.</li>
+</ul>
+<h2>Files</h2>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_all.py</code></td>
+<td>one end-to-end script (Modal or local)</td>
+</tr>
+<tr>
+<td><code>ta_dqn.py</code></td>
+<td>DQN / DQN (2m) / TA-DQN / random-subset control on MinAtar</td>
+</tr>
+<tr>
+<td><code>modal_app.py</code>, <code>spawn_jobs.py</code></td>
+<td>Modal launcher (<code>spawn_jobs.py</code> survives client disconnects)</td>
+</tr>
+<tr>
+<td><code>analyze.py</code>, <code>analyze_checks.py</code></td>
+<td>Table 6 + verdict; cross-check + control</td>
+</tr>
+<tr>
+<td><code>random_baseline.py</code></td>
+<td>R_min per game</td>
+</tr>
+<tr>
+<td><code>NOTES.md</code>, <code>PLAN.md</code>, <code>DEVIATIONS.md</code>, <code>RESULTS.md</code></td>
+<td>settings, pre-registered rules (with dated addenda), deviations, full write-up</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>every run (eval, training episodes, update statistics, stdout), failed and interrupted runs, Modal launcher logs, spend-guard logs</td>
+</tr>
+<tr>
+<td><code>results/</code></td>
+<td>tables, <code>summary.json</code>, figures</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agent trace:</strong> TRACE_LINK (Claude Code; secrets and personal paths scrubbed).</p>
+</main></body></html>

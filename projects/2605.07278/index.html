@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC-aux (arXiv 2605.07278): Table 2, same checkpoint, planner gating off vs on (TwoRoom)</title><style>
+:root{color-scheme:light;--bg:#fff;--fg:#191919;--muted:#666;--line:#e3e3e3;--code:#f4f4f2;--accent:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--fg:#efefef;--muted:#9c9c9c;--line:#333;--code:#232323;--accent:#338ced}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:24px;line-height:1.3}h2{font-size:19px;margin-top:28px;border-bottom:1px solid var(--line);padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:13px}pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow:auto}pre code{padding:0}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}a{color:var(--accent)}
+</style></head>
+<body><main>
+<h1>RC-aux (arXiv 2605.07278): Table 2, same checkpoint, planner gating off vs on (TwoRoom)</h1>
+<p><strong>Paper:</strong> <em>Predictive but Not Plannable: RC-aux for Latent World Models</em> · <a href="https://arxiv.org/abs/2605.07278">arXiv 2605.07278</a> ·
+code <a href="https://github.com/Guang000/RC-aux/tree/cbdf3786b149df8145d6c7314f32f460d43c9695">Guang000/RC-aux @ cbdf378</a> ·
+checkpoint <a href="https://huggingface.co/biubiu116/RC-aux/tree/1cb0e604f348191afb1393d63769d752d6b0881d">biubiu116/RC-aux @ 1cb0e60</a></p>
+<p><strong>Claim (claim card):</strong> with a fixed RC-aux-trained model, adding validation-selected reachability gating to the latent planner improves
+success over the same model with gating disabled. Table 2, TwoRoom: 93.2% → 98.0% (+4.8 points).</p>
+<p><strong>Verdict: inconclusive</strong> under the pre-registered rule (<code>PLAN.md</code>). Gating on matches the paper (97.6% vs 98.0%) and is never worse in any of
+the 5 groups. But our gating-off baseline is already 95.6% (paper 93.2%), so the gain is +2.0 points with a 95% CI of [0.0, +4.0]
+and McNemar p = 0.125. That is below the +2.4 needed for "verified" and not low enough for "falsified". The CI excludes the paper's +4.8.</p>
+<h2>Paper vs this reproduction</h2>
+<table>
+<thead>
+<tr>
+<th>setting</th>
+<th>paper</th>
+<th>ours: mean ± SD over 5 groups of 50 episodes</th>
+<th>per group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gating off</td>
+<td>93.2</td>
+<td>95.6 ± 1.7</td>
+<td>94, 96, 96, 98, 94</td>
+</tr>
+<tr>
+<td>gating on, λ = 0.35 (selected on validation)</td>
+<td>98.0 ± 1.4</td>
+<td>97.6 ± 1.7</td>
+<td>96, 96, 98, 98, 100</td>
+</tr>
+<tr>
+<td>gating on, λ = 0.85 (extra; the value pickled in the checkpoint)</td>
+<td>—</td>
+<td>97.6 ± 1.7</td>
+<td>96, 96, 98, 98, 100</td>
+</tr>
+<tr>
+<td><strong>gain, λ = 0.35</strong></td>
+<td><strong>+4.8</strong></td>
+<td><strong>+2.0</strong>, 95% bootstrap CI [+0.0, +4.0]</td>
+<td>on ≥ off in 5/5 groups</td>
+</tr>
+</tbody>
+</table>
+<p>Paired over the same 250 episodes: 6 episodes succeed only with gating, 1 only without (McNemar exact p = 0.125).
+λ selection on 100 validation episodes disjoint from all test episodes: λ = 0 → 91%, 0.35 → 97%, 0.85 → 97%. Ties go to the smaller λ, so 0.35 (the paper's value).</p>
+<p><img alt="Table 2 re-plot" src="results/fig_table2_tworoom.png" /></p>
+<h2>How it was run</h2>
+<ul>
+<li>The authors' evaluation logic (<code>rcaux_eval.py</code> is a copy of their <code>eval.py</code>, with the device made configurable, the gating set explicitly, and per-episode JSON output).
+  Planner: CEM, 300 samples, 30 iterations, top-30. Success is judged by the real environment (<code>World.evaluate_from_dataset</code>), not by the model.</li>
+<li>Test groups: 5 × 50 episodes from the authors' group tool (seeds 42–46). The paper's own groups are not released. Validation: 2 × 50 episodes (seeds 1000–1001),
+  excluding every test episode.</li>
+<li>Checks: λ = 0 gives bitwise the same outcomes as gating off. Group 0 (off) gave identical per-episode outcomes in two separate runs.
+  Checkpoint SHA-256 verified. 18.710 M parameters, as in the paper.</li>
+<li>Hardware: Apple M2 GPU (MPS), local, about 10.4 min per 50-episode group, 21 group runs. Cost: $0 compute (the attempted Modal T4 runs failed
+  because the account had no payment method; their logs are kept in <code>logs/modal/</code>).</li>
+</ul>
+<h2>Mismatches between paper, release and checkpoint (details in <code>NOTES.md</code>)</h2>
+<ol>
+<li><strong>λ:</strong> the paper and model card say 0.35; the GitHub README example uses 0.85; <strong>the pickled checkpoint defaults to 0.85</strong>. We always set λ explicitly.</li>
+<li><strong>Eq. 24 horizon/index:</strong> the paper maximises over intermediate steps k = 1…H−1 with budget H−k; the code includes the terminal step, with budget H−k+1. We used the code as released.</li>
+<li><strong>Floor m:</strong> not given in the paper; 0.05 in the code.</li>
+<li><strong>The off number:</strong> Table 2's 93.2 equals the λ = 0 row of Table 3. Per-group off values and per-episode outcomes are not released.</li>
+<li><strong>Versions:</strong> requirements are unpinned. stable-worldmodel 0.1.x lacks the needed API and transformers ≥ 5.20 cannot load the checkpoint, so we pinned 0.0.6 and 5.5.4 (both older than the checkpoint).</li>
+</ol>
+<h2>Deviations (full list: <code>DEVIATIONS.md</code>)</h2>
+<ul>
+<li>Apple MPS instead of CUDA (float64 inputs cast to float32 because MPS has no float64).</li>
+<li>Our own test and validation episodes (the paper's are unreleased).</li>
+<li><strong>TwoRoom only.</strong> Reacher (+6.0 points in the paper) is not tested: its dataset is a 23.8 GB download.</li>
+</ul>
+<h2>Run it</h2>
+<pre><code class="language-bash">pip install -r requirements.txt     # Python 3.10
+python run_all.py                    # downloads code, checkpoint (SHA-checked), the 12.8 GB TwoRoom dataset; ~3.5 h on an M2 GPU, faster on CUDA
+python analyze.py                    # tables, figure and verdict from the committed logs (seconds)
+</code></pre>
+<h2>Files</h2>
+<table>
+<thead>
+<tr>
+<th>path</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_all.py</code></td>
+<td>one end-to-end script</td>
+</tr>
+<tr>
+<td><code>rcaux_eval.py</code>, <code>run_sweep.py</code>, <code>make_val_groups.py</code></td>
+<td>evaluation, resumable sweep (validation → freeze λ → test), validation groups</td>
+</tr>
+<tr>
+<td><code>analyze.py</code></td>
+<td>paired tests, bootstrap, figure, pre-registered verdict</td>
+</tr>
+<tr>
+<td><code>groups/</code></td>
+<td>the exact test and validation episode indices</td>
+</tr>
+<tr>
+<td><code>NOTES.md</code>, <code>PLAN.md</code>, <code>DEVIATIONS.md</code>, <code>RESULTS.md</code></td>
+<td>settings and mismatches, pre-registered rule, deviations, write-up</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>every run (per-episode JSON + log), λ selection, smoke runs including the two failed attempts, failed Modal attempts</td>
+</tr>
+<tr>
+<td><code>results/</code></td>
+<td>tables, <code>summary.json</code>, figure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Agent trace:</strong> TRACE_LINK (Claude Code; secrets and personal paths scrubbed).</p>
+</main></body></html>
