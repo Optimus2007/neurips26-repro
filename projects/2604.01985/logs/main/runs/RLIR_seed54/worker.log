@@ -1,0 +1,245 @@
+Pool Size: 28035
+Loading test set from: /root/proj/third_party/wav_minigrid/data/MiniGrid-Empty-Interact-6x6-o3-v0_MultiTaskPolicy_policy_test_set_for_active_learning.npz
+Test Size: 434
+AL Pool Size: 28035
+
+=================== Strategy: RLIR ===================
+Loading Stage 1 Model from: /root/proj/third_party/wav_minigrid/checkpoints/pretrained_base_world_model.pth
+Round 0 Eval: MSE=4.53510
+Round 1: Selected 100. Labeled Total: 100
+Round 1: Training dataset size: 300
+Round 1: Fine-tuning RLIR inverse model for 50 epochs
+Start training Inverse Model for 50 epochs
+Inverse Model training finished. Best loss: 0.281950
+Frozen 9 modules for fine-tuning.
+Round 1 Eval: MSE=2.41299
+Round 2: Selected 100. Labeled Total: 200
+Round 2: Training dataset size: 400
+Round 2: Fine-tuning RLIR inverse model for 50 epochs
+Start training Inverse Model for 50 epochs
+Inverse Model training finished. Best loss: 0.229634
+Frozen 9 modules for fine-tuning.
+Round 2 Eval: MSE=1.38820
+Round 3: Selected 100. Labeled Total: 300
+Round 3: Training dataset size: 500
+Round 3: Fine-tuning RLIR inverse model for 50 epochs
+Start training Inverse Model for 50 epochs
+Inverse Model training finished. Best loss: 0.208840
+Frozen 9 modules for fine-tuning.
+Round 3 Eval: MSE=0.71497
+Round 4: Selected 100. Labeled Total: 400
+Round 4: Training dataset size: 600
+Round 4: Fine-tuning RLIR inverse model for 50 epochs
+Start training Inverse Model for 50 epochs
+Inverse Model training finished. Best loss: 0.198104
+Frozen 9 modules for fine-tuning.
+Round 4 Eval: MSE=0.63064
+Round 5: Selected 100. Labeled Total: 500
+Round 5: Training dataset size: 700
+Round 5: Fine-tuning RLIR inverse model for 50 epochs
+Start training Inverse Model for 50 epochs
+Inverse Model training finished. Best loss: 0.184242
+Frozen 9 modules for fine-tuning.
+Round 5 Eval: MSE=0.49754
+
+============= All Strategies Summary =============
+
+>>> Strategy: RLIR
+  Round  0 | Labeled     0 | MSE 4.53510
+  Round  1 | Labeled   100 | MSE 2.41299
+  Round  2 | Labeled   200 | MSE 1.38820
+  Round  3 | Labeled   300 | MSE 0.71497
+  Round  4 | Labeled   400 | MSE 0.63064
+  Round  5 | Labeled   500 | MSE 0.49754
+
+--- STDERR ---
+
+Training Inverse Model:   0%|          | 0/50 [00:00<?, ?it/s]
+Training Inverse Model:   4%|▍         | 2/50 [00:00<00:03, 15.20it/s]
+Training Inverse Model:   8%|▊         | 4/50 [00:00<00:02, 16.20it/s]
+Training Inverse Model:  12%|█▏        | 6/50 [00:00<00:02, 16.76it/s]
+Training Inverse Model:  16%|█▌        | 8/50 [00:00<00:02, 16.99it/s]
+Training Inverse Model:  20%|██        | 10/50 [00:00<00:02, 16.97it/s]
+Training Inverse Model:  24%|██▍       | 12/50 [00:00<00:02, 17.03it/s]
+Training Inverse Model:  28%|██▊       | 14/50 [00:00<00:02, 16.88it/s]
+Training Inverse Model:  32%|███▏      | 16/50 [00:00<00:02, 16.93it/s]
+Training Inverse Model:  36%|███▌      | 18/50 [00:01<00:01, 17.08it/s]
+Training Inverse Model:  40%|████      | 20/50 [00:01<00:01, 17.28it/s]
+Training Inverse Model:  44%|████▍     | 22/50 [00:01<00:01, 17.63it/s]
+Training Inverse Model:  48%|████▊     | 24/50 [00:01<00:01, 17.79it/s]
+Training Inverse Model:  52%|█████▏    | 26/50 [00:01<00:01, 17.88it/s]
+Training Inverse Model:  56%|█████▌    | 28/50 [00:01<00:01, 17.64it/s]
+Training Inverse Model:  60%|██████    | 30/50 [00:01<00:01, 17.18it/s]
+Training Inverse Model:  64%|██████▍   | 32/50 [00:01<00:01, 16.80it/s]
+Training Inverse Model:  68%|██████▊   | 34/50 [00:01<00:00, 16.69it/s]
+Training Inverse Model:  72%|███████▏  | 36/50 [00:02<00:00, 16.49it/s]
+Training Inverse Model:  76%|███████▌  | 38/50 [00:02<00:00, 16.66it/s]
+Training Inverse Model:  80%|████████  | 40/50 [00:02<00:00, 16.85it/s]
+Training Inverse Model:  84%|████████▍ | 42/50 [00:02<00:00, 17.03it/s]
+Training Inverse Model:  88%|████████▊ | 44/50 [00:02<00:00, 17.17it/s]
+Training Inverse Model:  92%|█████████▏| 46/50 [00:02<00:00, 17.00it/s]
+Training Inverse Model:  96%|█████████▌| 48/50 [00:02<00:00, 16.92it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:02<00:00, 16.86it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:02<00:00, 17.00it/s]
+
+Training Inverse Model:   0%|          | 0/50 [00:00<?, ?it/s]
+Training Inverse Model:   4%|▍         | 2/50 [00:00<00:04, 11.66it/s]
+Training Inverse Model:   8%|▊         | 4/50 [00:00<00:03, 11.86it/s]
+Training Inverse Model:  12%|█▏        | 6/50 [00:00<00:03, 11.75it/s]
+Training Inverse Model:  16%|█▌        | 8/50 [00:00<00:03, 11.86it/s]
+Training Inverse Model:  20%|██        | 10/50 [00:00<00:03, 11.71it/s]
+Training Inverse Model:  24%|██▍       | 12/50 [00:01<00:03, 11.41it/s]
+Training Inverse Model:  28%|██▊       | 14/50 [00:01<00:03, 11.68it/s]
+Training Inverse Model:  32%|███▏      | 16/50 [00:01<00:02, 11.93it/s]
+Training Inverse Model:  36%|███▌      | 18/50 [00:01<00:02, 11.85it/s]
+Training Inverse Model:  40%|████      | 20/50 [00:01<00:02, 11.72it/s]
+Training Inverse Model:  44%|████▍     | 22/50 [00:01<00:02, 11.64it/s]
+Training Inverse Model:  48%|████▊     | 24/50 [00:02<00:02, 11.55it/s]
+Training Inverse Model:  52%|█████▏    | 26/50 [00:02<00:02, 11.61it/s]
+Training Inverse Model:  56%|█████▌    | 28/50 [00:02<00:01, 11.25it/s]
+Training Inverse Model:  60%|██████    | 30/50 [00:02<00:01, 10.93it/s]
+Training Inverse Model:  64%|██████▍   | 32/50 [00:02<00:01, 10.27it/s]
+Training Inverse Model:  68%|██████▊   | 34/50 [00:03<00:01, 10.42it/s]
+Training Inverse Model:  72%|███████▏  | 36/50 [00:03<00:01, 10.53it/s]
+Training Inverse Model:  76%|███████▌  | 38/50 [00:03<00:01, 10.19it/s]
+Training Inverse Model:  80%|████████  | 40/50 [00:03<00:00, 10.61it/s]
+Training Inverse Model:  84%|████████▍ | 42/50 [00:03<00:00, 10.82it/s]
+Training Inverse Model:  88%|████████▊ | 44/50 [00:03<00:00, 10.77it/s]
+Training Inverse Model:  92%|█████████▏| 46/50 [00:04<00:00, 11.20it/s]
+Training Inverse Model:  96%|█████████▌| 48/50 [00:04<00:00, 11.26it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:04<00:00, 11.38it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:04<00:00, 11.22it/s]
+
+Training Inverse Model:   0%|          | 0/50 [00:00<?, ?it/s]
+Training Inverse Model:   4%|▍         | 2/50 [00:00<00:04, 10.94it/s]
+Training Inverse Model:   8%|▊         | 4/50 [00:00<00:04, 11.20it/s]
+Training Inverse Model:  12%|█▏        | 6/50 [00:00<00:03, 11.22it/s]
+Training Inverse Model:  16%|█▌        | 8/50 [00:00<00:03, 11.21it/s]
+Training Inverse Model:  20%|██        | 10/50 [00:00<00:03, 11.25it/s]
+Training Inverse Model:  24%|██▍       | 12/50 [00:01<00:03, 10.90it/s]
+Training Inverse Model:  28%|██▊       | 14/50 [00:01<00:03, 10.97it/s]
+Training Inverse Model:  32%|███▏      | 16/50 [00:01<00:03, 11.08it/s]
+Training Inverse Model:  36%|███▌      | 18/50 [00:01<00:02, 11.21it/s]
+Training Inverse Model:  40%|████      | 20/50 [00:01<00:02, 11.24it/s]
+Training Inverse Model:  44%|████▍     | 22/50 [00:01<00:02, 11.26it/s]
+Training Inverse Model:  48%|████▊     | 24/50 [00:02<00:02, 11.33it/s]
+Training Inverse Model:  52%|█████▏    | 26/50 [00:02<00:02, 11.37it/s]
+Training Inverse Model:  56%|█████▌    | 28/50 [00:02<00:01, 11.40it/s]
+Training Inverse Model:  60%|██████    | 30/50 [00:02<00:01, 11.35it/s]
+Training Inverse Model:  64%|██████▍   | 32/50 [00:02<00:01, 10.76it/s]
+Training Inverse Model:  68%|██████▊   | 34/50 [00:03<00:01, 10.75it/s]
+Training Inverse Model:  72%|███████▏  | 36/50 [00:03<00:01, 10.83it/s]
+Training Inverse Model:  76%|███████▌  | 38/50 [00:03<00:01, 10.74it/s]
+Training Inverse Model:  80%|████████  | 40/50 [00:03<00:00, 10.59it/s]
+Training Inverse Model:  84%|████████▍ | 42/50 [00:03<00:00, 10.76it/s]
+Training Inverse Model:  88%|████████▊ | 44/50 [00:03<00:00, 10.78it/s]
+Training Inverse Model:  92%|█████████▏| 46/50 [00:04<00:00, 10.81it/s]
+Training Inverse Model:  96%|█████████▌| 48/50 [00:04<00:00, 10.98it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:04<00:00, 11.13it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:04<00:00, 11.04it/s]
+
+Training Inverse Model:   0%|          | 0/50 [00:00<?, ?it/s]
+Training Inverse Model:   2%|▏         | 1/50 [00:00<00:05,  9.21it/s]
+Training Inverse Model:   4%|▍         | 2/50 [00:00<00:05,  9.40it/s]
+Training Inverse Model:   6%|▌         | 3/50 [00:00<00:04,  9.48it/s]
+Training Inverse Model:   8%|▊         | 4/50 [00:00<00:04,  9.50it/s]
+Training Inverse Model:  10%|█         | 5/50 [00:00<00:04,  9.52it/s]
+Training Inverse Model:  12%|█▏        | 6/50 [00:00<00:04,  9.53it/s]
+Training Inverse Model:  14%|█▍        | 7/50 [00:00<00:04,  9.54it/s]
+Training Inverse Model:  16%|█▌        | 8/50 [00:00<00:04,  9.47it/s]
+Training Inverse Model:  18%|█▊        | 9/50 [00:00<00:04,  9.47it/s]
+Training Inverse Model:  20%|██        | 10/50 [00:01<00:04,  9.45it/s]
+Training Inverse Model:  22%|██▏       | 11/50 [00:01<00:04,  9.46it/s]
+Training Inverse Model:  24%|██▍       | 12/50 [00:01<00:04,  9.48it/s]
+Training Inverse Model:  26%|██▌       | 13/50 [00:01<00:03,  9.51it/s]
+Training Inverse Model:  28%|██▊       | 14/50 [00:01<00:03,  9.52it/s]
+Training Inverse Model:  30%|███       | 15/50 [00:01<00:03,  9.52it/s]
+Training Inverse Model:  32%|███▏      | 16/50 [00:01<00:03,  9.53it/s]
+Training Inverse Model:  34%|███▍      | 17/50 [00:01<00:03,  9.32it/s]
+Training Inverse Model:  36%|███▌      | 18/50 [00:01<00:03,  9.34it/s]
+Training Inverse Model:  38%|███▊      | 19/50 [00:02<00:03,  9.38it/s]
+Training Inverse Model:  40%|████      | 20/50 [00:02<00:03,  9.38it/s]
+Training Inverse Model:  42%|████▏     | 21/50 [00:02<00:03,  9.36it/s]
+Training Inverse Model:  44%|████▍     | 22/50 [00:02<00:02,  9.41it/s]
+Training Inverse Model:  46%|████▌     | 23/50 [00:02<00:02,  9.00it/s]
+Training Inverse Model:  48%|████▊     | 24/50 [00:02<00:02,  9.12it/s]
+Training Inverse Model:  50%|█████     | 25/50 [00:02<00:02,  9.24it/s]
+Training Inverse Model:  52%|█████▏    | 26/50 [00:02<00:02,  9.32it/s]
+Training Inverse Model:  54%|█████▍    | 27/50 [00:02<00:02,  9.36it/s]
+Training Inverse Model:  56%|█████▌    | 28/50 [00:02<00:02,  9.32it/s]
+Training Inverse Model:  58%|█████▊    | 29/50 [00:03<00:02,  9.22it/s]
+Training Inverse Model:  60%|██████    | 30/50 [00:03<00:02,  9.07it/s]
+Training Inverse Model:  62%|██████▏   | 31/50 [00:03<00:02,  9.06it/s]
+Training Inverse Model:  64%|██████▍   | 32/50 [00:03<00:01,  9.00it/s]
+Training Inverse Model:  66%|██████▌   | 33/50 [00:03<00:01,  8.83it/s]
+Training Inverse Model:  68%|██████▊   | 34/50 [00:03<00:01,  8.68it/s]
+Training Inverse Model:  70%|███████   | 35/50 [00:03<00:01,  8.62it/s]
+Training Inverse Model:  72%|███████▏  | 36/50 [00:03<00:01,  8.57it/s]
+Training Inverse Model:  74%|███████▍  | 37/50 [00:04<00:01,  8.38it/s]
+Training Inverse Model:  76%|███████▌  | 38/50 [00:04<00:01,  8.17it/s]
+Training Inverse Model:  78%|███████▊  | 39/50 [00:04<00:01,  8.46it/s]
+Training Inverse Model:  80%|████████  | 40/50 [00:04<00:01,  8.75it/s]
+Training Inverse Model:  82%|████████▏ | 41/50 [00:04<00:01,  8.98it/s]
+Training Inverse Model:  84%|████████▍ | 42/50 [00:04<00:00,  9.15it/s]
+Training Inverse Model:  86%|████████▌ | 43/50 [00:04<00:00,  9.17it/s]
+Training Inverse Model:  88%|████████▊ | 44/50 [00:04<00:00,  9.19it/s]
+Training Inverse Model:  90%|█████████ | 45/50 [00:04<00:00,  9.30it/s]
+Training Inverse Model:  92%|█████████▏| 46/50 [00:05<00:00,  9.37it/s]
+Training Inverse Model:  94%|█████████▍| 47/50 [00:05<00:00,  9.43it/s]
+Training Inverse Model:  96%|█████████▌| 48/50 [00:05<00:00,  9.48it/s]
+Training Inverse Model:  98%|█████████▊| 49/50 [00:05<00:00,  9.50it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:05<00:00,  9.51it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:05<00:00,  9.21it/s]
+
+Training Inverse Model:   0%|          | 0/50 [00:00<?, ?it/s]
+Training Inverse Model:   2%|▏         | 1/50 [00:00<00:06,  7.85it/s]
+Training Inverse Model:   4%|▍         | 2/50 [00:00<00:05,  8.11it/s]
+Training Inverse Model:   6%|▌         | 3/50 [00:00<00:05,  8.18it/s]
+Training Inverse Model:   8%|▊         | 4/50 [00:00<00:05,  8.21it/s]
+Training Inverse Model:  10%|█         | 5/50 [00:00<00:05,  8.25it/s]
+Training Inverse Model:  12%|█▏        | 6/50 [00:00<00:05,  8.26it/s]
+Training Inverse Model:  14%|█▍        | 7/50 [00:00<00:05,  8.09it/s]
+Training Inverse Model:  16%|█▌        | 8/50 [00:00<00:05,  8.13it/s]
+Training Inverse Model:  18%|█▊        | 9/50 [00:01<00:05,  8.15it/s]
+Training Inverse Model:  20%|██        | 10/50 [00:01<00:04,  8.21it/s]
+Training Inverse Model:  22%|██▏       | 11/50 [00:01<00:04,  8.25it/s]
+Training Inverse Model:  24%|██▍       | 12/50 [00:01<00:04,  8.27it/s]
+Training Inverse Model:  26%|██▌       | 13/50 [00:01<00:04,  8.26it/s]
+Training Inverse Model:  28%|██▊       | 14/50 [00:01<00:04,  8.16it/s]
+Training Inverse Model:  30%|███       | 15/50 [00:01<00:04,  8.11it/s]
+Training Inverse Model:  32%|███▏      | 16/50 [00:01<00:04,  8.17it/s]
+Training Inverse Model:  34%|███▍      | 17/50 [00:02<00:04,  8.20it/s]
+Training Inverse Model:  36%|███▌      | 18/50 [00:02<00:03,  8.09it/s]
+Training Inverse Model:  38%|███▊      | 19/50 [00:02<00:03,  7.96it/s]
+Training Inverse Model:  40%|████      | 20/50 [00:02<00:03,  7.84it/s]
+Training Inverse Model:  42%|████▏     | 21/50 [00:02<00:03,  7.77it/s]
+Training Inverse Model:  44%|████▍     | 22/50 [00:02<00:03,  7.89it/s]
+Training Inverse Model:  46%|████▌     | 23/50 [00:02<00:03,  7.93it/s]
+Training Inverse Model:  48%|████▊     | 24/50 [00:02<00:03,  8.01it/s]
+Training Inverse Model:  50%|█████     | 25/50 [00:03<00:03,  7.74it/s]
+Training Inverse Model:  52%|█████▏    | 26/50 [00:03<00:03,  7.58it/s]
+Training Inverse Model:  54%|█████▍    | 27/50 [00:03<00:02,  7.69it/s]
+Training Inverse Model:  56%|█████▌    | 28/50 [00:03<00:02,  7.87it/s]
+Training Inverse Model:  58%|█████▊    | 29/50 [00:03<00:02,  8.00it/s]
+Training Inverse Model:  60%|██████    | 30/50 [00:03<00:02,  8.01it/s]
+Training Inverse Model:  62%|██████▏   | 31/50 [00:03<00:02,  8.06it/s]
+Training Inverse Model:  64%|██████▍   | 32/50 [00:03<00:02,  7.80it/s]
+Training Inverse Model:  66%|██████▌   | 33/50 [00:04<00:02,  7.73it/s]
+Training Inverse Model:  68%|██████▊   | 34/50 [00:04<00:02,  7.78it/s]
+Training Inverse Model:  70%|███████   | 35/50 [00:04<00:01,  7.91it/s]
+Training Inverse Model:  72%|███████▏  | 36/50 [00:04<00:01,  7.96it/s]
+Training Inverse Model:  74%|███████▍  | 37/50 [00:04<00:01,  8.06it/s]
+Training Inverse Model:  76%|███████▌  | 38/50 [00:04<00:01,  8.04it/s]
+Training Inverse Model:  78%|███████▊  | 39/50 [00:04<00:01,  7.80it/s]
+Training Inverse Model:  80%|████████  | 40/50 [00:05<00:01,  7.80it/s]
+Training Inverse Model:  82%|████████▏ | 41/50 [00:05<00:01,  7.94it/s]
+Training Inverse Model:  84%|████████▍ | 42/50 [00:05<00:00,  8.02it/s]
+Training Inverse Model:  86%|████████▌ | 43/50 [00:05<00:00,  8.06it/s]
+Training Inverse Model:  88%|████████▊ | 44/50 [00:05<00:00,  7.99it/s]
+Training Inverse Model:  90%|█████████ | 45/50 [00:05<00:00,  7.94it/s]
+Training Inverse Model:  92%|█████████▏| 46/50 [00:05<00:00,  7.85it/s]
+Training Inverse Model:  94%|█████████▍| 47/50 [00:05<00:00,  7.87it/s]
+Training Inverse Model:  96%|█████████▌| 48/50 [00:06<00:00,  7.87it/s]
+Training Inverse Model:  98%|█████████▊| 49/50 [00:06<00:00,  7.86it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:06<00:00,  7.85it/s]
+Training Inverse Model: 100%|██████████| 50/50 [00:06<00:00,  7.97it/s]

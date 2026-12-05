@@ -1,0 +1,35 @@
+<unknown>:0: DeprecationError: 2026-11-04: Python 3.10 is EOL and Modal will not support it in version 1.7.0. Please upgrade your local Python to 3.11 or later.
+✓ Initialized. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-YGPzPiZhqUR6ImzoT2b4mG
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/modal_app.py
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/wav_worker.py
+├── ✓ Uploaded 
+│   /Volumes/AdityaSSD/neurips26-repro/projects/2604.01985/third_party/wav_minig
+│   rid
+└── ✓ Created Function run_one.
+Launching 18 CPU containers: ['Random', 'Hard-Oracle', 'Uncertainty', 'Progress', 'RLIR', 'WAV'] x seeds [54, 55, 56], 5 rounds
+Random_seed54: rc=0 5.3 min task=ta-01M921VJG7J68562V55M0377GR
+Hard-Oracle_seed54: rc=0 5.8 min task=ta-01M921VK13EMBZBXVGG71BFQFR
+Uncertainty_seed54: rc=0 4.8 min task=ta-01M921VM18KG091P0K1YQS72JR
+Progress_seed54: rc=0 5.9 min task=ta-01M921VJGE200RB21XKFCNYTVR
+RLIR_seed54: rc=0 6.4 min task=ta-01M921VJP848E8B60FRNBCF3VR
+WAV_seed54: rc=0 8.1 min task=ta-01M921VKKXX0Y7DH40YYX0NQPR
+Random_seed55: rc=0 5.2 min task=ta-01M921VKX6F0K2AZH4CQYDTS3R
+Hard-Oracle_seed55: rc=0 5.6 min task=ta-01M921VM7EME5XMBBTV1YB9XWR
+Uncertainty_seed55: rc=0 7.3 min task=ta-01M921VMP125D9V1RBK97ZES6R
+Progress_seed55: rc=0 6.2 min task=ta-01M921VMSP1ARMYQQFYWHK9NMR
+RLIR_seed55: rc=0 6.1 min task=ta-01M921VN4P288WSC76GT6BFJ0R
+WAV_seed55: rc=0 7.5 min task=ta-01M921VN0R3Z1M80BGK3TTFDAR
+Random_seed56: rc=0 2.8 min task=ta-01M921VNBVCHY2THV1KDM9CXBR
+Hard-Oracle_seed56: rc=0 5.8 min task=ta-01M921VNFQFCQQN07N7G9NXJXR
+Uncertainty_seed56: rc=0 7.2 min task=ta-01M921VNRHN9CW911SS4R8EXXR
+Progress_seed56: rc=0 5.7 min task=ta-01M921VPCZBS55DG4EFNVM9DZR
+RLIR_seed56: rc=0 6.5 min task=ta-01M921VPMKHYGW6TVDKSA16YER
+WAV_seed56: rc=0 6.7 min task=ta-01M921VPHDNFQP2DJ5CERYAFMR
+TOTAL container-minutes: 108.9
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/adityakeshrissm123/main/ap-YGPzPiZhqUR6ImzoT2b4mG
