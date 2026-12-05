@@ -83,6 +83,7 @@ and McNemar p = 0.125. That is below the +2.4 needed for "verified" and not low 
 <ul>
 <li>Apple MPS instead of CUDA (float64 inputs cast to float32 because MPS has no float64).</li>
 <li>Our own test and validation episodes (the paper's are unreleased).</li>
+<li><strong>Data not in this Space:</strong> the TwoRoom dataset (12.8 GB) and the RC-aux checkpoint are the authors' public releases. They are too large to copy here, so <code>run_all.py</code> downloads them and checks the checkpoint's SHA-256. Code, logs and results are all included.</li>
 <li><strong>TwoRoom only.</strong> Reacher (+6.0 points in the paper) is not tested: its dataset is a 23.8 GB download.</li>
 </ul>
 <h2>Run it</h2>
@@ -133,5 +134,5 @@ python analyze.py                    # tables, figure and verdict from the commi
 </tr>
 </tbody>
 </table>
-<p><strong>Agent trace:</strong> TRACE_LINK (Claude Code; secrets and personal paths scrubbed).</p>
+<p><strong>Agent trace:</strong> TRACE_LINK (Claude Code: the full session plus all 10 subagent traces, shared for every project in one dataset; local paths, usernames, emails and tokens removed, nothing else edited).</p>
 </main></body></html>

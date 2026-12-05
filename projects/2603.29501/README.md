@@ -108,4 +108,4 @@ python run_all.py --modal --checks   # + cross check and random subset control o
 | `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
 | `results/` | tables, `summary.json`, figures |
 
-**Agent trace:** TRACE_LINK (Claude Code; secrets and personal paths scrubbed).
+**Agent trace:** TRACE_LINK (Claude Code: the full session plus all 10 subagent traces, shared for every project in one dataset; local paths, usernames, emails and tokens removed, nothing else edited).

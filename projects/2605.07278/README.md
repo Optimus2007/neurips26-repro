@@ -62,6 +62,7 @@ Paired over the same 250 episodes: 6 episodes succeed only with gating, 1 only w
 ## Deviations (full list: `DEVIATIONS.md`)
 - Apple MPS instead of CUDA (float64 inputs cast to float32 because MPS has no float64).
 - Our own test and validation episodes (the paper's are unreleased).
+- **Data not in this Space:** the TwoRoom dataset (12.8 GB) and the RC-aux checkpoint are the authors' public releases. They are too large to copy here, so `run_all.py` downloads them and checks the checkpoint's SHA-256. Code, logs and results are all included.
 - **TwoRoom only.** Reacher (+6.0 points in the paper) is not tested: its dataset is a 23.8 GB download.
 
 ## Run it
@@ -83,4 +84,4 @@ python analyze.py                    # tables, figure and verdict from the commi
 | `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
 | `results/` | tables, `summary.json`, figure |
 
-**Agent trace:** TRACE_LINK (Claude Code; secrets and personal paths scrubbed).
+**Agent trace:** TRACE_LINK (Claude Code: the full session plus all 10 subagent traces, shared for every project in one dataset; local paths, usernames, emails and tokens removed, nothing else edited).
