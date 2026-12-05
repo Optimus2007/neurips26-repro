@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why checking an action is easier than predicting the world: WAV's forward–inverse asymmetry</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface-0:#f6f6f4; --surface-1:#ffffff; --border:#dedede; --grid:#ececec;
+  --text-primary:#191919; --text-secondary:#666666;
+  --accent:#257de0; --accent-soft:#dbe9fa; --neutral:#a3a3a3; --neutral-soft:#ededed;
+  --obj-red:#ec4647; --obj-blue:#257de0; --wall:#4a4a4a; --floor:#fbfbfb;
+  --hit:#f2a600;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --surface-0:#121212; --surface-1:#191919; --border:#333; --grid:#2a2a2a;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --accent:#338ced; --accent-soft:#1d3350; --neutral:#7a7a7a; --neutral-soft:#262626;
+    --obj-red:#eb6263; --obj-blue:#338ced; --wall:#8a8a8a; --floor:#202020; --hit:#d28e05;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 28px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.panel.on{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,1.15fr);gap:22px}
+@media (max-width:820px){.panel.on{grid-template-columns:1fr}}
+.panel h2{font-size:17px;margin:0 0 6px}
+.panel p{margin:6px 0}
+.muted{color:var(--text-secondary);font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btns button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-0);color:var(--text-primary);cursor:pointer}
+.btns button:hover{border-color:var(--accent)}
+.btns button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.gridwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+svg text{fill:var(--text-primary)}
+.stat{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap}
+.stat div{background:var(--surface-0);border:1px solid var(--border);border-radius:10px;padding:8px 12px;min-width:120px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--text-secondary)}
+.cycle{display:flex;flex-direction:column;gap:6px}
+.node{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-0);opacity:.35;transition:opacity .25s}
+.node.on{opacity:1;border-color:var(--accent)}
+.node b{font-size:14px}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{padding:5px 6px;border-bottom:1px solid var(--grid);text-align:left}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick td{background:var(--accent-soft);font-weight:600}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;z-index:10;max-width:260px}
+details{margin-top:8px;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:4px 0 8px}
+.seg button{border:0;background:var(--surface-0);color:var(--text-primary);padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.note{border-left:3px solid var(--accent);padding:4px 10px;background:var(--surface-0);font-size:13px;margin-top:8px}
+footer{margin-top:12px;font-size:12px;color:var(--text-secondary)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<h1>Checking an action is easier than predicting the world</h1>
+<p class="sub">An interactive explainer of the <em>forward–inverse asymmetry</em> behind World Action Verifier
+(<a href="https://arxiv.org/abs/2604.01985">arXiv 2604.01985</a>), with numbers from our reproduction of its MiniGrid experiment.</p>
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="1">1 · Two jobs, different sizes</button>
+  <button role="tab" aria-selected="false" data-tab="2">2 · The verification cycle</button>
+  <button role="tab" aria-selected="false" data-tab="3">3 · Does it pick better data?</button>
+  <button role="tab" aria-selected="false" data-tab="4">4 · When it breaks</button>
+</div>
+
+<!-- PANEL 1 -->
+<section class="panel on" id="p1" role="tabpanel">
+  <div>
+    <h2>Forward model vs inverse model</h2>
+    <p>A <b>forward world model</b> answers: <em>"given this state and this action, what is the whole next state?"</em>
+    In this MiniGrid setup the state is a 6×6 grid with 3 numbers per cell (object, colour, state) plus 2 for what the agent carries:
+    <b>110 numbers to predict</b>.</p>
+    <p>An <b>inverse model</b> answers the reverse: <em>"given two states, which action connects them?"</em>
+    It only has to find what changed. The paper's reason it is easier: "an action typically affects only one object at a time rather than the entire scene".
+    WAV's inverse model learns a sparsity mask so that it looks at only a few features.</p>
+    <p>Try it. Press actions and watch how few cells change (highlighted).</p>
+    <div class="btns" id="actBtns"></div>
+    <div class="stat">
+      <div><b id="stChanged">0</b><span>cells changed by your last action (of 36)</span></div>
+      <div><b id="stTotal">110</b><span>numbers a forward model must output</span></div>
+    </div>
+    <div class="note"><b>Measured on the real data:</b> across all 28,035 transitions in the released MiniGrid pool, one action changes
+    <b>at most 2 of the 36 cells</b> (on average 2.25 of the 110 numbers). The inverse problem looks at a tiny part of the state; the forward problem must reproduce all of it.</div>
+  </div>
+  <div class="gridwrap">
+    <svg id="grid" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Toy 6 by 6 grid world"></svg>
+    <p class="muted" style="max-width:300px">Toy grid in the style of the paper's environment (walls, a key, a ball, a box; the triangle is the agent, pointing where it faces).
+    The movement rules are simplified for illustration; the statistic in the box on the left is computed from the real data.</p>
+  </div>
+</section>
+
+<!-- PANEL 2 -->
+<section class="panel" id="p2" role="tabpanel">
+  <div>
+    <h2>Turning the asymmetry into a data-selection rule</h2>
+    <p>WAV uses three models. Only the forward world model is the one we want to improve.</p>
+    <div class="cycle" id="cycle">
+      <div class="node" data-k="0"><b>① Action-free generator g</b>: "what plausibly happens next from this state?" It is trained <em>without action labels</em>, which are scarce. Data without actions is the plentiful kind (the paper's first asymmetry).</div>
+      <div class="node" data-k="1"><b>② Sparse inverse model h</b>: "which action would produce that next state?" This is the easy, low-dimensional job (the second asymmetry).</div>
+      <div class="node" data-k="2"><b>③ Forward world model f</b>: "if I take that action, what do <em>I</em> predict?"</div>
+      <div class="node" data-k="3"><b>④ Disagreement</b> between ③'s prediction and ①'s next state. Large disagreement means the world model is probably wrong here.</div>
+      <div class="node" data-k="4"><b>⑤ Acquire</b> the most-disagreeing transitions, get real labels, and retrain f (and h).</div>
+    </div>
+    <div class="btns"><button class="primary" id="stepBtn">Next step ▸</button><button id="resetBtn">Reset</button></div>
+    <p class="muted">In the released code (<code>al_utils.select_and_collect_consistency_data</code>), the disagreement is the world model's cross-entropy
+    against the generated next grid plus 10× the squared error on the carried item. WAV takes the top-scoring pool transitions each round.</p>
+  </div>
+  <div>
+    <h2 style="font-size:15px">Toy pool: four candidate transitions</h2>
+    <p class="muted">Toy illustration, not the trained models. Here the world model has not yet learned what picking up and depositing do.</p>
+    <table id="cand"><thead><tr><th>state</th><th>① g predicts</th><th>② h infers</th><th>③ f predicts</th><th class="num">④ mismatches (cells + carried)</th></tr></thead><tbody></tbody></table>
+    <p class="muted" id="candNote"></p>
+  </div>
+</section>
+
+<!-- PANEL 3 -->
+<section class="panel" id="p3" role="tabpanel">
+  <div>
+    <h2>Does it pick better data? Our re-run of Fig. 4 (middle)</h2>
+    <p>Each strategy picks 100 transitions per round from the same pool, under the same label budget. We then measure the world model's held-out loss
+    (lower is better; release metric: grid cross-entropy + 10 × carried-item error). 5 seeds, on Modal.</p>
+    <div class="seg" role="group" aria-label="Analysis">
+      <button aria-pressed="true" data-an="a">After round 2 (paper's emphasis)</button>
+      <button aria-pressed="false" data-an="b">Mean over rounds 1–5 (release default)</button>
+    </div>
+    <div class="note" id="anNote"></div>
+    <p class="muted">The Oracle and Progress use the pool's true labels to choose, so they are references rather than fair competitors.
+    In the release config, Oracle, Progress and Uncertainty fill 30% of their picks at random, while WAV does not.</p>
+  </div>
+  <div>
+    <svg id="bars" width="100%" viewBox="0 0 520 300" role="img" aria-label="Held-out loss per strategy, mean and standard deviation over 5 seeds"></svg>
+    <details><summary>Table view</summary><table id="tbl"></table></details>
+  </div>
+</section>
+
+<!-- PANEL 4 -->
+<section class="panel" id="p4" role="tabpanel">
+  <div>
+    <h2>When the asymmetry does not help</h2>
+    <p>The paper states its own limits (App. F.1.5):</p>
+    <ul>
+      <li><b>Action aliasing:</b> if different actions produce the same visible change, the inverse model cannot tell them apart. "In such cases, pseudo-labels drift and self-improvement degrades."</li>
+      <li><b>Back-action:</b> WAV "fails when OOS variables feed back into the verifier", that is, when the features the inverse model relies on themselves move out of the data it has seen.</li>
+      <li><b>Theory scope:</b> the formal comparison (Sec. 3) is for a linear-Gaussian model; the paper says it "does not claim that real robotic dynamics are linear or globally Gaussian".</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What our reproduction can and cannot say</h2>
+    <ul>
+      <li>With the authors' code and data, WAV has the <b>lowest mean loss of the non-oracle strategies</b> after round 2, which is the direction the paper reports.</li>
+      <li>At round 2 the lead over Uncertainty and Progress is <b>within seed noise</b>: 3 of 5 paired seeds, and the 95% CIs include 0. Our pre-registered verdict is <b>inconclusive</b>.</li>
+      <li>Averaged over all 5 rounds, WAV beats every baseline in <b>5 of 5 seeds</b>.</li>
+      <li>We used the released 434-transition test set; the paper used 10,368. Fewer test transitions mean noisier per-seed numbers.</li>
+    </ul>
+    <p class="muted">Full reproduction: code, logs, every run, and the pre-registered rule are in the reproduction Space (REPRO_LINK).</p>
+  </div>
+</section>
+
+<footer>Paper: Liu et al., <em>World Action Verifier: Self-Improving World Models via Forward-Inverse Asymmetry</em>, arXiv 2604.01985.
+Quotes are from the paper. Experiment numbers are from our runs of the authors' code at commit 3c8c16b. Toy panels are labelled as toy.</footer>
+</main>
+<div class="tip" id="tip"></div>
+</div>
+
+<script>
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p'+b.dataset.tab));
+});
+const h=location.hash.match(/tab(\d)/);if(h)document.querySelector(`.tabs button[data-tab="${h[1]}"]`).click();
+const css=n=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+
+/* ---------- panel 1: toy grid ---------- */
+const N=6, S=50;
+let W={ag:{r:2,c:2,d:0}, carry:null, objs:{'1,4':{t:'key',col:'red'},'4,1':{t:'ball',col:'blue'},'4,4':{t:'box',col:'blue',inside:null}}};
+const DIRS=[[0,1],[1,0],[0,-1],[-1,0]]; // right, down, left, up
+function snapshot(w){ // per-cell signature for change detection
+  const g={};for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const wall=r==0||c==0||r==N-1||c==N-1;let s=wall?'wall':'empty';
+    const o=w.objs[r+','+c];if(o)s=o.t+o.col+(o.inside?'+'+o.inside.t:'');
+    if(w.ag.r==r&&w.ag.c==c)s+='|agent'+w.ag.d;g[r+','+c]=s;}
+  g.carry=w.carry?w.carry.t:'none';return g;}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function front(w){const[d0,d1]=DIRS[w.ag.d];return[w.ag.r+d0,w.ag.c+d1]}
+const wallAt=(r,c)=>r==0||c==0||r==N-1||c==N-1;
+const ACTS={
+  'turn left':w=>{w.ag.d=(w.ag.d+3)%4},
+  'turn right':w=>{w.ag.d=(w.ag.d+1)%4},
+  'forward':w=>{const[r,c]=front(w);if(!wallAt(r,c)&&!w.objs[r+','+c]){w.ag.r=r;w.ag.c=c}},
+  'pick up':w=>{const[r,c]=front(w),k=r+','+c,o=w.objs[k];if(o&&o.t!='box'&&!w.carry){w.carry=o;delete w.objs[k]}},
+  'drop':w=>{const[r,c]=front(w),k=r+','+c;if(w.carry&&!wallAt(r,c)&&!w.objs[k]){w.objs[k]=w.carry;w.carry=null}},
+  'toggle (deposit into box)':w=>{const[r,c]=front(w),o=w.objs[r+','+c];if(o&&o.t=='box'&&w.carry&&!o.inside){o.inside=w.carry;w.carry=null}},
+};
+let changed=new Set();
+function drawGrid(){
+  const svg=document.getElementById('grid');svg.innerHTML='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const x=c*S,y=r*S,k=r+','+c,hit=changed.has(k);
+    svg.appendChild(el('rect',{x:x+1,y:y+1,width:S-2,height:S-2,rx:4,fill:wallAt(r,c)?css('--wall'):css('--floor'),stroke:hit?css('--hit'):css('--grid'),'stroke-width':hit?3:1}));
+    const o=W.objs[k];if(o){const col=o.col=='red'?css('--obj-red'):css('--obj-blue');
+      if(o.t=='key'){svg.appendChild(el('circle',{cx:x+18,cy:y+25,r:8,fill:'none',stroke:col,'stroke-width':4}));svg.appendChild(el('rect',{x:x+25,y:y+22,width:16,height:6,fill:col}))}
+      if(o.t=='ball')svg.appendChild(el('circle',{cx:x+25,cy:y+25,r:13,fill:col}));
+      if(o.t=='box'){svg.appendChild(el('rect',{x:x+10,y:y+10,width:30,height:30,rx:3,fill:'none',stroke:col,'stroke-width':4}));if(o.inside)svg.appendChild(el('circle',{cx:x+25,cy:y+25,r:5,fill:o.inside.col=='red'?css('--obj-red'):css('--obj-blue')}))}}
+    if(W.ag.r==r&&W.ag.c==c){const cx=x+25,cy=y+25,a=W.ag.d*Math.PI/2,p=(t,l)=>[cx+l*Math.cos(a+t),cy+l*Math.sin(a+t)];
+      const pts=[p(0,16),p(2.4,14),p(-2.4,14)].map(q=>q.join(',')).join(' ');
+      svg.appendChild(el('polygon',{points:pts,fill:css('--text-primary')}));}
+  }
+  document.getElementById('stChanged').textContent=[...changed].filter(k=>k!='carry').length;
+}
+const ab=document.getElementById('actBtns');
+Object.keys(ACTS).forEach(name=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{
+  const before=snapshot(W);ACTS[name](W);const after=snapshot(W);changed=new Set(Object.keys(after).filter(k=>after[k]!==before[k]));drawGrid();};ab.appendChild(b)});
+drawGrid();
+
+/* ---------- panel 2: cycle on toy pool ---------- */
+const CANDS=[
+  {s:'agent faces empty floor',g:'agent one step ahead',h:'forward',f:'agent one step ahead',dis:0},
+  {s:'agent faces a wall',g:'agent now faces left',h:'turn left',f:'agent now faces left',dis:0},
+  {s:'agent faces the red key',g:'key gone from floor, agent carries key',h:'pick up',f:'key still on floor, agent carries key',dis:1},
+  {s:'agent carries key, faces empty box',g:'key inside box, hands empty',h:'toggle',f:'box unchanged, still carries key',dis:2},
+];
+let step=-1;
+function drawCycle(){
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',+n.dataset.k<=step));
+  const tb=document.querySelector('#cand tbody');tb.innerHTML='';
+  const max=Math.max(...CANDS.map(c=>c.dis));
+  CANDS.forEach(c=>{const tr=document.createElement('tr');if(step>=4&&c.dis==max)tr.className='pick';
+    tr.innerHTML=`<td>${c.s}</td><td>${step>=0?c.g:'·'}</td><td>${step>=1?c.h:'·'}</td><td>${step>=2?c.f:'·'}</td><td class="num">${step>=3?c.dis:'·'}</td>`;tb.appendChild(tr)});
+  document.getElementById('candNote').textContent=step>=4?'WAV acquires the box-deposit transition: the place where the world model is most wrong. Transitions it already predicts correctly cost labels but teach it little.':'';
+}
+document.getElementById('stepBtn').onclick=()=>{step=Math.min(4,step+1);drawCycle()};
+document.getElementById('resetBtn').onclick=()=>{step=-1;drawCycle()};
+drawCycle();
+
+/* ---------- panel 3: results chart (numbers from results/summary.json) ---------- */
+const R={
+ a:{Random:[1.356,0.335,[1.885,1.117,1.101,1.186,1.49]],Uncertainty:[1.129,0.082,[1.072,1.108,1.037,1.228,1.2]],Progress:[1.182,0.157,[0.993,1.217,1.283,1.366,1.048]],"Oracle (uses labels)":[0.999,0.072,[0.892,1.026,0.96,1.069,1.047]],"RLIR (release extra)":[1.279,0.159,[1.371,1.282,1.388,1.35,1.004]],WAV:[1.098,0.096,[1.07,0.976,1.069,1.236,1.137]]},
+ b:{Random:[1.218,0.178,[1.441,1.116,1.02,1.145,1.368]],Uncertainty:[1.024,0.046,[1.014,0.965,1.005,1.045,1.089]],Progress:[0.989,0.07,[0.905,0.983,1.002,1.096,0.959]],"Oracle (uses labels)":[0.874,0.046,[0.802,0.862,0.892,0.922,0.893]],"RLIR (release extra)":[1.077,0.079,[1.159,1.059,1.129,1.084,0.953]],WAV:[0.917,0.027,[0.891,0.899,0.903,0.946,0.945]]}};
+const WINS={a:{Random:'4/5',Uncertainty:'3/5',Progress:'3/5',"Oracle (uses labels)":'1/5',"RLIR (release extra)":'4/5'},b:{Random:'5/5',Uncertainty:'5/5',Progress:'5/5',"Oracle (uses labels)":'0/5',"RLIR (release extra)":'5/5'}};
+const NOTES={a:'After round 2, WAV has the lowest mean loss of the non-oracle strategies, but it beats Uncertainty and Progress in only 3 of 5 seeds. Not a seed-robust win: our pre-registered verdict is inconclusive.',
+ b:'Averaged over rounds 1–5, WAV beats Random, Uncertainty and Progress in every one of the 5 seeds. Only the label-peeking Oracle is lower.'};
+let AN='a';const tip=document.getElementById('tip');
+function drawBars(){
+  const svg=document.getElementById('bars');svg.innerHTML='';const d=R[AN];const names=Object.keys(d).sort((x,y)=>d[x][0]-d[y][0]);
+  const L=150,Rr=500,top=14,rowH=42,xmax=2.2,x=v=>L+(Rr-L)*v/xmax;
+  [0,0.5,1,1.5,2].forEach(t=>{svg.appendChild(el('line',{x1:x(t),x2:x(t),y1:top-4,y2:top+rowH*names.length,stroke:css('--grid')}));const tx=el('text',{x:x(t),y:top+rowH*names.length+14,'font-size':11,'text-anchor':'middle'});tx.style.fill=css('--text-secondary');tx.textContent=t;svg.appendChild(tx)});
+  const xl=el('text',{x:(L+Rr)/2,y:top+rowH*names.length+30,'font-size':11,'text-anchor':'middle'});xl.style.fill=css('--text-secondary');xl.textContent='held-out loss (lower is better), mean ± SD over 5 seeds';svg.appendChild(xl);
+  names.forEach((n,i)=>{const[m,sd,ps]=d[n],y=top+i*rowH,isW=n=='WAV',col=isW?css('--accent'):css('--neutral');
+    const lab=el('text',{x:L-8,y:y+21,'font-size':12,'text-anchor':'end','font-weight':isW?700:400});lab.textContent=n;svg.appendChild(lab);
+    svg.appendChild(el('rect',{x:L,y:y+8,width:x(m)-L,height:20,rx:4,fill:col}));
+    svg.appendChild(el('line',{x1:x(m-sd),x2:x(m+sd),y1:y+18,y2:y+18,stroke:css('--text-primary'),'stroke-width':1.5}));
+    ps.forEach((p,j)=>svg.appendChild(el('circle',{cx:x(p),cy:y+12+j*2,r:2.2,fill:css('--text-primary'),opacity:.55})));
+    const v=el('text',{x:x(Math.max(m+sd,...ps))+7,y:y+22,'font-size':11});v.style.fill=css('--text-secondary');v.textContent=m.toFixed(3);svg.appendChild(v);
+    const hitbox=el('rect',{x:0,y:y+2,width:520,height:rowH-4,fill:'transparent'});
+    hitbox.onmousemove=e=>{tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';
+      tip.innerHTML=`<b>${n}</b><br>mean ${m.toFixed(3)} ± ${sd.toFixed(3)}<br>per seed (52–56): ${ps.map(p=>p.toFixed(3)).join(', ')}`+(isW?'':`<br>WAV lower in ${WINS[AN][n]} seeds`)};
+    hitbox.onmouseleave=()=>tip.style.display='none';svg.appendChild(hitbox);});
+  document.getElementById('anNote').textContent=NOTES[AN];
+  document.getElementById('tbl').innerHTML='<tr><th>strategy</th><th class="num">mean</th><th class="num">SD</th><th class="num">WAV lower in</th></tr>'+
+    names.map(n=>`<tr><td>${n}</td><td class="num">${d[n][0].toFixed(3)}</td><td class="num">${d[n][1].toFixed(3)}</td><td class="num">${n=='WAV'?'—':WINS[AN][n]}</td></tr>`).join('');
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{AN=b.dataset.an;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBars()});
+drawBars();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawGrid();drawBars()});
+</script>
+</body>
+</html>
