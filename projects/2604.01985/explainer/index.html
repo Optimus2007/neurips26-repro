@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why checking an action is easier than predicting the world: WAV's forward–inverse asymmetry</title>
+<title>Why checking an action is easier than predicting the world: WAV's forward vs. inverse asymmetry</title>
 <style>
 .viz-root{
   color-scheme:light;
@@ -69,7 +69,7 @@ a{color:var(--accent)}
 <div class="viz-root">
 <main>
 <h1>Checking an action is easier than predicting the world</h1>
-<p class="sub">An interactive explainer of the <em>forward–inverse asymmetry</em> behind World Action Verifier
+<p class="sub">An interactive explainer of the <em>forward vs. inverse asymmetry</em> behind World Action Verifier
 (<a href="https://arxiv.org/abs/2604.01985">arXiv 2604.01985</a>), with numbers from our reproduction of its MiniGrid experiment.</p>
 
 <div class="tabs" role="tablist">
@@ -108,18 +108,18 @@ a{color:var(--accent)}
 <!-- PANEL 2 -->
 <section class="panel" id="p2" role="tabpanel">
   <div>
-    <h2>Turning the asymmetry into a data-selection rule</h2>
+    <h2>Turning the asymmetry into a data selection rule</h2>
     <p>WAV uses three models. Only the forward world model is the one we want to improve.</p>
     <div class="cycle" id="cycle">
       <div class="node" data-k="0"><b>① Action-free generator g</b>: "what plausibly happens next from this state?" It is trained <em>without action labels</em>, which are scarce. Data without actions is the plentiful kind (the paper's first asymmetry).</div>
       <div class="node" data-k="1"><b>② Sparse inverse model h</b>: "which action would produce that next state?" This is the easy, low-dimensional job (the second asymmetry).</div>
       <div class="node" data-k="2"><b>③ Forward world model f</b>: "if I take that action, what do <em>I</em> predict?"</div>
       <div class="node" data-k="3"><b>④ Disagreement</b> between ③'s prediction and ①'s next state. Large disagreement means the world model is probably wrong here.</div>
-      <div class="node" data-k="4"><b>⑤ Acquire</b> the most-disagreeing transitions, get real labels, and retrain f (and h).</div>
+      <div class="node" data-k="4"><b>⑤ Acquire</b> the most disagreeing transitions, get real labels, and retrain f (and h).</div>
     </div>
     <div class="btns"><button class="primary" id="stepBtn">Next step ▸</button><button id="resetBtn">Reset</button></div>
-    <p class="muted">In the released code (<code>al_utils.select_and_collect_consistency_data</code>), the disagreement is the world model's cross-entropy
-    against the generated next grid plus 10× the squared error on the carried item. WAV takes the top-scoring pool transitions each round.</p>
+    <p class="muted">In the released code (<code>al_utils.select_and_collect_consistency_data</code>), the disagreement is the world model's cross entropy
+    against the generated next grid plus 10× the squared error on the carried item. WAV takes the top scoring pool transitions each round.</p>
   </div>
   <div>
     <h2 style="font-size:15px">Toy pool: four candidate transitions</h2>
@@ -132,12 +132,12 @@ a{color:var(--accent)}
 <!-- PANEL 3 -->
 <section class="panel" id="p3" role="tabpanel">
   <div>
-    <h2>Does it pick better data? Our re-run of Fig. 4 (middle)</h2>
-    <p>Each strategy picks 100 transitions per round from the same pool, under the same label budget. We then measure the world model's held-out loss
-    (lower is better; release metric: grid cross-entropy + 10 × carried-item error). 5 seeds, on Modal.</p>
+    <h2>Does it pick better data? Our rerun of Fig. 4 (middle)</h2>
+    <p>Each strategy picks 100 transitions per round from the same pool, under the same label budget. We then measure the world model's held out loss
+    (lower is better; release metric: grid cross entropy + 10 × carried item error). 5 seeds, on Modal.</p>
     <div class="seg" role="group" aria-label="Analysis">
       <button aria-pressed="true" data-an="a">After round 2 (paper's emphasis)</button>
-      <button aria-pressed="false" data-an="b">Mean over rounds 1–5 (release default)</button>
+      <button aria-pressed="false" data-an="b">Mean over rounds 1 to 5 (release default)</button>
     </div>
     <div class="note" id="anNote"></div>
     <p class="muted">The Oracle and Progress use the pool's true labels to choose, so they are references rather than fair competitors.
@@ -163,12 +163,12 @@ a{color:var(--accent)}
   <div>
     <h2>What our reproduction can and cannot say</h2>
     <ul>
-      <li>With the authors' code and data, WAV has the <b>lowest mean loss of the non-oracle strategies</b> after round 2, which is the direction the paper reports.</li>
-      <li>At round 2 the lead over Uncertainty and Progress is <b>within seed noise</b>: 3 of 5 paired seeds, and the 95% CIs include 0. Our pre-registered verdict is <b>inconclusive</b>.</li>
+      <li>With the authors' code and data, WAV has the <b>lowest mean loss of the strategies other than Oracle</b> after round 2, which is the direction the paper reports.</li>
+      <li>At round 2 the lead over Uncertainty and Progress is <b>within seed noise</b>: 3 of 5 paired seeds, and the 95% CIs include 0. Our preregistered verdict is <b>inconclusive</b>.</li>
       <li>Averaged over all 5 rounds, WAV beats every baseline in <b>5 of 5 seeds</b>.</li>
-      <li>We used the released 434-transition test set; the paper used 10,368. Fewer test transitions mean noisier per-seed numbers.</li>
+      <li>We used the released test set of 434 transitions; the paper used 10,368. Fewer test transitions mean noisier per seed numbers.</li>
     </ul>
-    <p class="muted">Full reproduction: code, logs, every run, and the pre-registered rule are in the reproduction Space (REPRO_LINK).</p>
+    <p class="muted">Full reproduction: code, logs, every run, and the preregistered rule are in the reproduction Space (REPRO_LINK).</p>
   </div>
 </section>
 
@@ -256,14 +256,14 @@ const R={
  a:{Random:[1.356,0.335,[1.885,1.117,1.101,1.186,1.49]],Uncertainty:[1.129,0.082,[1.072,1.108,1.037,1.228,1.2]],Progress:[1.182,0.157,[0.993,1.217,1.283,1.366,1.048]],"Oracle (uses labels)":[0.999,0.072,[0.892,1.026,0.96,1.069,1.047]],"RLIR (release extra)":[1.279,0.159,[1.371,1.282,1.388,1.35,1.004]],WAV:[1.098,0.096,[1.07,0.976,1.069,1.236,1.137]]},
  b:{Random:[1.218,0.178,[1.441,1.116,1.02,1.145,1.368]],Uncertainty:[1.024,0.046,[1.014,0.965,1.005,1.045,1.089]],Progress:[0.989,0.07,[0.905,0.983,1.002,1.096,0.959]],"Oracle (uses labels)":[0.874,0.046,[0.802,0.862,0.892,0.922,0.893]],"RLIR (release extra)":[1.077,0.079,[1.159,1.059,1.129,1.084,0.953]],WAV:[0.917,0.027,[0.891,0.899,0.903,0.946,0.945]]}};
 const WINS={a:{Random:'4/5',Uncertainty:'3/5',Progress:'3/5',"Oracle (uses labels)":'1/5',"RLIR (release extra)":'4/5'},b:{Random:'5/5',Uncertainty:'5/5',Progress:'5/5',"Oracle (uses labels)":'0/5',"RLIR (release extra)":'5/5'}};
-const NOTES={a:'After round 2, WAV has the lowest mean loss of the non-oracle strategies, but it beats Uncertainty and Progress in only 3 of 5 seeds. Not a seed-robust win: our pre-registered verdict is inconclusive.',
- b:'Averaged over rounds 1–5, WAV beats Random, Uncertainty and Progress in every one of the 5 seeds. Only the label-peeking Oracle is lower.'};
+const NOTES={a:'After round 2, WAV has the lowest mean loss of the strategies other than Oracle, but it beats Uncertainty and Progress in only 3 of 5 seeds. It does not win robustly across seeds, so our preregistered verdict is inconclusive.',
+ b:'Averaged over rounds 1 to 5, WAV beats Random, Uncertainty and Progress in every one of the 5 seeds. Only Oracle, which peeks at the labels, is lower.'};
 let AN='a';const tip=document.getElementById('tip');
 function drawBars(){
   const svg=document.getElementById('bars');svg.innerHTML='';const d=R[AN];const names=Object.keys(d).sort((x,y)=>d[x][0]-d[y][0]);
   const L=150,Rr=500,top=14,rowH=42,xmax=2.2,x=v=>L+(Rr-L)*v/xmax;
   [0,0.5,1,1.5,2].forEach(t=>{svg.appendChild(el('line',{x1:x(t),x2:x(t),y1:top-4,y2:top+rowH*names.length,stroke:css('--grid')}));const tx=el('text',{x:x(t),y:top+rowH*names.length+14,'font-size':11,'text-anchor':'middle'});tx.style.fill=css('--text-secondary');tx.textContent=t;svg.appendChild(tx)});
-  const xl=el('text',{x:(L+Rr)/2,y:top+rowH*names.length+30,'font-size':11,'text-anchor':'middle'});xl.style.fill=css('--text-secondary');xl.textContent='held-out loss (lower is better), mean ± SD over 5 seeds';svg.appendChild(xl);
+  const xl=el('text',{x:(L+Rr)/2,y:top+rowH*names.length+30,'font-size':11,'text-anchor':'middle'});xl.style.fill=css('--text-secondary');xl.textContent='held out loss (lower is better), mean ± SD over 5 seeds';svg.appendChild(xl);
   names.forEach((n,i)=>{const[m,sd,ps]=d[n],y=top+i*rowH,isW=n=='WAV',col=isW?css('--accent'):css('--neutral');
     const lab=el('text',{x:L-8,y:y+21,'font-size':12,'text-anchor':'end','font-weight':isW?700:400});lab.textContent=n;svg.appendChild(lab);
     svg.appendChild(el('rect',{x:L,y:y+8,width:x(m)-L,height:20,rx:4,fill:col}));
@@ -272,11 +272,11 @@ function drawBars(){
     const v=el('text',{x:x(Math.max(m+sd,...ps))+7,y:y+22,'font-size':11});v.style.fill=css('--text-secondary');v.textContent=m.toFixed(3);svg.appendChild(v);
     const hitbox=el('rect',{x:0,y:y+2,width:520,height:rowH-4,fill:'transparent'});
     hitbox.onmousemove=e=>{tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';
-      tip.innerHTML=`<b>${n}</b><br>mean ${m.toFixed(3)} ± ${sd.toFixed(3)}<br>per seed (52–56): ${ps.map(p=>p.toFixed(3)).join(', ')}`+(isW?'':`<br>WAV lower in ${WINS[AN][n]} seeds`)};
+      tip.innerHTML=`<b>${n}</b><br>mean ${m.toFixed(3)} ± ${sd.toFixed(3)}<br>per seed (52 to 56): ${ps.map(p=>p.toFixed(3)).join(', ')}`+(isW?'':`<br>WAV lower in ${WINS[AN][n]} seeds`)};
     hitbox.onmouseleave=()=>tip.style.display='none';svg.appendChild(hitbox);});
   document.getElementById('anNote').textContent=NOTES[AN];
   document.getElementById('tbl').innerHTML='<tr><th>strategy</th><th class="num">mean</th><th class="num">SD</th><th class="num">WAV lower in</th></tr>'+
-    names.map(n=>`<tr><td>${n}</td><td class="num">${d[n][0].toFixed(3)}</td><td class="num">${d[n][1].toFixed(3)}</td><td class="num">${n=='WAV'?'—':WINS[AN][n]}</td></tr>`).join('');
+    names.map(n=>`<tr><td>${n}</td><td class="num">${d[n][0].toFixed(3)}</td><td class="num">${d[n][1].toFixed(3)}</td><td class="num">${n=='WAV'?'n/a':WINS[AN][n]}</td></tr>`).join('');
 }
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{AN=b.dataset.an;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBars()});
 drawBars();

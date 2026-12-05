@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>World Action Verifier (arXiv 2604.01985): Figure 4 (middle), MiniGrid acquisition strategies, re-run on Modal</title><style>
+<title>World Action Verifier (arXiv 2604.01985): Figure 4 (middle), MiniGrid acquisition strategies, rerun on Modal</title><style>
 :root{color-scheme:light;--bg:#fff;--fg:#191919;--muted:#666;--line:#e3e3e3;--code:#f4f4f2;--accent:#257de0}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--fg:#efefef;--muted:#9c9c9c;--line:#333;--code:#232323;--accent:#338ced}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -11,19 +11,19 @@ code{background:var(--code);padding:1px 4px;border-radius:4px;font-size:13px}pre
 img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}a{color:var(--accent)}
 </style></head>
 <body><main>
-<h1>World Action Verifier (arXiv 2604.01985): Figure 4 (middle), MiniGrid acquisition strategies, re-run on Modal</h1>
+<h1>World Action Verifier (arXiv 2604.01985): Figure 4 (middle), MiniGrid acquisition strategies, rerun on Modal</h1>
 <p><strong>Paper:</strong> <em>World Action Verifier: Self-Improving World Models via Forward-Inverse Asymmetry</em> · <a href="https://arxiv.org/abs/2604.01985">arXiv 2604.01985</a> ·
 code <a href="https://github.com/world-action-verifier/wav_minigrid/tree/3c8c16ba14a4afbbdfb44fb8f9908b12973e9fa3">world-action-verifier/wav_minigrid @ 3c8c16b</a></p>
 <p><strong>Claim (claim card):</strong> WAV-guided acquisition improves MiniGrid world-model prediction error relative to unguided and competing acquisition
 strategies at the same labeled interaction budget (Fig. 4 middle, 5 seeds, second round emphasised).</p>
-<p><strong>Verdict: inconclusive</strong> under the pre-registered rule (<code>PLAN.md</code>). After round 2 (the paper's emphasis), WAV has the lowest mean loss of
-the non-oracle strategies, as the paper reports. But it beats Uncertainty and Progress in only 3 of 5 paired seeds, and every paired 95% CI
+<p><strong>Verdict: inconclusive</strong> under the preregistered rule (<code>PLAN.md</code>). After round 2 (the paper's emphasis), WAV has the lowest mean loss of
+the strategies other than Oracle, as the paper reports. But it beats Uncertainty and Progress in only 3 of 5 paired seeds, and every paired 95% CI
 includes 0. The rule required ≥ 4/5 against each baseline. Averaged over the release's full 5 rounds (a secondary analysis declared in advance), WAV beats every
 baseline in 5/5 seeds.</p>
 <h2>Paper vs this reproduction</h2>
 <p>The paper gives Fig. 4 (middle) as a plot. We found no numeric values for it in the text, which says WAV and the Oracle are best on prediction error. Loss = the release's
-<code>Test_MSE</code> field, which is grid cross-entropy plus 10 × carried-state MSE, <strong>not</strong> a pixel MSE. Lower is better. 5 seeds (52–56).</p>
-<p><strong>(a) Paper-faithful, primary: loss after round 2 (200 acquired transitions)</strong></p>
+<code>Test_MSE</code> field, which is grid cross entropy plus 10 × carried state MSE, <strong>not</strong> a pixel MSE. Lower is better. 5 seeds (52 to 56).</p>
+<p><strong>(a) Faithful to the paper, primary: loss after round 2 (200 acquired transitions)</strong></p>
 <table>
 <thead>
 <tr>
@@ -55,8 +55,8 @@ baseline in 5/5 seeds.</p>
 <tr>
 <td><strong>WAV</strong></td>
 <td><strong>1.098 ± 0.096</strong></td>
-<td>—</td>
-<td>—</td>
+<td>n/a</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>Oracle (release name <code>Hard-Oracle</code>; reference)</td>
@@ -65,14 +65,14 @@ baseline in 5/5 seeds.</p>
 <td>[−0.212, +0.015]</td>
 </tr>
 <tr>
-<td>RLIR (release-only, extra)</td>
+<td>RLIR (release only, extra)</td>
 <td>1.279 ± 0.159</td>
 <td>4/5</td>
 <td>[−0.061, +0.424]</td>
 </tr>
 </tbody>
 </table>
-<p><strong>(b) Release default, secondary: mean loss over rounds 1–5</strong></p>
+<p><strong>(b) Release default, secondary: mean loss over rounds 1 to 5</strong></p>
 <table>
 <thead>
 <tr>
@@ -104,8 +104,8 @@ baseline in 5/5 seeds.</p>
 <tr>
 <td><strong>WAV</strong></td>
 <td><strong>0.917 ± 0.027</strong></td>
-<td>—</td>
-<td>—</td>
+<td>n/a</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>Oracle (<code>Hard-Oracle</code>)</td>
@@ -121,18 +121,18 @@ baseline in 5/5 seeds.</p>
 </tr>
 </tbody>
 </table>
-<p><img alt="Fig. 4 middle re-plot" src="results/fig4_mid.png" /></p>
+<p><img alt="Fig. 4 middle replot" src="results/fig4_mid.png" /></p>
 <h2>What the strategies do (from the released code)</h2>
 <ul>
 <li><strong>WAV</strong> (<code>al_utils.select_and_collect_consistency_data</code>): for each pool state, an action-free model predicts the next state. A sparse inverse
   model infers the action that would produce it. The current world model predicts the outcome of that action. WAV acquires the transitions where
-  the world model's prediction disagrees most with the action-free prediction. Its inverse model is also fine-tuned on the acquired data each round.</li>
-<li><strong>Oracle (<code>Hard-Oracle</code>)</strong>: acquires the pool transitions with the highest <em>true</em> world-model loss, so it uses the labels. It is an upper reference, not a usable method.</li>
+  the world model's prediction disagrees most with the action-free prediction. Its inverse model is also fine tuned on the acquired data each round.</li>
+<li><strong>Oracle (<code>Hard-Oracle</code>)</strong>: acquires the pool transitions with the highest <em>true</em> world model loss, so it uses the labels. It is an upper reference, not a usable method.</li>
 <li><strong>Uncertainty</strong>: MC-dropout disagreement of the world model.</li>
 <li><strong>Progress</strong>: γ-progress. It scores a transition by the drop in its <em>true</em> loss between an EMA copy of the world model and the current one (so it uses the pool labels).
   In round 1 it falls back to the true loss, like the Oracle.</li>
 <li><strong>Random</strong>: uniform. <strong>RLIR</strong>: in the release but not in the paper's figure.</li>
-<li>In the release config, Oracle, Progress and Uncertainty each fill 30% of their picks at random (<code>*_RANDOM_MIX_RATIO = 0.3</code>). WAV takes its top-scoring transitions only.
+<li>In the release config, Oracle, Progress and Uncertainty each fill 30% of their picks at random (<code>*_RANDOM_MIX_RATIO = 0.3</code>). WAV takes its top scoring transitions only.
   We kept these release settings unchanged.</li>
 </ul>
 <h2>Run it</h2>
@@ -145,18 +145,18 @@ python analyze.py                                    # tables, figure and verdic
 <h2>What ran, where, and what it cost</h2>
 <ul>
 <li>The authors' worker, unchanged, called through <code>wav_worker.py</code>. The wrapper only records every acquired pool index in <code>selection_trace.jsonl</code>.</li>
-<li>Hardware: Modal 1-core CPU containers (x86, Python 3.11, torch 2.14.1 CPU). Seed 52 round 1 on Modal vs on a local Apple M2: 2.4433 vs 2.4453 (0.08%).</li>
-<li>Modal apps: dry run ap-6Uxena33Dw0yWTjmDegjg6, seeds 52–53 ap-BvxToU4DTzofq9yBcXg7yh, seeds 54–56 ap-YGPzPiZhqUR6ImzoT2b4mG.
-  30 runs, none failed. Total Modal cost <strong>$0.24</strong>. The authors report 2–3 GPU-hours per run on an RTX 4090; on CPU each run took about 3–8 minutes.</li>
+<li>Hardware: Modal single core CPU containers (x86, Python 3.11, torch 2.14.1 CPU). Seed 52 round 1 on Modal vs on a local Apple M2: 2.4433 vs 2.4453 (0.08%).</li>
+<li>Modal apps: dry run ap-6Uxena33Dw0yWTjmDegjg6, seeds 52 and 53 ap-BvxToU4DTzofq9yBcXg7yh, seeds 54 to 56 ap-YGPzPiZhqUR6ImzoT2b4mG.
+  30 runs, none failed. Total Modal cost <strong>$0.24</strong>. The authors report 2 to 3 GPU hours per run on an RTX 4090; on CPU each run took about 3 to 8 minutes.</li>
 </ul>
 <h2>Deviations (full list: <code>DEVIATIONS.md</code>)</h2>
 <ul>
-<li><strong>Test set:</strong> the released 434-transition test set. The paper uses 10,368 transitions, so per-seed numbers are noisier.</li>
-<li><strong>Rounds:</strong> the release defaults to 5 rounds averaged over rounds 1–5. The paper emphasises round 2 of 3. Both analyses are reported, with (a) as primary.</li>
-<li><strong>Labels:</strong> the paper's Algorithm 1 executes the inverse-model-inferred action in the environment. The release instead labels acquired pool transitions
+<li><strong>Test set:</strong> the released test set of 434 transitions. The paper uses 10,368 transitions, so per seed numbers are noisier.</li>
+<li><strong>Rounds:</strong> the release defaults to 5 rounds averaged over rounds 1 to 5. The paper emphasises round 2 of 3. Both analyses are reported, with (a) as primary.</li>
+<li><strong>Labels:</strong> the paper's Algorithm 1 executes the inverse model inferred action in the environment. The release instead labels acquired pool transitions
   with a physics oracle applied to the <strong>recorded</strong> action. We checked that the oracle reproduces the recorded next state on 100% of the pool,
   so every strategy gets identical labels for the same transition.</li>
-<li><strong>RLIR</strong> is release-only and reported as extra. It is not part of the verdict.</li>
+<li><strong>RLIR</strong> is release only and reported as extra. It is not part of the verdict.</li>
 </ul>
 <h2>Files</h2>
 <table>
@@ -169,7 +169,7 @@ python analyze.py                                    # tables, figure and verdic
 <tbody>
 <tr>
 <td><code>run_all.py</code></td>
-<td>one end-to-end script (Modal or local)</td>
+<td>one end to end script (Modal or local)</td>
 </tr>
 <tr>
 <td><code>wav_worker.py</code></td>
@@ -181,15 +181,15 @@ python analyze.py                                    # tables, figure and verdic
 </tr>
 <tr>
 <td><code>analyze.py</code></td>
-<td>both analyses, figure, pre-registered verdict rule</td>
+<td>both analyses, figure, preregistered verdict rule</td>
 </tr>
 <tr>
 <td><code>NOTES.md</code>, <code>PLAN.md</code>, <code>DEVIATIONS.md</code>, <code>RESULTS.md</code></td>
-<td>settings, pre-registered rule, deviations, write-up</td>
+<td>settings, preregistered rule, deviations, writeup</td>
 </tr>
 <tr>
 <td><code>logs/</code></td>
-<td>every run: results CSV, config, selection trace, worker log; Modal launcher logs including the dry run; the 2-seed checkpoint report</td>
+<td>every run: results CSV, config, selection trace, worker log; Modal launcher logs including the dry run; the checkpoint report after two seeds</td>
 </tr>
 <tr>
 <td><code>logs/trackio/</code>, <code>log_trackio.py</code></td>
