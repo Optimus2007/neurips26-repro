@@ -123,6 +123,9 @@ def main():
     ap.add_argument("--eps-eval", type=float, default=0.001)
     ap.add_argument("--eval-max-steps", type=int, default=10_000)
     ap.add_argument("--threads", type=int, default=1)
+    # cross-check options (defaults = the main runs: squared loss, no clipping)
+    ap.add_argument("--loss", choices=["mse", "huber"], default="mse")
+    ap.add_argument("--max-grad-norm", type=float, default=0.0, help="0 = no clipping")
     args = ap.parse_args()
 
     torch.set_num_threads(args.threads)
@@ -147,6 +150,7 @@ def main():
     rb = Replay(args.buffer, obs_shape)
 
     sample_k = args.m if args.arm == "dqn" else 2 * args.m
+    lossf = F.mse_loss if args.loss == "mse" else F.smooth_l1_loss
     eval_every = args.steps // args.n_evals
     eps_steps = int(args.eps_fraction * args.steps)
 
@@ -200,14 +204,16 @@ def main():
                         keep = torch.topk(align, args.m).indices
                     else:  # randsub: random m of the 2m, drawn from the run's own numpy RNG
                         keep = torch.from_numpy(rng.choice(2 * args.m, size=args.m, replace=False))
-                loss = F.mse_loss(q_sa[keep], target_off[keep])
+                loss = lossf(q_sa[keep], target_off[keep])
                 upd_acc.append((loss.item(), align.mean().item(), align[keep].mean().item(),
                                 (align == 1).float().mean().item()))
             else:
-                loss = F.mse_loss(q_sa, target_off)
+                loss = lossf(q_sa, target_off)
                 upd_acc.append((loss.item(), float("nan"), float("nan"), float("nan")))
             opt.zero_grad()
             loss.backward()
+            if args.max_grad_norm > 0:
+                torch.nn.utils.clip_grad_norm_(q.parameters(), args.max_grad_norm)
             opt.step()
 
         if step % args.target_update == 0:

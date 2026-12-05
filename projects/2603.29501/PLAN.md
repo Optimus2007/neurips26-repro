@@ -46,3 +46,20 @@ Labeled extra experiment. It is not in the paper, and it does not change the pre
   - TA-DQN beats randsub in ≥ 4/5 seeds → the ranking helps relative to random discarding; the deficit vs DQN comes from training on
     fewer, differently-sampled transitions rather than from the ranking.
   - otherwise → no detectable effect of the ranking vs random discarding at 5 seeds.
+
+## Addendum 2 (2026-12-05, BEFORE running): loop cross-check `xchk_sb3loop`
+Why: another participant's independent TA-DQN reproduction (Space `Neurips-2026-MLIntern-Repro/ta-dqn-minatar-repro`, JAX) reports that,
+with the same centered RMSprop constants used here (decay 0.95, eps 0.01), TA-DQN beats DQN (2m) in 4/4 games, with a large lead
+on Asterix. That is the opposite of our main result. Their loop follows Stable-Baselines3 conventions (an update every 4 steps, Huber loss,
+gradient-norm clipping at 10). Ours updates every step with squared loss and no clipping (a literal reading of Algorithm 1). If our code is correct,
+running it with their loop conventions should reproduce their Asterix direction.
+- Arms dqn, dqn2m, tadqn on Asterix, seeds 0–4, 2M steps, `--train-freq 4 --loss huber --max-grad-norm 10`, everything else unchanged. Local CPU.
+- Metric: raw AUC (mean evaluation return over the 100 evaluations), paired by seed.
+- Reading, fixed in advance:
+  - TA-DQN > DQN (2m) in ≥ 4/5 seeds → our implementation reproduces the other team's direction. Our main "falsified" result then
+    depends on the loop conventions, which the paper does not fully state, and the problem type becomes "under-specified training details",
+    not "the method does not work".
+  - TA-DQN ≤ DQN (2m) in ≥ 4/5 seeds → we cannot reproduce their direction with our code. A bug in our implementation becomes a live
+    hypothesis, and we must say so and investigate before publishing any verdict.
+  - otherwise → mixed; report as such.
+The pre-declared verdict for the main experiment stays as computed. The README will report it together with this cross-check.
