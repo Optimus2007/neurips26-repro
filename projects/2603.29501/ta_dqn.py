@@ -4,6 +4,8 @@ The three arms share every line of code except the minibatch rule:
   dqn    : sample m = 32 transitions, update on all 32
   dqn2m  : sample 2m = 64 transitions, update on all 64            (matched forward passes)
   tadqn  : sample m + b = 64 transitions, keep the m = 32 with the highest target alignment A_t, update on those
+  randsub: DIAGNOSTIC CONTROL (not in the paper): sample 64, keep a uniformly random 32, update on those.
+           Same sampling and forward passes as tadqn; isolates "alignment ranking" from "discard half of a 64-batch".
 
 Target alignment (paper Sec. 3.3, Eqs. 6-7, Algorithm 1):
   delta_bar = r + gamma (1-d) max_a Q(s', a; theta_bar) - Q(s, a; theta)   (offline / target-network error)
@@ -99,7 +101,7 @@ def evaluate(q, game, n_episodes, eps_eval, seed, sticky, max_steps):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", required=True, choices=["asterix", "breakout", "freeway", "space_invaders"])
-    ap.add_argument("--arm", required=True, choices=["dqn", "dqn2m", "tadqn"])
+    ap.add_argument("--arm", required=True, choices=["dqn", "dqn2m", "tadqn", "randsub"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=2_000_000)
     ap.add_argument("--out", required=True)
@@ -187,14 +189,17 @@ def main():
                 q_off_next = q_tgt(bs2).max(1).values
                 target_off = br + args.gamma * (1.0 - bd) * q_off_next
             q_sa = q(bs).gather(1, ba.unsqueeze(1)).squeeze(1)
-            if args.arm == "tadqn":
+            if args.arm in ("tadqn", "randsub"):
                 with torch.no_grad():
                     q_on_next = q(bs2).max(1).values
                     target_on = br + args.gamma * (1.0 - bd) * q_on_next
                     delta = target_on - q_sa.detach()
                     delta_bar = target_off - q_sa.detach()
                     align = alignment(delta, delta_bar)
-                    keep = torch.topk(align, args.m).indices
+                    if args.arm == "tadqn":
+                        keep = torch.topk(align, args.m).indices
+                    else:  # randsub: random m of the 2m, drawn from the run's own numpy RNG
+                        keep = torch.from_numpy(rng.choice(2 * args.m, size=args.m, replace=False))
                 loss = F.mse_loss(q_sa[keep], target_off[keep])
                 upd_acc.append((loss.item(), align.mean().item(), align[keep].mean().item(),
                                 (align == 1).float().mean().item()))

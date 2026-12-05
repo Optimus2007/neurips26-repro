@@ -33,3 +33,16 @@ Local (M2, shared with another job): DQN ~1,070 steps/s, TA-DQN ~590 steps/s →
 On Modal (1 CPU core, 2 GB per container, all 60 in parallel), assume up to 1.5× slower: ~60 runs × ~1.2 h ≈ 72 core-hours
 × ~$0.063/h ≈ **$4.5** (cap $10). A 1-seed dry run (all 3 arms, Asterix, 100k steps) calibrates speed first.
 If the calibrated estimate exceeds $10, STOP and propose a labeled reduced scale instead of shrinking silently.
+
+## Addendum (2026-12-05, written after the main verdict, BEFORE running): diagnostic control `randsub`
+Labeled extra experiment. It is not in the paper, and it does not change the pre-declared verdict above.
+- Arm `randsub`: sample 64 transitions exactly like TA-DQN, keep a uniformly random 32 (instead of the top-32 by alignment), same loss.
+  Separates "ranking by target alignment" from "discarding half of a 64-sample batch".
+- Scope: Asterix only (the game with the largest gap in both directions), seeds 0–4, 2M steps, run locally on the M2 CPU (free).
+- Metric: raw AUC = mean evaluation return over all 100 evaluations, per seed (no min-max normalisation, so adding an arm does not
+  change any number in the main table). Paired by seed against the existing TA-DQN and DQN runs.
+- Reading, fixed in advance:
+  - randsub beats TA-DQN in ≥ 4/5 seeds → the alignment ranking itself hurts on Asterix (worse than discarding at random).
+  - TA-DQN beats randsub in ≥ 4/5 seeds → the ranking helps relative to random discarding; the deficit vs DQN comes from training on
+    fewer, differently-sampled transitions rather than from the ranking.
+  - otherwise → no detectable effect of the ranking vs random discarding at 5 seeds.
