@@ -1,5 +1,5 @@
 ---
-title: Explainer: WAV forward-inverse asymmetry
+title: WAV asymmetry explainer
 emoji: 🔁
 colorFrom: blue
 colorTo: gray
