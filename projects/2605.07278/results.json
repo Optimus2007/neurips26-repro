@@ -1,0 +1,26 @@
+{
+  "claim_id": "2605.07278/table-2-tworoom",
+  "metric": "TwoRoom planning success rate (%), gating off vs on with the released RC-aux checkpoint",
+  "reported": {
+    "off": 93.2,
+    "on": 98.0,
+    "gain_points": 4.8
+  },
+  "measured": {
+    "off": 95.6,
+    "on": 97.6,
+    "gain_points": 2.0,
+    "gain_ci95": [
+      0.0,
+      4.0
+    ],
+    "mcnemar_p": 0.125,
+    "episodes": 250,
+    "groups": 5
+  },
+  "verdict": "inconclusive",
+  "entrypoint": "run_all.py",
+  "hardware": "Apple M2 GPU (MPS), local",
+  "selected_lambda": 0.35,
+  "source": "results/summary.json"
+}

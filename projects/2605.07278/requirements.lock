@@ -1,0 +1,1038 @@
+# Full dependency set resolved from requirements.txt (uv pip compile, Python 3.11, linux) on 2026-12-09.
+# requirements.txt holds the pins the runs used; this lock adds every transitive package so the environment can be rebuilt exactly.
+# Rebuild: uv pip install -r requirements.lock
+absl-py==2.5.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   dm-env
+    #   dm-tree
+    #   labmaze
+    #   mujoco
+    #   optax
+    #   orbax-checkpoint
+aiofiles==25.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   orbax-checkpoint
+aiohappyeyeballs==2.7.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+aiohttp==3.14.5
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   fsspec
+    #   modal
+aiosignal==1.4.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+ale-py==0.12.1
+    # via -r 2605.07278/requirements.txt
+annotated-doc==0.0.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   typer
+annotated-types==0.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   pydantic
+antlr4-python3-runtime==4.9.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   hydra-core
+    #   omegaconf
+anyio==4.16.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   cwevals
+    #   httpx
+    #   httpx2
+    #   starlette
+    #   watchfiles
+array-api-compat==1.16.0
+    # via -r 2605.07278/requirements.txt
+async-timeout==5.0.1
+    # via -r 2605.07278/requirements.txt
+attrs==26.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+    #   cattrs
+    #   dm-tree
+    #   requests-cache
+beautifulsoup4==4.15.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gdown
+box2d==2.3.10
+    # via -r 2605.07278/requirements.txt
+brotli==1.2.1
+    # via trackio
+cattrs==26.2.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   requests-cache
+cbor2==6.3.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   modal
+certifi==2026.11.20
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   httpcore
+    #   httpx
+    #   modal
+    #   requests
+cffi==2.1.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   pymunk
+charset-normalizer==3.5.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   requests
+click==8.5.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   huggingface-hub
+    #   modal
+    #   uvicorn
+    #   wandb
+cloudpickle==3.1.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gymnasium
+    #   joblib
+    #   stable-baselines3
+    #   submitit
+contourpy==1.3.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   matplotlib
+craftax==1.7.0
+    # via -r 2605.07278/requirements.txt
+cuda-bindings==13.5.1
+    # via torch
+cuda-pathfinder==1.9.1
+    # via cuda-bindings
+cuda-toolkit==13.0.3.0
+    # via torch
+cwevals==0.0.1b3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   wandb
+cycler==0.12.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   matplotlib
+datasets==5.2.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+decorator==5.3.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   moviepy
+deprecation==2.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lancedb
+dill==0.4.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   multiprocess
+distro==1.9.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   cwevals
+dm-control==1.0.50
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   ogbench
+dm-env==2.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+dm-tree==0.1.10
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+easydict==1.15
+    # via -r 2605.07278/requirements.txt
+einops==0.8.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-worldmodel
+etils==1.13.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   mujoco
+    #   orbax-checkpoint
+exceptiongroup==1.3.2
+    # via -r 2605.07278/requirements.txt
+farama-notifications==0.0.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gymnasium
+filelock==4.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   gdown
+    #   huggingface-hub
+    #   torch
+flax==0.10.7
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   craftax
+fonttools==4.65.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   matplotlib
+frozenlist==1.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   etils
+    #   huggingface-hub
+    #   lightning
+    #   pytorch-lightning
+    #   torch
+gdown==6.5.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-worldmodel
+glfw==2.11.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   mujoco
+grpclib==0.4.9
+    # via modal
+gymnasium==1.2.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gymnasium-robotics
+    #   minari
+    #   minigrid
+    #   ogbench
+    #   pettingzoo
+    #   stable-baselines3
+    #   stable-worldmodel
+gymnasium-robotics==1.4.2
+    # via -r 2605.07278/requirements.txt
+h11==0.16.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+h2==4.4.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   grpclib
+h5py==3.16.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   hdf5plugin
+    #   minari
+    #   stable-worldmodel
+hdf5plugin==7.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-worldmodel
+hf-xet==1.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   huggingface-hub
+hpack==4.2.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   h2
+httpcore==1.0.9
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   httpx
+httpcore2==2.14.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   httpx2
+httptools==0.9.0
+    # via uvicorn
+httpx==0.29.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   cwevals
+    #   huggingface-hub
+httpx2==2.14.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   trackio
+huggingface-hub==1.33.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   timm
+    #   tokenizers
+    #   trackio
+    #   transformers
+humanize==4.16.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   orbax-checkpoint
+hydra-core==1.3.8
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   hydra-submitit-launcher
+    #   stable-pretraining
+hydra-submitit-launcher==1.2.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+hyperframe==6.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   h2
+idna==3.21
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+    #   url-normalize
+    #   yarl
+imageio==2.38.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   craftax
+    #   gymnasium
+    #   gymnasium-robotics
+    #   moviepy
+imageio-ffmpeg==0.8.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   moviepy
+importlib-resources==7.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   etils
+jax==0.6.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   craftax
+    #   flax
+    #   optax
+    #   orbax-checkpoint
+jaxlib==0.6.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   jax
+    #   optax
+jinja2==3.1.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gymnasium-robotics
+    #   torch
+joblib==1.6.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   scikit-learn
+kiwisolver==1.5.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   matplotlib
+kornia==0.8.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+kornia-rs==0.2.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   kornia
+labmaze==1.0.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+lance-namespace==0.13.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lancedb
+    #   pylance
+lance-namespace-urllib3-client==0.13.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lance-namespace
+lancedb==0.41.0
+    # via -r 2605.07278/requirements.txt
+lightning==2.6.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+lightning-utilities==0.15.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lightning
+    #   pytorch-lightning
+    #   torchmetrics
+loguru==0.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   richuru
+    #   stable-pretraining
+    #   stable-worldmodel
+lxml==6.2.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+markdown==3.10
+    # via -r 2605.07278/requirements.txt
+markdown-it-py==4.3.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   rich
+markupsafe==3.0.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   jinja2
+matplotlib==3.10.9
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+mdurl==0.1.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   markdown-it-py
+minari==0.5.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+minigrid==3.1.0
+    # via -r 2605.07278/requirements.txt
+ml-dtypes==0.7.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   jax
+    #   jaxlib
+    #   tensorstore
+modal==1.6.4
+    # via -r 2605.07278/requirements.txt
+moviepy==2.2.1
+    # via -r 2605.07278/requirements.txt
+mpmath==1.3.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   sympy
+msgpack==1.2.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   flax
+    #   orbax-checkpoint
+mujoco==3.17.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   gymnasium
+    #   gymnasium-robotics
+    #   ogbench
+multidict==7.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+    #   grpclib
+    #   yarl
+multiprocess==0.70.19
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+networkx==3.4.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   torch
+numpy==2.2.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   ale-py
+    #   contourpy
+    #   craftax
+    #   datasets
+    #   dm-control
+    #   dm-env
+    #   dm-tree
+    #   flax
+    #   gymnasium
+    #   gymnasium-robotics
+    #   h5py
+    #   imageio
+    #   jax
+    #   jaxlib
+    #   labmaze
+    #   lancedb
+    #   matplotlib
+    #   minari
+    #   minigrid
+    #   ml-dtypes
+    #   moviepy
+    #   mujoco
+    #   opencv-python
+    #   opencv-python-headless
+    #   optax
+    #   orbax-checkpoint
+    #   pandas
+    #   pettingzoo
+    #   scikit-learn
+    #   scipy
+    #   shapely
+    #   stable-baselines3
+    #   stable-worldmodel
+    #   tensorstore
+    #   torchmetrics
+    #   torchvision
+    #   trackio
+    #   transformers
+    #   treescope
+nvidia-cublas==13.1.1.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cudnn-cu13
+    #   nvidia-cusolver
+nvidia-cuda-cupti==13.0.85
+    # via cuda-toolkit
+nvidia-cuda-nvrtc==13.0.88
+    # via
+    #   cuda-toolkit
+    #   nvidia-cublas
+nvidia-cuda-runtime==13.0.96
+    # via cuda-toolkit
+nvidia-cudnn-cu13==9.24.0.43
+    # via torch
+nvidia-cufft==12.0.0.61
+    # via cuda-toolkit
+nvidia-cufile==1.15.1.6
+    # via cuda-toolkit
+nvidia-curand==10.4.0.35
+    # via cuda-toolkit
+nvidia-cusolver==12.0.4.66
+    # via cuda-toolkit
+nvidia-cusparse==12.6.3.3
+    # via
+    #   cuda-toolkit
+    #   nvidia-cusolver
+nvidia-cusparselt-cu13==0.8.1
+    # via torch
+nvidia-nccl-cu13==2.30.7
+    # via torch
+nvidia-nvjitlink==13.5.79
+    # via
+    #   cuda-toolkit
+    #   nvidia-cufft
+    #   nvidia-cusolver
+    #   nvidia-cusparse
+nvidia-nvshmem-cu13==3.4.5
+    # via torch
+nvidia-nvtx==13.0.85
+    # via cuda-toolkit
+ogbench==1.2.2
+    # via -r 2605.07278/requirements.txt
+omegaconf==2.3.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   hydra-core
+    #   stable-pretraining
+opencv-python==5.1.0.95
+    # via -r 2605.07278/requirements.txt
+opencv-python-headless==5.1.0.95
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+opentelemetry-api==1.46.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   wandb
+opentelemetry-exporter-otlp-proto-common==1.46.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   wandb
+opentelemetry-proto==1.46.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   opentelemetry-exporter-otlp-proto-common
+opentelemetry-sdk==1.46.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   wandb
+opentelemetry-semantic-conventions==0.67b0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   opentelemetry-sdk
+opt-einsum==3.4.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   jax
+    #   stable-pretraining
+optax==0.2.9
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   flax
+orbax-checkpoint==0.11.39
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   flax
+orjson==3.13.0
+    # via trackio
+overrides==7.7.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lancedb
+packaging==26.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   deprecation
+    #   gymnasium
+    #   gymnasium-robotics
+    #   huggingface-hub
+    #   hydra-core
+    #   kornia
+    #   lancedb
+    #   lightning
+    #   lightning-utilities
+    #   matplotlib
+    #   minari
+    #   pytorch-lightning
+    #   torchmetrics
+    #   transformers
+    #   wandb
+pandas==2.3.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   stable-pretraining
+pettingzoo==1.27.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gymnasium-robotics
+pillow==11.3.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   imageio
+    #   matplotlib
+    #   moviepy
+    #   stable-pretraining
+    #   torchvision
+    #   trackio
+platformdirs==4.12.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   requests-cache
+    #   wandb
+prettytable==3.18.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+proglog==0.1.12
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   moviepy
+propcache==0.5.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+    #   yarl
+protobuf==7.36.2
+    # via
+    #   dm-control
+    #   modal
+    #   opentelemetry-proto
+    #   orbax-checkpoint
+    #   wandb
+psutil==7.2.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   orbax-checkpoint
+pyarrow==25.0.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   lancedb
+    #   pylance
+    #   stable-pretraining
+pycparser==3.11
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   cffi
+pydantic==2.14.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   cwevals
+    #   lance-namespace-urllib3-client
+    #   lancedb
+    #   typer
+    #   wandb
+pydantic-core==2.50.5
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   pydantic
+pygame==2.6.1
+    # via -r 2605.07278/requirements.txt
+pygame-ce==2.5.8
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   craftax
+    #   minigrid
+pygments==2.21.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   rich
+pylance==15.0.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+pymunk==7.4.0
+    # via -r 2605.07278/requirements.txt
+pyopengl==3.1.10
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   mujoco
+pyparsing==3.3.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   matplotlib
+pysocks==1.7.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   requests
+python-dateutil==3.0.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lance-namespace-urllib3-client
+    #   matplotlib
+    #   pandas
+python-dotenv==1.2.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   moviepy
+    #   uvicorn
+python-multipart==0.0.34
+    # via trackio
+pytorch-lightning==2.6.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lightning
+pytz==2026.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   pandas
+pyyaml==6.0.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   flax
+    #   huggingface-hub
+    #   lightning
+    #   omegaconf
+    #   orbax-checkpoint
+    #   pytorch-lightning
+    #   timm
+    #   transformers
+    #   uvicorn
+    #   wandb
+regex==2026.9.29
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   transformers
+requests==2.34.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   gdown
+    #   requests-cache
+    #   wandb
+requests-cache==1.3.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+rich==15.0.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   flax
+    #   modal
+    #   richuru
+    #   stable-pretraining
+    #   stable-worldmodel
+    #   typer
+richuru==0.1.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+safetensors==0.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   timm
+    #   transformers
+scikit-learn==1.7.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+scipy==1.15.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   jax
+    #   jaxlib
+    #   scikit-learn
+setuptools==84.2.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-control
+    #   gymnasium-robotics
+    #   labmaze
+    #   torch
+shapely==2.1.2
+    # via -r 2605.07278/requirements.txt
+shellingham==1.5.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   typer
+simplejson==4.3.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   orbax-checkpoint
+six==1.17.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   python-dateutil
+sniffio==1.3.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   cwevals
+soupsieve==2.10
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   beautifulsoup4
+stable-baselines3==2.9.2
+    # via -r 2605.07278/requirements.txt
+stable-pretraining==0.1.8
+    # via -r 2605.07278/requirements.txt
+stable-worldmodel==0.0.6
+    # via -r 2605.07278/requirements.txt
+starlette==1.10.0
+    # via trackio
+submitit==1.5.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   hydra-submitit-launcher
+    #   stable-pretraining
+swig==4.5.1
+    # via -r 2605.07278/requirements.txt
+sympy==1.14.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   torch
+synchronicity==0.12.7
+    # via modal
+tabulate==0.10.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+    #   stable-worldmodel
+tensorstore==0.1.78
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   flax
+    #   orbax-checkpoint
+threadpoolctl==3.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   scikit-learn
+timm==1.0.31
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+tokenizers==0.22.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   transformers
+toml==0.10.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   modal
+tomli==2.5.0
+    # via -r 2605.07278/requirements.txt
+torch==2.14.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   kornia
+    #   lightning
+    #   pytorch-lightning
+    #   stable-baselines3
+    #   stable-pretraining
+    #   stable-worldmodel
+    #   timm
+    #   torchmetrics
+    #   torchvision
+torchmetrics==1.9.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   lightning
+    #   pytorch-lightning
+    #   stable-pretraining
+torchvision==0.29.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+    #   stable-worldmodel
+    #   timm
+tqdm==4.70.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   dm-control
+    #   gdown
+    #   huggingface-hub
+    #   lancedb
+    #   lightning
+    #   proglog
+    #   pytorch-lightning
+    #   stable-worldmodel
+    #   transformers
+trackio==0.46.0
+    # via -r 2605.07278/requirements.txt
+transformers==5.5.4
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+treescope==0.1.11
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   flax
+triton==3.8.0
+    # via torch
+truststore==0.10.5
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   httpcore2
+    #   httpx2
+typer==0.29.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   minari
+    #   stable-pretraining
+    #   stable-worldmodel
+    #   transformers
+types-certifi==2021.10.8.3
+    # via modal
+types-toml==0.10.8.20260518
+    # via modal
+typing-extensions==4.16.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   beautifulsoup4
+    #   cattrs
+    #   cwevals
+    #   etils
+    #   exceptiongroup
+    #   flax
+    #   gdown
+    #   gymnasium
+    #   httpx2
+    #   huggingface-hub
+    #   lance-namespace-urllib3-client
+    #   lightning
+    #   lightning-utilities
+    #   minari
+    #   modal
+    #   opentelemetry-api
+    #   opentelemetry-sdk
+    #   opentelemetry-semantic-conventions
+    #   orbax-checkpoint
+    #   pettingzoo
+    #   pydantic
+    #   pydantic-core
+    #   pytorch-lightning
+    #   starlette
+    #   submitit
+    #   synchronicity
+    #   torch
+    #   typing-inspection
+    #   wandb
+typing-inspection==0.4.5
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   pydantic
+tzdata==2026.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   pandas
+    #   python-dateutil
+url-normalize==3.0.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   requests-cache
+urllib3==2.8.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   gdown
+    #   lance-namespace-urllib3-client
+    #   requests
+    #   requests-cache
+uvicorn==0.56.0
+    # via trackio
+uvloop==0.23.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   orbax-checkpoint
+    #   uvicorn
+wandb==0.31.3
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining
+watchfiles==1.3.0
+    # via
+    #   modal
+    #   uvicorn
+wcwidth==0.9.6
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   prettytable
+websockets==16.1.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   mujoco
+    #   uvicorn
+wrapt==2.5.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   dm-tree
+xxhash==4.1.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   datasets
+    #   wandb
+yarl==1.25.1
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   aiohttp
+zipp==4.1.2
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   etils
+zstandard==0.25.0
+    # via
+    #   -r 2605.07278/requirements.txt
+    #   stable-pretraining

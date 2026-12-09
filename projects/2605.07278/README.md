@@ -82,6 +82,7 @@ python analyze.py                    # tables, figure and verdict from the commi
 | `NOTES.md`, `PLAN.md`, `DEVIATIONS.md`, `RESULTS.md` | settings and mismatches, preregistered rule, deviations, writeup |
 | `logs/` | every run (per episode JSON + log), λ selection, smoke runs including the two failed attempts, failed Modal attempts |
 | `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
+| `results.json`, `requirements.lock` | the paper's numbers next to ours in machine-readable form; the full locked dependency set |
 | `results/` | tables, `summary.json`, figure |
 
 **Agent trace:** TRACE_LINK (Claude Code: the full session plus all 10 subagent traces, shared for every project in one dataset; local paths, usernames, emails and tokens removed, nothing else edited).

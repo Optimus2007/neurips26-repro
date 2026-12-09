@@ -1,0 +1,54 @@
+{
+  "claim_id": "2603.29501/table-6-top",
+  "metric": "mean nAUC over Asterix, Breakout, Freeway, Space Invaders (seed median curves, App. E Eq. 9); higher is better",
+  "reported": {
+    "dqn": 0.292,
+    "dqn_batch64": 0.34,
+    "tadqn": 0.42,
+    "asterix": {
+      "dqn": 0.09,
+      "dqn_batch64": 0.096,
+      "tadqn": 0.272
+    }
+  },
+  "measured": {
+    "dqn": 0.548,
+    "dqn_batch64": 0.605,
+    "tadqn": 0.444,
+    "asterix": {
+      "dqn": 0.522,
+      "dqn_batch64": 0.505,
+      "tadqn": 0.164
+    },
+    "paired_seed_diff_tadqn_minus_dqn": {
+      "mean": -0.06,
+      "ci95": [
+        -0.193,
+        0.072
+      ]
+    },
+    "games_tadqn_beats": {
+      "dqn": 1,
+      "dqn2m": 0
+    }
+  },
+  "extra_checks_measured": {
+    "metric": "raw AUC = mean eval return over 100 evaluations (Asterix, 5 seeds, 2M steps)",
+    "literal_loop_tadqn_wins_vs_dqn": 0,
+    "sb3_loop_tadqn_wins_vs_dqn": 5,
+    "n_seeds": 5
+  },
+  "verdict": "falsified",
+  "falsification_kind": "The result depends on an unstated choice (training loop conventions)",
+  "entrypoint": "run_all.py --modal",
+  "hardware": "Modal CPU containers, 1 core, 1 GB RAM",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps_per_run": 2000000,
+  "source": "results/summary.json, results/checks_summary.json"
+}

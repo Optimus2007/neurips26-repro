@@ -1,0 +1,50 @@
+{
+  "claim_id": "2604.01985/fig-4-middle",
+  "metric": "release Test_MSE field = grid CE (obj+col+state, mean over cells) + 10 x carried MSE after round 2 (200 acquired transitions); lower is better",
+  "reported": null,
+  "reported_note": "Fig. 4 (middle) is a plot without numeric values; the paper states WAV and the Oracle are best on prediction error.",
+  "measured": {
+    "Random": {
+      "mean": 1.356,
+      "sd": 0.335
+    },
+    "Uncertainty": {
+      "mean": 1.129,
+      "sd": 0.082
+    },
+    "Progress": {
+      "mean": 1.182,
+      "sd": 0.157
+    },
+    "Hard-Oracle": {
+      "mean": 0.999,
+      "sd": 0.072
+    },
+    "RLIR": {
+      "mean": 1.279,
+      "sd": 0.159
+    },
+    "WAV": {
+      "mean": 1.098,
+      "sd": 0.096
+    }
+  },
+  "measured_wav_wins_per_baseline": {
+    "Random": "4/5",
+    "Uncertainty": "3/5",
+    "Progress": "3/5",
+    "Hard-Oracle": "1/5",
+    "RLIR": "4/5"
+  },
+  "verdict": "inconclusive",
+  "entrypoint": "run_all.py",
+  "hardware": "Modal CPU containers, 1 core",
+  "seeds": [
+    52,
+    53,
+    54,
+    55,
+    56
+  ],
+  "source": "results/summary.json"
+}

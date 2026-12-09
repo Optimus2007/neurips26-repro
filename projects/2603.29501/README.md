@@ -106,6 +106,7 @@ python run_all.py --modal --checks   # + cross check and random subset control o
 | `NOTES.md`, `PLAN.md`, `DEVIATIONS.md`, `RESULTS.md` | settings, preregistered rules (with dated addenda), deviations, full writeup |
 | `logs/` | every run (eval, training episodes, update statistics, stdout), failed and interrupted runs, Modal launcher logs, spend guard logs |
 | `logs/trackio/`, `log_trackio.py` | Trackio project with every run's metrics, replayed from the committed logs (`TRACKIO_DIR=logs/trackio trackio show`) |
+| `results.json`, `requirements.lock` | the paper's numbers next to ours in machine-readable form; the full locked dependency set |
 | `results/` | tables, `summary.json`, figures |
 
 **Agent trace:** TRACE_LINK (Claude Code: the full session plus all 10 subagent traces, shared for every project in one dataset; local paths, usernames, emails and tokens removed, nothing else edited).
