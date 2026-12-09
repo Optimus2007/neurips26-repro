@@ -29,3 +29,4 @@ projects/*/.venv/
 projects/.gitkeep
 spaces_staging/
 projects/2603.29501/dataset/*.csv
+STUDY_GUIDE.md
